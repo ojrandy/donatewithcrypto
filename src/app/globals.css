@@ -1,40 +1,63 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   DonateCrypto design tokens
-   Navy = trust, amber = warmth/action, cream = calm editorial background.
+   DonateCrypto design tokens = the live site's --dc-* palette (doc 03 §Tokens, T-010).
+   Token *names* are kept so the admin dashboard and Tailwind utilities keep working;
+   the public site itself is styled by the ported live CSS in src/styles/dc/ (D-02).
    ========================================================================== */
+:root {
+  --dc-ink: #1b2340;
+  --dc-ink-soft: #4a5170;
+  --dc-muted: #9097b7;
+  --dc-link: #8f5710;
+  --dc-amber: #e8a33d;
+  --dc-amber-deep: #c97f1f;
+  --dc-clay: #c4623f;
+  --dc-sage: #6b8f71;
+  --dc-paper: #faf6ef;
+  --dc-paper-2: #f1eada;
+  --dc-line: #e3dcc9;
+  --dc-line-navy: #2a335a;
+  --dc-page: #f5f0e8;
+  --dc-green: #2f7d3e;
+  --dc-footer-text: #c7cbdb;
+}
+
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-petrona), Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --color-ink: #0e1a3a;
-  --color-ink-2: #2b3456;
-  --color-muted: #5b6382;
-  --color-faint: #8a90a8;
-  --color-line: #e7e0d2;
-  --color-line-2: #d9d0bd;
-  --color-paper: #fbf8f3;
-  --color-cream: #f4eee3;
-  --color-sand: #ece3d2;
-  --color-navy: #0e1a3a;
-  --color-navy-2: #16244d;
-  --color-navy-3: #213366;
+  --color-ink: #1b2340;
+  --color-ink-2: #4a5170;
+  --color-muted: #67768e;
+  --color-faint: #9097b7;
+  --color-line: #e3dcc9;
+  --color-line-2: #d6cdb6;
+  --color-paper: #faf6ef;
+  --color-cream: #f1eada;
+  --color-sand: #f1eada;
+  --color-page: #f5f0e8;
+  --color-navy: #1b2340;
+  --color-navy-2: #232c4f;
+  --color-navy-3: #2a335a;
   --color-amber: #e8a33d;
-  --color-amber-2: #f2b85b;
-  --color-amber-deep: #b8741a;
+  --color-amber-2: #f0b95e;
+  --color-amber-deep: #c97f1f;
   --color-link: #8f5710;
-  --color-success: #1f7a45;
-  --color-success-bg: #e6f4ec;
+  --color-clay: #c4623f;
+  --color-sage: #6b8f71;
+  --color-success: #2f7d3e;
+  --color-success-bg: #e8f3ea;
   --color-warn: #9a5b00;
   --color-warn-bg: #fdf1dc;
   --color-danger: #b42318;
   --color-danger-bg: #fdecea;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(14 26 58 / 0.04), 0 8px 24px -12px rgb(14 26 58 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(14 26 58 / 0.05), 0 18px 40px -18px rgb(14 26 58 / 0.28);
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(27 35 64 / 0.04), 0 8px 24px -12px rgb(27 35 64 / 0.12);
+  --shadow-lift: 0 18px 40px rgb(27 35 64 / 0.12);
 }
 
 @layer base {
@@ -46,7 +69,6 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   :focus-visible {

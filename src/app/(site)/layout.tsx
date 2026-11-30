@@ -2,6 +2,15 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
+// Ported live stylesheets (D-02, T-011), in live source order: Astra theme → dc-* blocks → our fixes.
+import "@/styles/dc/astra.css";
+import "@/styles/dc/base.css";
+import "@/styles/dc/header.css";
+import "@/styles/dc/footer.css";
+import "@/styles/dc/home.css";
+import "@/styles/dc/dcx.css";
+import "@/styles/dc/dccc.css";
+import "@/styles/dc/overrides.css";
 
 const orgLd = {
   "@context": "https://schema.org",
@@ -38,6 +47,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <JsonLd data={orgLd} />
+      <a className="skip-link screen-reader-text" href="#main">
+        Skip to content
+      </a>
       <Header />
       <main id="main" className="flex-1">
         {children}

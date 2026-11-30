@@ -1,0 +1,33 @@
+/* Bits of the live page chrome that come from WordPress/Astra markup rather than CSS files. */
+
+/* Live <body> carries Astra's `ast-separate-container` class; its desktop background rule is
+   class-scoped, so the port filter drops it. Same value Astra uses at every width. */
+:where(html:has(.dch-root)) body {
+  background-color: #f5f0e8;
+  background-image: none;
+}
+
+/* Astra's "Skip to content" link */
+.skip-link.screen-reader-text {
+  position: absolute !important;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link.screen-reader-text:focus {
+  left: 6px;
+  top: 7px;
+  width: auto;
+  height: auto;
+  z-index: 100000;
+  padding: 15px 23px 14px;
+  background: #f1f1f1;
+  color: #21759b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  text-decoration: none;
+  box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+}

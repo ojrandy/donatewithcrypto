@@ -63,7 +63,7 @@ Load them all with `next/font/google` in `src/app/layout.tsx` and expose CSS var
 
 | ID | Component | Live spec | Our file |
 |---|---|---|---|
-| P-01 | **Header** | `#FAF6EF` bg, ~87px tall. Left: heart/coin logo + "DonateCrypto" wordmark with the tagline *"Where cryptocurrency meets compassion"* underneath. Right: Causes ▾ · Guides ▾ · How It Works · About ▾ · FAQ · **Log In / Sign Up** (see Q-01) · **Donate Now** (navy `#1B2340` pill, 999px, `11px 22px`, Karla 15px). Dropdowns list the same links as the live menus. Sticky behavior must match live. | `src/components/header.tsx`, `mobile-nav.tsx`, `logo.tsx` |
+| P-01 | **Header** | Classes `dch-*` (not `dc-*`), switches to the burger at **≤900px** (its own breakpoint, not Astra's 921). `#FAF6EF` bg, 87px tall. Left: heart/coin logo + "DonateCrypto" wordmark with the tagline *"Where cryptocurrency meets compassion"* underneath. Right: Causes ▾ · Guides ▾ · How It Works · About ▾ · FAQ · **Log In / Sign Up** (see Q-01) · **Donate Now** (navy `#1B2340` pill, 999px, `11px 22px`, Karla 15px). Dropdowns list the same links as the live menus. Sticky behavior must match live. | `src/components/header.tsx`, `mobile-nav.tsx`, `logo.tsx` |
 | P-02 | **Mobile menu** (≤921px) | Same as Astra: hamburger, slide-down panel, dropdowns as accordions | `mobile-nav.tsx` |
 | P-03 | **Footer** | Navy `#1B2340` bg, text `#C7CBDB`. Newsletter block "Get updates on causes and impact". Link columns: Causes (all 19 categories + All causes + Donate by country), Guides (how-to, each coin, each wallet/exchange, help topics), About/legal. GRG footer logo. Copy the link order from the live footer exactly. | `footer.tsx`, `newsletter-form.tsx`, `lib/site.ts` (`footerNav`, `legalNav`) |
 | P-04 | Buttons | Navy pill (Donate Now), amber pill, outline/white pill (`#fff` bg, navy text, 13.5px 700, `9px 18px`) | `src/styles/dc/base.css` |
@@ -96,7 +96,7 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | P-33 | Legal: privacy, terms, cookie, accessibility [T-035] | same | same | live | ⬜ |
 | P-34 | Track a donation [T-036] | (`/my-donations/` was login-gated) | `/track/` | No live equivalent: build in the live visual language | ⬜ |
 | P-35 | 404 [T-036] | any bad URL | same | live 404 | ⬜ |
-| P-36 | Header + footer + mobile nav [T-011, T-012] | all | all | live | ⬜ |
+| P-36 | Header + footer + mobile nav [T-011, T-012] | all | all | live | ✅ 2026-11-30 (1280 + 390, probe-identical) |
 
 ### Home section order (measured at 1440px; heights for sanity checks)
 
@@ -117,7 +117,10 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | 13 | `dc-section-alt` | `#F1EADA` | 1334 | "Organizations doing related work worldwide" |
 | 14 | `dc-section` | — | 529 | "Run a nonprofit or verified cause? Get listed on DonateCrypto" |
 | 15 | `dc-section` | — | 1202 | "Your next donation could change one of these stories" |
+| 16 | `section.dccc` (outside `<main>`) | — | 699 | "Where your crypto gift goes" (partner-org carousel) |
 | — | footer | `#1B2340` | 1378 | |
+
+Also between rows 1 and 2: `#dcLoggedOutBar.dc-welcome-bar` (79px, "Have a DonateCrypto account? Log in…"). Measured at 1280px (the widest this machine's screen allows); live total there is 15,153px.
 
 Total document height at 1440px wide: ~15,150px. If ours differs by more than 5%, a section is missing or mis-sized.
 
@@ -131,6 +134,13 @@ Do this for every P-row before marking it ✅. Record the result in the tracker 
 4. **Measure, don't eyeball.** Run the probe below in both tabs and diff the output. Any font, size, weight, color, bg, radius or padding mismatch is a bug, and so is a height difference over 4px on a component (over 5% on a section).
 5. **States:** hover nav items and buttons, open dropdowns, open an FAQ item, open the mobile menu, and step through the donate flow. Each must look the same.
 6. Fix, reload and re-probe. Close your tabs when done. Avoid anything that triggers `alert/confirm` dialogs.
+
+**On this machine** (screen 1280×688 at 150% scaling, Chrome zoom 80% saved for `localhost`):
+- Open the local site as **http://127.0.0.1:3000** (zoom is per host, so this gets 100% like the live tab). `allowedDevOrigins` allows it (D-10).
+- Desktop width is **1280px** for both tabs; the window can't grow past the screen.
+- **Mobile (390px):** the window can't shrink either, so load the page into a 390px same-origin iframe overlay in each tab and probe `iframe.contentDocument`:
+  `const f=document.createElement('iframe'); f.style.cssText='position:fixed;left:0;top:0;width:390px;height:100vh;border:0;outline:2px solid red;z-index:2147483647'; f.src='/faq/'; document.body.appendChild(f)`. Dev serves `X-Frame-Options: SAMEORIGIN` for this (production stays `DENY`).
+- The tool blocks output that looks like `key=value` pairs or query strings: strip `=`/`?` from strings you return. Output is cut at ~1 KB, so probe a few selectors at a time.
 
 ### Style probe (paste into `javascript_tool` on both tabs)
 

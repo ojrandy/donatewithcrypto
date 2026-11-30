@@ -1,0 +1,2 @@
+/* Parity fixes on top of the verbatim live CSS. Each rule says which probe mismatch it fixes.
+   Preflight/normalize differences go in @layer base so they never beat a real dc-* rule. */

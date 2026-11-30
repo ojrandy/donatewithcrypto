@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   trailingSlash: true,
   poweredByHeader: false,
+  // Parity QA opens the dev site as 127.0.0.1 (Chrome zoom is per-host, and localhost is zoomed on this machine). D-10.
+  allowedDevOrigins: ["127.0.0.1"],
   serverExternalPackages: ["@electric-sql/pglite"],
   // The embedded dev database (PGlite) allows one process at a time; real Postgres builds in parallel.
   ...(process.env.DATABASE_URL ? {} : { experimental: { cpus: 1 } }),
@@ -74,7 +76,8 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
+          // Dev only: SAMEORIGIN lets the parity QA load pages into a 390px same-origin iframe (D-10).
+          { key: "X-Frame-Options", value: process.env.NODE_ENV === "production" ? "DENY" : "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
         ],

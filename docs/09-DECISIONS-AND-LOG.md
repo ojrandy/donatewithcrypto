@@ -36,7 +36,23 @@ Counts come from the DB; totals come from `settings.site_stats` and grow on conf
 **Route inventory: WordPress archive and Yoast sitemap URLs redirect; permanent redirects are 308.** (2026-11-30, T-003)
 The live sitemap covers 68 pages + 79 posts; all map to local routes or existing redirects. The WP extras that 404'd locally (`/cause/` bare, `/category/*`, `/author/*`, `/sitemap_index.xml`, `/*-sitemap.xml`) now redirect (doc 05). Next's `permanent: true` emits 308, not 301; search engines treat them the same, so we keep it. `/cause/?id=x` lands on `/cause/x/?id=x` (Next carries the query string); harmless, left as is.
 
-_Add new decisions as `D-09`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-09
+**How the live CSS is ported (T-010/T-011).** (2026-11-30)
+- `scripts/port-dc-css.mjs` copies the live `<style>` blocks verbatim: header (`dch-*`) → `header.css`, home + donate flow (`dc-*`, one block live) → `home.css`, `dcx` → `dcx.css`, `dccc` → `dccc.css`, footer (`dcf-*`) → `footer.css`. It only drops Google Fonts `@import`s, maps font names to the `next/font` variables, and extracts base64 images to `public/brand/dc-*.webp`. Re-run it rather than hand-editing; put fixes in `overrides.css`.
+- The dc-* markup relies on Astra's element defaults (button `line-height:1`, inputs `width:100%; height:40px`, Plus Jakarta Sans 600 headings, `p{margin-bottom:1.75em}`, `html{font-size:112.5%}`). The same script ports **only element-level Astra/WP rules** (no theme classes) into `astra.css`, in live order, unlayered, each selector scoped with `:where(html:has(.dch-root))`: zero added specificity, so Astra-vs-dc cascade matches live, and nothing applies to `/admin`.
+- Selector lists are split into one rule per selector, because Turbopack's Lightning CSS folds lists into `:is()`, which takes the highest specificity in the list (it made the reset beat `h4{font-weight:600}`).
+- Side effect until Day 2: not-yet-ported pages (Tailwind-styled rebrand) now sit on Astra's base, including the 18px root font size, and look rough. They get replaced in T-030…T-036.
+- `donate.css` from doc 02 is not a separate file: live keeps the donate-flow rules in the same block as the homepage, so `home.css` holds both.
+
+### D-10
+**Parity QA runs against `http://127.0.0.1:3000`, desktop at 1280px, mobile in a 390px iframe.** (2026-11-30)
+This machine's screen is 1280×688 (150% scaling), so the Chrome window can't reach 1440px, and Chrome has 80% zoom saved for `localhost`. `127.0.0.1` gets default zoom, and `allowedDevOrigins: ["127.0.0.1"]` lets it hydrate. The window can't shrink to 390px either, so mobile checks load the page into a 390px same-origin iframe; dev serves `X-Frame-Options: SAMEORIGIN` for that (production stays `DENY`). Method in doc 03 §Comparison method.
+
+### D-11
+**Q-01 default applied, and the newsletter message tells the truth.** (2026-11-30, T-012/T-013)
+Header, phone menu and footer show **"Track Donation" → `/track/`** in the live "Log In / Sign Up" slot (same classes, so the same position and style). The live newsletter says "Check your inbox to confirm" (double opt-in via WordPress); ours subscribes directly (F-05), so success reads "Thanks — you're subscribed." in the same `dcf-ok` style.
+
+_Add new decisions as `D-12`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
