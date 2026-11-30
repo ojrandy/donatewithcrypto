@@ -8,7 +8,9 @@
 // Performance (D-13): live draws everything in one <svg>, so the 79 breathing halos (CSS animations on
 // SVG children can't be composited) repaint the whole map, dotted land included, every frame. Here the
 // same picture is split into stacked layers: static land (painted once) → arcs (own GPU layer) →
-// halos as HTML elements (compositor-only animation) → dots, hubs and coins (top layer, takes input).
+// halos, hub rings and pings as HTML (compositor-only animation) → static dots/hubs (takes input) →
+// coins as HTML flown with WAAPI transform keyframes sampled once per flight (no per-frame JS or paint).
+// Every infinite animation pauses while the map is off-screen.
 import { useEffect, useRef } from "react";
 import { PICK_COUNTRY_EVENT } from "@/components/donate/donate-widget";
 import { reachCoords, reachHubs } from "@/lib/home-copy";
@@ -42,9 +44,10 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     const placesLayer = q("dcReachPlaces");
     const hubLayer = q("dcReachHubs");
     const arcs = q("dcReachArcs");
-    const coinLayer = q("dcReachCoinsLayer");
-    const defs = svg.querySelector("defs")!;
-    [placesLayer, hubLayer, arcs, coinLayer, halos].forEach((g) => g.replaceChildren());
+    const arcSvg = arcs.ownerSVGElement!;
+    const arcDefs = arcSvg.querySelector("defs")!;
+    const coinLayer = mapBox.querySelector<HTMLDivElement>(".dc-reach-coins")!;
+    [placesLayer, hubLayer, arcs, arcDefs, coinLayer, halos].forEach((g) => g.replaceChildren());
 
     const byCountry = new Map(places.filter((p) => reachCoords[p.name]).map((p) => [p.name, p]));
     const names = [...byCountry.keys()].sort((a, b) => byCountry.get(b)!.causes.length - byCountry.get(a)!.causes.length);
@@ -73,11 +76,22 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       placeEls[name]?.classList.toggle("is-hot", on);
       haloEls[name]?.classList.toggle("is-hot", on);
     };
+    // HTML marker centred on a viewBox point, sized in viewBox units (scales with the map).
+    const marker = (cls: string, x: number, y: number, r: number) => {
+      const m = document.createElement("i");
+      m.className = cls;
+      m.style.left = `${((x - r) / vb.width) * 100}%`;
+      m.style.top = `${((y - r) / vb.height) * 100}%`;
+      m.style.width = `${((2 * r) / vb.width) * 100}%`;
+      halos.appendChild(m);
+      return m;
+    };
     const hubNames = Object.keys(reachHubs);
     for (const h of hubNames) {
       const [x, y] = reachHubs[h];
+      // Breathing ring is HTML (compositor); the static core stays in the SVG.
+      marker("dc-reach-ringfx", x, y, 7);
       const g = el("g", { class: "dc-reach-hub" }, hubLayer);
-      el("circle", { class: "ring", cx: x, cy: y, r: 7 }, g);
       el("circle", { class: "core", cx: x, cy: y, r: 2.6 }, g);
     }
 
@@ -166,23 +180,19 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       }
       return null;
     };
-    if (!svg.querySelector("#dcReachCoinClip")) {
-      const cp = el("clipPath", { id: "dcReachCoinClip" }, defs);
-      el("circle", { r: 11.4 }, cp);
-    }
-    const coinGlyph = (coin: ReachCoin) => {
-      const g = el("g", { class: "dc-reach-coin" }, coinLayer);
-      if (boost > 1) g.setAttribute("data-boost", "1");
-      el("circle", { r: 13, fill: "#fff", stroke: coin.color, "stroke-width": 1.8 }, g);
-      const img = el("image", {
-        x: -11.4,
-        y: -11.4,
-        width: 22.8,
-        height: 22.8,
-        "clip-path": "url(#dcReachCoinClip)",
-        preserveAspectRatio: "xMidYMid meet",
-      }, g);
-      img.setAttribute("href", `/coins/${coin.key}.png`);
+    // Coin glyph: HTML, so its flight is a compositor-only transform animation (no per-frame paint).
+    const coinGlyph = (coin: ReachCoin, px: number) => {
+      const g = document.createElement("i");
+      g.className = "dc-reach-coinfx";
+      g.style.width = g.style.height = `${26 * px}px`;
+      g.style.borderWidth = `${1.8 * px}px`;
+      g.style.borderColor = coin.color;
+      const img = document.createElement("img");
+      img.src = `/coins/${coin.key}.png`;
+      img.alt = "";
+      img.decoding = "async";
+      g.appendChild(img);
+      coinLayer.appendChild(g);
       return g;
     };
 
@@ -193,6 +203,10 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     let disposed = false;
     const timeouts: ReturnType<typeof setTimeout>[] = [];
     const later = (fn: () => void, ms: number) => timeouts.push(setTimeout(fn, ms));
+    const anims = new Set<Animation>();
+    // Same curve as live's JS easeInOutQuad, applied by the browser instead of a rAF loop.
+    const EASE = "cubic-bezier(.455,.03,.515,.955)";
+    const SAMPLES = 48;
 
     const flight = () => {
       if (!running || active >= 6 || !coins.length || !weighted.length) return;
@@ -200,32 +214,40 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       if (!r) return;
       const coin = coins[Math.floor(Math.random() * coins.length)];
       const id = `dcReachG${gradId++ % 40}`;
-      svg.querySelector(`#${id}`)?.remove();
-      const lg = el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: r.from[0], y1: r.from[1], x2: r.to[0], y2: r.to[1] }, defs);
+      arcSvg.querySelector(`#${id}`)?.remove();
+      const lg = el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: r.from[0], y1: r.from[1], x2: r.to[0], y2: r.to[1] }, arcDefs);
       el("stop", { offset: "0", "stop-color": coin.color, "stop-opacity": "0.15" }, lg);
       el("stop", { offset: "1", "stop-color": "#FFD58A", "stop-opacity": "0.95" }, lg);
       const path = el("path", { class: "dc-reach-arc", d: curve(r.from, r.to), stroke: `url(#${id})` }, arcs) as SVGPathElement;
       const len = path.getTotalLength();
       path.style.strokeDasharray = String(len);
-      path.style.strokeDashoffset = String(len);
-      const glyph = coinGlyph(coin);
+      path.style.strokeDashoffset = "0";
       const dur = 1700 + len * 3.2;
-      let t0: number | null = null;
-      active++;
-      const step = (ts: number) => {
-        if (disposed) return;
-        t0 ??= ts;
-        const k = Math.min(1, (ts - t0) / dur);
-        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const timing: KeyframeAnimationOptions = { duration: dur, easing: EASE, fill: "both" };
+
+      // Sample the path once (viewBox → px at the current map width), not every frame.
+      const px = mapBox.clientWidth / vb.width;
+      const half = 13 * px;
+      const frames: Keyframe[] = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const e = i / SAMPLES;
         const pt = path.getPointAtLength(len * e);
-        glyph.setAttribute("transform", `translate(${pt.x} ${pt.y}) scale(${(0.75 + 0.35 * Math.sin(Math.PI * e)) * boost})`);
-        path.style.strokeDashoffset = String(len * (1 - e));
-        if (k < 1) {
-          requestAnimationFrame(step);
-          return;
-        }
+        const s = (0.75 + 0.35 * Math.sin(Math.PI * e)) * boost;
+        frames.push({ transform: `translate3d(${pt.x * px - half}px, ${pt.y * px - half}px, 0) scale(${s})` });
+      }
+      const glyph = coinGlyph(coin, px);
+      const fly = glyph.animate(frames, timing);
+      const draw = path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], timing);
+      anims.add(fly);
+      anims.add(draw);
+      active++;
+      fly.onfinish = () => {
+        anims.delete(fly);
+        anims.delete(draw);
+        if (disposed) return;
         glyph.remove();
-        el("circle", { class: "dc-reach-ping", cx: r.to[0], cy: r.to[1], r: 6 }, arcs);
+        const ping = marker("dc-reach-pingfx", r.to[0], r.to[1], 6);
+        ping.addEventListener("animationend", () => ping.remove(), { once: true });
         setHot(r.country, true);
         later(() => setHot(r.country, false), 1400);
         const list = byCountry.get(r.country)!.causes;
@@ -246,14 +268,12 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
           ticker.replaceChildren(badge, b, document.createTextNode(` → ${r.country} · ${cause}`));
         }
         path.classList.add("is-fading");
-        later(() => path.remove(), 1300);
         later(() => {
-          const pings = arcs.querySelectorAll(".dc-reach-ping");
-          if (pings.length > 8) pings[0].remove();
-        }, 1500);
+          draw.cancel();
+          path.remove();
+        }, 1300);
         active--;
       };
-      requestAnimationFrame(step);
     };
     const start = () => {
       if (running || reduced) return;
@@ -265,6 +285,10 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       running = false;
       clearInterval(timer);
     };
+
+    // Off-screen: no new flights, and the infinite breathing animations are paused (CSS).
+    const pausing = new IntersectionObserver((entries) => entries.forEach((en) => mapBox.toggleAttribute("data-paused", !en.isIntersecting)));
+    pausing.observe(mapBox);
 
     let io: IntersectionObserver | null = null;
     const onVis = () => {
@@ -286,7 +310,9 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     return () => {
       disposed = true;
       stop();
+      anims.forEach((a) => a.cancel());
       io?.disconnect();
+      pausing.disconnect();
       timeouts.forEach(clearTimeout);
       document.removeEventListener("visibilitychange", onVis);
       svg.removeEventListener("mousemove", onMove);
@@ -312,19 +338,20 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
         </defs>
         <path className="dc-reach-land" d={reachLandPath} />
       </svg>
-      {/* Layer 2: arcs + arrival pings. */}
+      {/* Layer 2: arcs (stroke draw-in, the only thing that still paints, and only a few paths). */}
       <svg className="dc-reach-svg dc-reach-layer" {...vbAttrs}>
+        <defs />
         <g id="dcReachArcs" />
       </svg>
-      {/* Layer 3: halos (HTML, composited breathing). */}
+      {/* Layer 3: halos, hub rings, arrival pings (HTML, composited). */}
       <div className="dc-reach-halos" ref={halosRef} aria-hidden="true" />
-      {/* Layer 4: dots, hubs, flying coins; takes hover/click. */}
+      {/* Layer 4: dots + hub cores; static, takes hover/click. */}
       <svg ref={svgRef} className="dc-reach-svg dc-reach-layer dc-reach-top" id="dcReachSvg" {...vbAttrs}>
-        <defs />
         <g id="dcReachPlaces" />
         <g id="dcReachHubs" />
-        <g id="dcReachCoinsLayer" />
       </svg>
+      {/* Layer 5: flying coins (HTML, compositor transform animations). */}
+      <div className="dc-reach-coins" aria-hidden="true" />
       <div className="dc-reach-tip" id="dcReachTip" role="status" hidden ref={tipRef} />
     </div>
   );
