@@ -59,7 +59,14 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - **Allowed differences:** (1) coin logos and the floating coin bubbles use our `/coins/*.png`, not CoinGecko (D-04); (2) "Amount to send" shows exact amounts for USDT/USDC and, for other coins, the USD value with "use your wallet's own price" (no third-party rate API, D-04); (3) no proof-of-payment upload (TXID required, F-01); (4) no save-a-cause hearts or login toast (donor accounts are phase 2, D-03), so each cause row is ~44px wider than live with the same height; (5) the "Have a DonateCrypto account?" bar keeps its look and size but reads "Already donated through us? / Track any donation by its reference or transaction ID" with Track/Donate buttons (Q-01 default); (6) the success screen's account box becomes a "Track this donation" box linking `/track/?ref=`; (7) live numbers become DB numbers (D-05).
 - The homepage card is prerendered without `useSearchParams`; `/?cause=` still 301s to `/donate/?cause=` (D-06), and `/donate/` passes the param to the same widget inside `<Suspense>`.
 
-_Add new decisions as `D-13`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-13
+**Reach map is drawn in stacked layers for smooth motion; phone footer closes before first paint.** (2026-11-30, T-100)
+- Live draws the whole map in one `<svg>`. Its 79 halos "breathe" with CSS animations, which can't be composited on SVG children, so the dotted land and every halo repaint on the main thread each frame (choppy, worse on the dev build). `reach-map.tsx` now stacks: land `<svg>` (painted once) → arcs `<svg>` (own layer) → halos as HTML `<i>` with a CSS radial gradient (compositor-only animation) → dots/hubs/coins `<svg id="dcReachSvg">` (takes hover/click). Script logic, timings and sizes are live's; CSS in `overrides.css`. Only z-order change: all dots now sit above all halos (live interleaves per country); not visible at normal size.
+- Flight speed is live's (`1700 + 3.2 × arc length` ms, a new coin every 950ms). Don't speed it up without the user asking: it's parity.
+- The footer's `<details>` were closed by `FooterClient` after hydration, so at ≤780px the footer was ~2,900px taller for ~1s. An inline script right after the accordions (as live) now closes them during parse; `suppressHydrationWarning` on the four `<details>`.
+- Check note: the user's Chrome has **80% zoom saved for `localhost`**, which makes everything look smaller than live. Compare at 100% (Ctrl+0) or on `127.0.0.1` (D-10).
+
+_Add new decisions as `D-14`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
@@ -75,6 +82,11 @@ _Add new decisions as `D-13`, `D-09`…: date, the decision, why, and what it af
 ## Session log
 
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
+
+### 2026-11-30 · Session 1b (Day 1 re-check, T-100)
+- **Done:** element-level probe of the whole homepage vs live at 1280 and in a 390px iframe. Every section's y and height is equal; the only element diffs are the Q-01 "Track Donation" label (nav starts 5px right of live), DB numbers (D-05), the cause hearts (D-12), and `next/image`'s `color: transparent` (invisible). Fixed reach-map stutter (layered, D-13) and the phone footer opening before hydration (D-13). typecheck + lint green.
+- **Surprises:** the user's localhost tab is at 80% zoom (cause of "fonts look different"). The Chrome tool throttles rAF to 1fps, so it can't measure frame rates; reasoned from paint cost instead. The live tab sometimes gets another extension's overlay ("Cannot access a chrome-extension:// URL"); open a fresh tab group.
+- **Next:** Day 2 from T-030.
 
 ### 2026-11-30 · Session 1 (Day 1 build) — exit gate met
 - **Done:** T-000, T-001, T-003, T-010, T-011, T-012, T-013, T-020, T-021, T-022 (T-002 was already done). Commits `b3c405d` → `c58c6cd`. `typecheck`, `lint` and `npm run build` all green.

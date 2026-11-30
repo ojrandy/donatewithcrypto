@@ -4,6 +4,11 @@
 // dcReachMap() script. Country points sized by cause count, donor-region hubs, coins flying along
 // arcs (paused off-screen / in background tabs, static routes for reduced motion), hover tooltip,
 // and click-to-filter the donate card by that country. Coin logos are our own files, not CoinGecko.
+//
+// Performance (D-13): live draws everything in one <svg>, so the 79 breathing halos (CSS animations on
+// SVG children can't be composited) repaint the whole map, dotted land included, every frame. Here the
+// same picture is split into stacked layers: static land (painted once) → arcs (own GPU layer) →
+// halos as HTML elements (compositor-only animation) → dots, hubs and coins (top layer, takes input).
 import { useEffect, useRef } from "react";
 import { PICK_COUNTRY_EVENT } from "@/components/donate/donate-widget";
 import { reachCoords, reachHubs } from "@/lib/home-copy";
@@ -16,6 +21,7 @@ const NS = "http://www.w3.org/2000/svg";
 
 export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: ReachCoin[] }) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const halosRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
 
@@ -23,7 +29,8 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     const svg = svgRef.current;
     const mapBox = boxRef.current;
     const tip = tipRef.current;
-    if (!svg || !mapBox || !tip) return;
+    const halos = halosRef.current;
+    if (!svg || !mapBox || !tip || !halos) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = (tag: string, attrs: Record<string, string | number>, parent?: Element) => {
       const n = document.createElementNS(NS, tag);
@@ -31,13 +38,13 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       parent?.appendChild(n);
       return n;
     };
-    const q = (id: string) => svg.querySelector<SVGGElement>(`#${id}`)!;
+    const q = (id: string) => mapBox.querySelector<SVGGElement>(`#${id}`)!;
     const placesLayer = q("dcReachPlaces");
     const hubLayer = q("dcReachHubs");
     const arcs = q("dcReachArcs");
     const coinLayer = q("dcReachCoinsLayer");
     const defs = svg.querySelector("defs")!;
-    [placesLayer, hubLayer, arcs, coinLayer].forEach((g) => g.replaceChildren());
+    [placesLayer, hubLayer, arcs, coinLayer, halos].forEach((g) => g.replaceChildren());
 
     const byCountry = new Map(places.filter((p) => reachCoords[p.name]).map((p) => [p.name, p]));
     const names = [...byCountry.keys()].sort((a, b) => byCountry.get(b)!.causes.length - byCountry.get(a)!.causes.length);
@@ -45,14 +52,27 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
 
     // Largest first, so smaller neighbouring countries sit on top and stay clickable.
     const placeEls: Record<string, Element> = {};
+    const haloEls: Record<string, HTMLElement> = {};
+    const vb = svg.viewBox.baseVal;
     for (const name of names) {
       const [x, y] = reachCoords[name];
       const r = (2.1 + Math.sqrt(byCountry.get(name)!.causes.length) * 1.05) * boost;
+      const R = r * 3.2;
+      const halo = document.createElement("i");
+      halo.className = "dc-reach-halo";
+      halo.style.left = `${((x - R) / vb.width) * 100}%`;
+      halo.style.top = `${((y - R) / vb.height) * 100}%`;
+      halo.style.width = `${((2 * R) / vb.width) * 100}%`;
+      halos.appendChild(halo);
+      haloEls[name] = halo;
       const g = el("g", { class: "dc-reach-place", "data-country": name }, placesLayer);
-      el("circle", { class: "halo", cx: x, cy: y, r: r * 3.2 }, g);
       el("circle", { class: "dot", cx: x, cy: y, r }, g);
       placeEls[name] = g;
     }
+    const setHot = (name: string, on: boolean) => {
+      placeEls[name]?.classList.toggle("is-hot", on);
+      haloEls[name]?.classList.toggle("is-hot", on);
+    };
     const hubNames = Object.keys(reachHubs);
     for (const h of hubNames) {
       const [x, y] = reachHubs[h];
@@ -66,7 +86,6 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
       const list = byCountry.get(name)!.causes;
       const [px, py] = reachCoords[name];
       const box = svg.getBoundingClientRect();
-      const vb = svg.viewBox.baseVal;
       const scale = box.width / vb.width;
       const x = Math.max(120, Math.min(box.width - 120, px * scale));
       const y = py * scale + (box.height - vb.height * scale) / 2;
@@ -105,16 +124,16 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     const onMove = (e: MouseEvent) => {
       const name = nearest(e);
       if (name === hovered) return;
-      if (hovered) placeEls[hovered]?.classList.remove("is-hot");
+      if (hovered) setHot(hovered, false);
       hovered = name;
       svg.style.cursor = name ? "pointer" : "";
       if (name) {
-        placeEls[name].classList.add("is-hot");
+        setHot(name, true);
         showTip(name);
       } else hideTip();
     };
     const onLeave = () => {
-      if (hovered) placeEls[hovered]?.classList.remove("is-hot");
+      if (hovered) setHot(hovered, false);
       hovered = null;
       hideTip();
     };
@@ -207,11 +226,8 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
         }
         glyph.remove();
         el("circle", { class: "dc-reach-ping", cx: r.to[0], cy: r.to[1], r: 6 }, arcs);
-        const place = placeEls[r.country];
-        if (place) {
-          place.classList.add("is-hot");
-          later(() => place.classList.remove("is-hot"), 1400);
-        }
+        setHot(r.country, true);
+        later(() => setHot(r.country, false), 1400);
         const list = byCountry.get(r.country)!.causes;
         const cause = list[Math.floor(Math.random() * list.length)];
         if (ticker) {
@@ -279,17 +295,11 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
     };
   }, [places, coins]);
 
+  const vbAttrs = { viewBox: "0 0 1000 372.2", preserveAspectRatio: "xMidYMid meet", "aria-hidden": true, focusable: "false" } as const;
   return (
     <div className="dc-reach-map" id="dcReachMap" ref={boxRef}>
-      <svg
-        ref={svgRef}
-        className="dc-reach-svg"
-        id="dcReachSvg"
-        viewBox="0 0 1000 372.2"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-        focusable="false"
-      >
+      {/* Layer 1: static land, sizes the box. */}
+      <svg className="dc-reach-svg" {...vbAttrs}>
         <defs>
           <radialGradient id="dcReachGlow">
             <stop offset="0" stopColor="#FFD58A" stopOpacity=".95" />
@@ -301,7 +311,16 @@ export function ReachMap({ places, coins }: { places: ReachPlace[]; coins: Reach
           </filter>
         </defs>
         <path className="dc-reach-land" d={reachLandPath} />
+      </svg>
+      {/* Layer 2: arcs + arrival pings. */}
+      <svg className="dc-reach-svg dc-reach-layer" {...vbAttrs}>
         <g id="dcReachArcs" />
+      </svg>
+      {/* Layer 3: halos (HTML, composited breathing). */}
+      <div className="dc-reach-halos" ref={halosRef} aria-hidden="true" />
+      {/* Layer 4: dots, hubs, flying coins; takes hover/click. */}
+      <svg ref={svgRef} className="dc-reach-svg dc-reach-layer dc-reach-top" id="dcReachSvg" {...vbAttrs}>
+        <defs />
         <g id="dcReachPlaces" />
         <g id="dcReachHubs" />
         <g id="dcReachCoinsLayer" />

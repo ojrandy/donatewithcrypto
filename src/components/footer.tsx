@@ -56,7 +56,7 @@ export function Footer() {
             </p>
           </div>
           <nav className="dcf-col dcf-causes" aria-label="Causes">
-            <details className="dcf-acc" open>
+            <details className="dcf-acc" open suppressHydrationWarning>
               <summary>Causes</summary>
               <p className="dcf-causes-top">
                 <Link href="/causes/">All causes</Link>
@@ -69,7 +69,7 @@ export function Footer() {
             </details>
           </nav>
           <nav className="dcf-col dcf-guides" aria-label="Guides">
-            <details className="dcf-acc" open>
+            <details className="dcf-acc" open suppressHydrationWarning>
               <summary>Guides</summary>
               <div className="dcf-groups">
                 {guideGroups.map((g) => (
@@ -82,7 +82,7 @@ export function Footer() {
             </details>
           </nav>
           <nav className="dcf-col" aria-label="Give">
-            <details className="dcf-acc" open>
+            <details className="dcf-acc" open suppressHydrationWarning>
               <summary>Give</summary>
               <ul>
                 {giveLinks.map((l) => li(l))}
@@ -91,12 +91,21 @@ export function Footer() {
             </details>
           </nav>
           <nav className="dcf-col" aria-label="About">
-            <details className="dcf-acc" open>
+            <details className="dcf-acc" open suppressHydrationWarning>
               <summary>About</summary>
               <ul>{aboutLinks.map((l) => li(l))}</ul>
             </details>
           </nav>
         </div>
+        {/* As live: close the accordions on phones before first paint, not after hydration
+            (otherwise the footer renders ~2,900px taller for a moment at ≤780px). FooterClient
+            keeps them in sync when the viewport crosses 780px. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){if(!window.matchMedia('(max-width: 780px)').matches)return;document.querySelectorAll('.dcf-acc').forEach(function(d){d.removeAttribute('open')})})();",
+          }}
+        />
 
         <div className="dcf-newsletter">
           <div>

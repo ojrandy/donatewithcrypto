@@ -1,2 +1,16 @@
 /* Parity fixes on top of the verbatim live CSS. Each rule says which probe mismatch it fixes.
    Preflight/normalize differences go in @layer base so they never beat a real dc-* rule. */
+
+/* Reach map performance (D-13): same picture as live's single <svg>, split into stacked layers so the
+   breathing halos run on the compositor and the dotted land is painted once (see reach-map.tsx). */
+.dc-reach-layer { position: absolute; inset: 0; height: 100%; will-change: transform; }
+.dc-reach-layer:not(.dc-reach-top) { pointer-events: none; }
+.dc-reach-halos { position: absolute; inset: 0; pointer-events: none; }
+.dc-reach-halo {
+  position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; opacity: .55;
+  background: radial-gradient(closest-side, rgba(255,213,138,.95) 0%, rgba(232,163,61,.55) 45%, rgba(232,163,61,0) 100%);
+}
+.dc-reach-halo.is-hot { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .dc-reach-halo { animation: dc-reach-breathe 3.6s ease-in-out infinite; }
+}

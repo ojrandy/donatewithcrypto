@@ -103,4 +103,4 @@ Add rows here as `T-1xx` with the same columns, and reference the doc 09 entry t
 
 | ID | Task | Needs | Spec | Acceptance | Status | Note |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| T-100 | Day 1 re-check vs live (user request): full-page probe @1280 + 390; fix reach-map stutter and phone footer flash | T-022 | [03 §Comparison method](03-UI-PARITY-SPEC.md#comparison-method), [D-13](09-DECISIONS-AND-LOG.md#d-13) | Every home section y/height = live at 1280 and 390; map same look, layered; footer closed before hydration | done | 2026-11-30: only diffs left are Q-01 label (nav 5px) and D-05 numbers; map split into 4 layers (halos composited); footer inline script (22,253px from first parse) |
