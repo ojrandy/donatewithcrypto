@@ -1,0 +1,400 @@
+{
+ "note": "Homepage \"Causes donors are backing this year\" pool, copied from the live site. Lead causes show first; the rest are shuffled on each visit, as live.",
+ "causes": [
+  {
+   "slug": "depopulating-villages-elder-fund",
+   "lead": true,
+   "image": "/media/2026-10-Romania.jpg"
+  },
+  {
+   "slug": "youth-employment-bridge-program",
+   "lead": true,
+   "image": "/media/2026-10-Tunisia.jpeg"
+  },
+  {
+   "slug": "womens-cooperative-alliance",
+   "lead": true,
+   "image": "/media/2026-10-Bolivia.webp"
+  },
+  {
+   "slug": "post-coup-refugee-support-fund",
+   "lead": true,
+   "image": "/media/2026-10-Myanmar.jpg"
+  },
+  {
+   "slug": "interfaith-coexistence-youth-program",
+   "lead": true,
+   "image": "/media/2026-10-Israel.jpg"
+  },
+  {
+   "slug": "cyclone-resilient-housing-fund",
+   "lead": true,
+   "image": "/media/2026-10-Vanuatu.jpg"
+  },
+  {
+   "slug": "girls-secondary-education-fund",
+   "lead": false,
+   "image": "/media/2026-10-Afghanistan.jpg"
+  },
+  {
+   "slug": "rural-scholars-fund",
+   "lead": false,
+   "image": "/media/2026-10-Phillipines.jpg"
+  },
+  {
+   "slug": "rural-girls-schooling-fund",
+   "lead": false,
+   "image": "/media/2026-10-Mali.jpeg"
+  },
+  {
+   "slug": "second-chance-education-fund",
+   "lead": false,
+   "image": "/media/2026-10-Brazil.jpeg"
+  },
+  {
+   "slug": "indigenous-language-literacy-project",
+   "lead": false,
+   "image": "/media/2026-10-Guatemala.jpg"
+  },
+  {
+   "slug": "displaced-childrens-schooling-fund",
+   "lead": false,
+   "image": "/media/2026-10-Colombia.jpg"
+  },
+  {
+   "slug": "adult-literacy-network",
+   "lead": false,
+   "image": "/media/2026-10-Chad.JPG.jpeg"
+  },
+  {
+   "slug": "displaced-childrens-learning-fund",
+   "lead": false,
+   "image": "/media/2026-10-Burkinafaso.jpg"
+  },
+  {
+   "slug": "afghan-refugee-childrens-schooling-fund",
+   "lead": false,
+   "image": "/media/2026-10-Pakistan.jpg"
+  },
+  {
+   "slug": "anglophone-regions-education-fund",
+   "lead": false,
+   "image": "/media/2026-10-Cameroon.jpg"
+  },
+  {
+   "slug": "girls-secondary-scholarship-fund",
+   "lead": false,
+   "image": "/media/2026-10-Tanzania.jpg"
+  },
+  {
+   "slug": "mental-health-access-network",
+   "lead": false,
+   "image": "/media/2026-10-Portugal.jpg"
+  },
+  {
+   "slug": "tb-hiv-co-infection-clinic-fund",
+   "lead": false,
+   "image": "/media/2026-10-Southafrica-1.jpg"
+  },
+  {
+   "slug": "malnutrition-screening-program",
+   "lead": false,
+   "image": "/media/2026-10-Yemen.jpg"
+  },
+  {
+   "slug": "maternal-health-access-fund",
+   "lead": false,
+   "image": "/media/2026-10-Southsudan.jpg"
+  },
+  {
+   "slug": "community-nutrition-program",
+   "lead": false,
+   "image": "/media/2026-10-Ethiopia.webp"
+  },
+  {
+   "slug": "drought-malnutrition-treatment-fund",
+   "lead": false,
+   "image": "/media/2026-10-Somalia.jpg"
+  },
+  {
+   "slug": "rural-clinic-rebuilding-fund",
+   "lead": false,
+   "image": "/media/2026-10-Centralafricanrepublic.jpg"
+  },
+  {
+   "slug": "refugee-settlement-health-posts",
+   "lead": false,
+   "image": "/media/2026-10-Uganda.jpg"
+  },
+  {
+   "slug": "remote-maternal-health-fund",
+   "lead": false,
+   "image": "/media/2026-10-PapuaNewGuinea.webp"
+  },
+  {
+   "slug": "sudan-famine-response-coalition",
+   "lead": false,
+   "image": "/media/2026-10-Sudan.webp"
+  },
+  {
+   "slug": "economic-collapse-relief-network",
+   "lead": false,
+   "image": "/media/2026-10-Venezuela.jpeg"
+  },
+  {
+   "slug": "sahel-food-security-coalition",
+   "lead": false,
+   "image": "/media/2026-10-Niger.jpeg"
+  },
+  {
+   "slug": "elder-poverty-relief-trust",
+   "lead": false,
+   "image": "/media/2026-10-Southkorea.jpg"
+  },
+  {
+   "slug": "working-poor-support-network",
+   "lead": false,
+   "image": "/media/2026-10-Canada.jpg"
+  },
+  {
+   "slug": "emergency-shelter-meals-fund",
+   "lead": false,
+   "image": "/media/2026-10-France.jpg"
+  },
+  {
+   "slug": "homeless-support-network",
+   "lead": false,
+   "image": "/media/2026-10-Germany.jpeg"
+  },
+  {
+   "slug": "displacement-camp-food-fund",
+   "lead": false,
+   "image": "/media/2026-10-Djibouti.jpeg"
+  },
+  {
+   "slug": "senior-meal-delivery-fund",
+   "lead": false,
+   "image": "/media/2026-10-Sweden.jpg"
+  },
+  {
+   "slug": "family-nutrition-recovery-fund",
+   "lead": false,
+   "image": "/media/2026-10-SriLanka.jpg"
+  },
+  {
+   "slug": "southern-drought-hunger-relief",
+   "lead": false,
+   "image": "/media/2026-10-Madagascar.jpg"
+  },
+  {
+   "slug": "drought-recovery-seed-fund",
+   "lead": false,
+   "image": "/media/2026-10-Zimbabwe.jpg"
+  },
+  {
+   "slug": "gaza-wash-emergency-response",
+   "lead": false,
+   "image": "/media/2026-10-Palestine.jpg"
+  },
+  {
+   "slug": "school-sanitation-block-fund",
+   "lead": false,
+   "image": "/media/2026-10-Nigeria.webp"
+  },
+  {
+   "slug": "returnee-water-repair-fund",
+   "lead": false,
+   "image": "/media/2026-10-Syria.webp"
+  },
+  {
+   "slug": "mekong-delta-clean-water-fund",
+   "lead": false,
+   "image": "/media/2026-10-Vietnam.jpg"
+  },
+  {
+   "slug": "earthquake-emergency-fund",
+   "lead": false,
+   "image": "/media/2026-10-Morocco.jpeg"
+  },
+  {
+   "slug": "flood-recovery-trust",
+   "lead": false,
+   "image": "/media/2026-10-Greece.jpg"
+  },
+  {
+   "slug": "cyclone-recovery-fund",
+   "lead": false,
+   "image": "/media/2026-10-Mozambique.jpg"
+  },
+  {
+   "slug": "landmine-clearance-fund",
+   "lead": false,
+   "image": "/media/2026-10-Cambodia-1.jpg"
+  },
+  {
+   "slug": "earthquake-housing-recovery-fund",
+   "lead": false,
+   "image": "/media/2026-10-Turkey.jpg"
+  },
+  {
+   "slug": "rohingya-refugee-support-fund",
+   "lead": false,
+   "image": "/media/2026-10-Bangladesh.jpg"
+  },
+  {
+   "slug": "syrian-refugee-resettlement-trust",
+   "lead": false,
+   "image": "/media/2026-10-Jordan.jpg"
+  },
+  {
+   "slug": "ukrainian-refugee-support-network",
+   "lead": false,
+   "image": "/media/2026-10-Poland.jpg"
+  },
+  {
+   "slug": "congolese-displacement-fund",
+   "lead": false,
+   "image": "/media/2026-10-Congo.jpg"
+  },
+  {
+   "slug": "lebanon-displaced-families-fund",
+   "lead": false,
+   "image": "/media/2026-10-Lebanon.jpg"
+  },
+  {
+   "slug": "migrant-shelter-network",
+   "lead": false,
+   "image": "/media/2026-10-Mexico.jpg"
+  },
+  {
+   "slug": "venezuelan-migrant-integration-fund",
+   "lead": false,
+   "image": "/media/2026-10-Peru.jpg"
+  },
+  {
+   "slug": "orphan-care-alliance",
+   "lead": false,
+   "image": "/media/2026-10-Moldova.jpg"
+  },
+  {
+   "slug": "street-children-outreach-program",
+   "lead": false,
+   "image": "/media/2026-10-India.jpg"
+  },
+  {
+   "slug": "youth-employment-bridge-fund",
+   "lead": false,
+   "image": "/media/2026-10-Spain.jpg"
+  },
+  {
+   "slug": "youth-employment-support-fund",
+   "lead": false,
+   "image": "/media/2026-10-Finland.jpeg"
+  },
+  {
+   "slug": "rural-youth-support-network",
+   "lead": false,
+   "image": "/media/2026-10-Malawi.jpg"
+  },
+  {
+   "slug": "youth-violence-prevention-fund",
+   "lead": false,
+   "image": "/media/2026-10-Honduras-1.jpg"
+  },
+  {
+   "slug": "widow-property-rights-fund",
+   "lead": false,
+   "image": "/media/2026-10-Nepal.jpg"
+  },
+  {
+   "slug": "cloud-forest-trust",
+   "lead": false,
+   "image": "/media/2026-10-Costarica.gif"
+  },
+  {
+   "slug": "coastal-cleanup-trust",
+   "lead": false,
+   "image": "/media/2026-10-Ghana.jpg"
+  },
+  {
+   "slug": "island-climate-adaptation-fund",
+   "lead": false,
+   "image": "/media/2026-10-Tuvalu.jpg"
+  },
+  {
+   "slug": "anti-poaching-coalition",
+   "lead": false,
+   "image": "/media/2026-10-Zambia.jpg"
+  },
+  {
+   "slug": "gang-violence-legal-aid-fund",
+   "lead": false,
+   "image": "/media/2026-10-Haiti.jpeg"
+  },
+  {
+   "slug": "land-rights-defense-fund",
+   "lead": false,
+   "image": "/media/2026-10-Indonesia.jpg"
+  },
+  {
+   "slug": "isolation-relief-program",
+   "lead": false,
+   "image": "/media/2026-10-Japan.jpeg"
+  },
+  {
+   "slug": "winter-fuel-support-trust",
+   "lead": false,
+   "image": "/media/2026-10-UnitedKingdom.webp"
+  },
+  {
+   "slug": "rural-isolation-relief-fund",
+   "lead": false,
+   "image": "/media/2026-10-UnitedStates.jpg"
+  },
+  {
+   "slug": "aging-in-place-support-program",
+   "lead": false,
+   "image": "/media/2026-10-Netherlands.jpeg"
+  },
+  {
+   "slug": "rural-aged-care-fund",
+   "lead": false,
+   "image": "/media/2026-10-Australia-1.jpg"
+  },
+  {
+   "slug": "rural-elder-care-cooperative",
+   "lead": false,
+   "image": "/media/2026-10-Bulgaria.jpg"
+  },
+  {
+   "slug": "community-care-visits-program",
+   "lead": false,
+   "image": "/media/2026-10-Belarus.jpg"
+  },
+  {
+   "slug": "buddhist-temple-disaster-relief-network",
+   "lead": false,
+   "image": "/media/2026-10-Thailand.jpg"
+  },
+  {
+   "slug": "congregational-support-network",
+   "lead": false,
+   "image": "/media/2026-10-Ukraine.jpg"
+  },
+  {
+   "slug": "informal-settlement-upgrading-project",
+   "lead": false,
+   "image": "/media/2026-10-Kenya.jpg"
+  },
+  {
+   "slug": "at-risk-youth-housing-fund",
+   "lead": false,
+   "image": "/media/2026-10-Italy.jpg"
+  },
+  {
+   "slug": "karabakh-refugee-housing-fund",
+   "lead": false,
+   "image": "/media/2026-10-Armenia.jpeg"
+  }
+ ]
+}

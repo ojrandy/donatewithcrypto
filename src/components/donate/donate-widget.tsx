@@ -1,853 +1,881 @@
 "use client";
 
-import Image from "next/image";
+// The live homepage donate card (P-21, T-022): markup and class names copied from #dcDonateCard on
+// donatecrypto.co (styles in src/styles/dc/home.css + dcx.css). The logic is ours (F-01): the
+// submitDonation / addReceiptEmail server actions, shared TXID validation, ?cause= preselect,
+// monthly-needs-email, honeypot. Differences from live are logged in doc 09 (D-12).
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import QRCode from "qrcode";
-import {
-  AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Copy, Info, Loader2, Printer, Search, X,
-} from "lucide-react";
 import type { DonateData } from "@/lib/data";
-import { normalizeTxid, txidProblem } from "@/lib/txid";
-import { cx, money2 } from "@/lib/format";
+import { normalizeTxid, txidProblem, explorerUrl } from "@/lib/txid";
+import { partnerFundsLine } from "@/lib/home-copy";
 import { addReceiptEmail, submitDonation } from "@/app/actions";
-import { CategoryIcon } from "../ui";
+import { CauseFund } from "./cause-fund";
 
 type Coin = DonateData["coins"][number];
 type Cause = DonateData["causes"][number];
-type Step = "cause" | "amount" | "send" | "confirm" | "done";
+type StepId = "dcStepBrowse" | "dcStepAmount" | "dcStepAddress" | "dcStepConfirm" | "dcStepSuccess";
 
-const PRESETS = [25, 50, 100, 250, 500, 1000];
-const STEPS: { key: Step; label: string }[] = [
-  { key: "cause", label: "Cause" },
-  { key: "amount", label: "Amount" },
-  { key: "send", label: "Send" },
-  { key: "confirm", label: "Confirm" },
-];
+/** Other parts of the homepage (top-causes carousel, reach map) talk to the card through these events. */
+export const PICK_CAUSE_EVENT = "dc:pick-cause";
+export const PICK_COUNTRY_EVENT = "dc:pick-country";
 
-export function DonateWidget({ data, compact = false }: { data: DonateData; compact?: boolean }) {
-  const params = useSearchParams();
-  const initial = params.get("cause");
+const money = (n: number) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const STABLE = new Set(["usdc", "usdt"]);
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function CoinLogo({ coin, size }: { coin: Pick<Coin, "key" | "ticker">; size: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- live markup: a plain img filling its round holder
+    <img
+      src={`/coins/${coin.key}.png`}
+      alt={coin.ticker}
+      width={size}
+      height={size}
+      style={{ width: "100%", height: "100%", objectFit: "contain", borderRadius: "50%" }}
+    />
+  );
+}
+
+function useCopy(): [string | null, (key: string, text: string) => void] {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = (key: string, text: string) => {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopied(key);
+        setTimeout(() => setCopied((k) => (k === key ? null : k)), 1800);
+      })
+      .catch(() => {
+        /* clipboard blocked: the value is still selectable */
+      });
+  };
+  return [copied, copy];
+}
+
+export function DonateWidget({
+  data,
+  siteUrl,
+  initialCause = null,
+}: {
+  data: DonateData;
+  siteUrl: string;
+  /** /donate/?cause=<slug> preselects a cause (the /donate/ page reads the param and passes it in). */
+  initialCause?: string | null;
+}) {
+  const initial = initialCause;
   const bySlug = useMemo(() => new Map(data.causes.map((c) => [c.slug, c])), [data.causes]);
-  const catBySlug = useMemo(() => new Map(data.categories.map((c) => [c.slug, c])), [data.categories]);
-  const countryBySlug = useMemo(() => new Map(data.countries.map((c) => [c.slug, c])), [data.countries]);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copied, copy] = useCopy();
 
-  const [step, setStep] = useState<Step>(initial && bySlug.has(initial) ? "amount" : "cause");
-  const [cause, setCause] = useState<Cause | null>(initial ? bySlug.get(initial) ?? null : null);
-  const [amount, setAmount] = useState("100");
+  /* ------------------------------------------------------------------ state */
+  const [step, setStep] = useState<StepId>(initial && bySlug.has(initial) ? "dcStepAmount" : "dcStepBrowse");
+  const [cause, setCause] = useState<Cause | null>(initial ? (bySlug.get(initial) ?? null) : null);
+  const [q, setQ] = useState("");
+  const [country, setCountry] = useState("");
+  const [openCats, setOpenCats] = useState<Set<string>>(new Set());
+  const [amount, setAmount] = useState("");
   const [frequency, setFrequency] = useState<"one_time" | "monthly">("one_time");
+  const [freqEmail, setFreqEmail] = useState("");
   const [amplify, setAmplify] = useState(false);
   const [coin, setCoin] = useState<Coin | null>(null);
-  const [email, setEmail] = useState("");
-  const [result, setResult] = useState<{ reference: string; createdAt: string; hadEmail: boolean } | null>(null);
-  const top = useRef<HTMLDivElement>(null);
+  const [qr, setQr] = useState<string | null>(null);
+  const [txid, setTxid] = useState("");
+  const [txidError, setTxidError] = useState("");
+  const [receiptEmail, setReceiptEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [hp, setHp] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [pending, startSubmit] = useTransition();
+  const [result, setResult] = useState<{ reference: string; createdAt: string; txid: string; email: string } | null>(null);
+  const [addEmail, setAddEmail] = useState("");
+  const [addEmailState, setAddEmailState] = useState<{ status: "idle" | "saving" | "saved"; error: string }>({
+    status: "idle",
+    error: "",
+  });
 
-  // If the ?cause= param changes while mounted (client navigation), preselect it.
+  // A new ?cause= during client navigation preselects it (adjust state during render, not in an effect).
   const [seenParam, setSeenParam] = useState(initial);
   if (initial !== seenParam) {
     setSeenParam(initial);
     if (initial && bySlug.has(initial)) {
       setCause(bySlug.get(initial)!);
-      setStep("amount");
+      setStep("dcStepAmount");
     }
   }
 
-  const go = (s: Step) => {
-    setStep(s);
-    requestAnimationFrame(() => {
-      const el = top.current;
-      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  /* ------------------------------------------------------------------ navigation, as live showStep() */
+  const firstRender = useRef(true);
+  useEffect(() => {
+    // Every step change scrolls the card into view and focuses the step (live behavior). A ?cause= deep link
+    // on first load does the same, since live selects the cause on load.
+    if (firstRender.current) {
+      firstRender.current = false;
+      if (step === "dcStepBrowse") return;
+    }
+    const card = cardRef.current;
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(step === "dcStepSuccess" ? "dcConfTitle" : step);
+    el?.focus({ preventScroll: true });
+  }, [step]);
+
+  const selectCause = (c: Cause) => {
+    setCause(c);
+    setStep("dcStepAmount");
+  };
+
+  // Homepage carousel "Donate" buttons and reach-map clicks drive the card.
+  useEffect(() => {
+    const onCause = (e: Event) => {
+      const c = bySlug.get((e as CustomEvent<string>).detail);
+      if (!c) return;
+      setCause(c);
+      setStep("dcStepAmount");
+    };
+    const onCountry = (e: Event) => {
+      setCountry((e as CustomEvent<string>).detail);
+      setStep("dcStepBrowse");
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    // Links to #dcStepBrowse ("Donate now", the closing CTA) bring the card back to the browse step (live CTA handler).
+    const onLink = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href$='#dcStepBrowse']");
+      if (!a || new URL((a as HTMLAnchorElement).href).pathname !== window.location.pathname) return;
+      e.preventDefault();
+      setStep("dcStepBrowse");
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.addEventListener("click", onLink);
+    window.addEventListener(PICK_CAUSE_EVENT, onCause);
+    window.addEventListener(PICK_COUNTRY_EVENT, onCountry);
+    return () => {
+      document.removeEventListener("click", onLink);
+      window.removeEventListener(PICK_CAUSE_EVENT, onCause);
+      window.removeEventListener(PICK_COUNTRY_EVENT, onCountry);
+    };
+  }, [bySlug]);
+
+  /* ------------------------------------------------------------------ browse step */
+  const countries = useMemo(() => {
+    const used = new Map(data.causes.map((c) => [c.country, c.countryName]));
+    const list = [...used.entries()].filter(([s]) => s !== "global").sort((a, b) => a[1].localeCompare(b[1]));
+    if (used.has("global")) list.push(["global", used.get("global")!]);
+    return list;
+  }, [data.causes]);
+
+  const groups = useMemo(
+    () =>
+      data.categories
+        .map((cat) => ({ cat, causes: data.causes.filter((c) => c.cat === cat.slug) }))
+        .filter((g) => g.causes.length > 0),
+    [data],
+  );
+
+  const needle = q.trim().toLowerCase();
+  const filtering = needle !== "" || country !== "";
+  const matches = (c: Cause) =>
+    (country === "" || c.country === country) &&
+    (needle === "" ||
+      [c.name, c.desc, c.partner ?? "", c.partnerInfo?.track ?? "", c.countryName].join(" ").toLowerCase().includes(needle));
+  const anyVisible = !filtering || groups.some((g) => g.causes.some(matches));
+
+  // Clearing the filters closes every category again (live applyFilters()).
+  const setFilter = (nextQ: string, nextCountry: string) => {
+    setQ(nextQ);
+    setCountry(nextCountry);
+    if (!nextQ.trim() && !nextCountry) setOpenCats(new Set());
+  };
+
+  /* ------------------------------------------------------------------ amount step */
+  const amt = parseFloat(amount);
+  const amtOk = amt >= 1;
+  const showAmtErr = amount !== "" && !amtOk;
+  const emailOk = frequency === "one_time" || emailRe.test(freqEmail.trim());
+  const ready = amtOk && !!coin && emailOk;
+  const causeAmount = amtOk ? Math.round(amt * 100) / 100 : 0;
+  const amplifyAmount = amplify ? +(causeAmount * 0.05).toFixed(2) : 0;
+  const total = +(causeAmount + amplifyAmount).toFixed(2);
+
+  const toAddress = () => {
+    if (!ready || !coin) return;
+    setQr(null);
+    QRCode.toDataURL(coin.address, { margin: 4, scale: 6, color: { dark: "#000000", light: "#ffffff" } })
+      .then(setQr)
+      .catch(() => setQr(null));
+    setStep("dcStepAddress");
+  };
+
+  /* ------------------------------------------------------------------ confirm step */
+  const submit = () => {
+    if (!cause || !coin || pending) return;
+    if (hp) return;
+    const normalized = normalizeTxid(txid, coin.txFormat);
+    const problem = txidProblem(normalized, coin);
+    setTxidError(problem);
+    if (problem) {
+      document.getElementById("dcTxidInput")?.focus();
+      return;
+    }
+    setTxid(normalized);
+    setSubmitError("");
+    const email = receiptEmail.trim();
+    startSubmit(async () => {
+      try {
+        const res = await submitDonation({
+          causeSlug: cause.slug,
+          amountUsd: causeAmount,
+          frequency,
+          amplify,
+          coinKey: coin.key,
+          txid: normalized,
+          email,
+          message,
+        });
+        if (res.ok) {
+          setResult({ reference: res.reference, createdAt: res.createdAt, txid: normalized, email });
+          setAddEmailState({ status: "idle", error: "" });
+          setStep("dcStepSuccess");
+        } else if (res.field === "txid") {
+          setTxidError(res.error);
+        } else {
+          setSubmitError(res.error);
+        }
+      } catch {
+        setSubmitError("We couldn’t reach the server. Check your connection and try again — your transaction is safe on the blockchain.");
+      }
     });
   };
 
-  const amountNum = Number(amount);
-  const total = amplify ? amountNum * 1.05 : amountNum;
-  const stepIndex = STEPS.findIndex((s) => s.key === step);
+  const donateAgain = () => {
+    setAmount("");
+    setTxid("");
+    setReceiptEmail("");
+    setMessage("");
+    setTxidError("");
+    setSubmitError("");
+    setResult(null);
+    setAddEmail("");
+    setStep("dcStepBrowse");
+  };
 
-  return (
-    <div ref={top} id="donate-widget" className="card scroll-mt-24 overflow-hidden">
-      {step !== "done" && (
-        <ol className="flex border-b border-line bg-cream/50 text-xs font-semibold sm:text-sm" aria-label="Donation steps">
-          {STEPS.map((s, i) => (
-            <li
-              key={s.key}
-              aria-current={i === stepIndex ? "step" : undefined}
-              className={cx(
-                "flex flex-1 items-center justify-center gap-2 px-2 py-3.5",
-                i === stepIndex ? "text-ink" : i < stepIndex ? "text-success" : "text-faint",
-              )}
-            >
-              <span
-                className={cx(
-                  "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.7rem]",
-                  i === stepIndex ? "bg-navy text-white" : i < stepIndex ? "bg-success text-white" : "bg-sand text-muted",
-                )}
-              >
-                {i < stepIndex ? <Check size={13} strokeWidth={3} /> : i + 1}
+  /* ------------------------------------------------------------------ render helpers */
+  const partnerBox = (c: Cause) => {
+    const p = c.partnerInfo;
+    const post = data.countryPosts[c.country];
+    if (!p && !post) return null;
+    const regs = p?.registrations ?? [];
+    const facts = regs.filter((r) => /^(Founded|Headquarters)/.test(r));
+    const line1 = [p?.country, ...regs.filter((r) => !facts.includes(r))].filter(Boolean).join(" · ");
+    const meta = [line1, facts.join(" · ")].filter(Boolean);
+    return (
+      <div className="dc-flow-partner" id="dcChosenCausePartner">
+        {p && (
+          <>
+            <span className="dc-flow-partner-label">Organization</span>
+            <strong>{p.name}</strong>
+            {meta.map((m) => (
+              <span key={m}>
+                <br />
+                {m}
               </span>
-              <span className="hidden sm:inline">{s.label}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <div className={cx("p-5 sm:p-8", compact && "sm:p-7")}>
-        {cause && step !== "cause" && step !== "done" && (
-          <div className="mb-6 flex items-start justify-between gap-4 rounded-2xl border border-line bg-paper p-4">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Your gift goes to</p>
-              <p className="mt-1 font-bold text-ink">{cause.name}</p>
-              <p className="text-sm text-muted">
-                {catBySlug.get(cause.cat)?.name} · {countryBySlug.get(cause.country)?.name}
-                {cause.partner ? ` · ${cause.partner}` : ""}
-              </p>
-            </div>
-            {step === "amount" && (
-              <button type="button" onClick={() => go("cause")} className="link shrink-0 text-sm">
-                Change
-              </button>
+            ))}
+            <br />
+            Verified by our team on {p.verified}
+            {p.track && (
+              <span className="dc-flow-partner-track">
+                <b>Track record:</b> {p.track}
+              </span>
             )}
-          </div>
+            <span className="dc-flow-partner-funds">
+              <b>How they receive funds:</b> {partnerFundsLine.split("{name}").join(p.name)}
+            </span>
+          </>
         )}
-
-        {step === "cause" && (
-          <CauseStep
-            data={data}
-            catBySlug={catBySlug}
-            countryBySlug={countryBySlug}
-            onPick={(c) => {
-              setCause(c);
-              go("amount");
-            }}
-          />
-        )}
-
-        {step === "amount" && cause && (
-          <AmountStep
-            data={data}
-            amount={amount}
-            setAmount={setAmount}
-            frequency={frequency}
-            setFrequency={setFrequency}
-            amplify={amplify}
-            setAmplify={setAmplify}
-            coin={coin}
-            setCoin={setCoin}
-            email={email}
-            setEmail={setEmail}
-            onNext={() => go("send")}
-          />
-        )}
-
-        {step === "send" && coin && (
-          <SendStep coin={coin} total={total} amplify={amplify} onBack={() => go("amount")} onNext={() => go("confirm")} />
-        )}
-
-        {step === "confirm" && coin && cause && (
-          <ConfirmStep
-            coin={coin}
-            email={email}
-            setEmail={setEmail}
-            requireEmail={frequency === "monthly"}
-            onBack={() => go("send")}
-            submit={async (txid, message) => {
-              const res = await submitDonation({
-                causeSlug: cause.slug,
-                amountUsd: amountNum,
-                frequency,
-                amplify,
-                coinKey: coin.key,
-                txid,
-                email,
-                message,
-              });
-              if (res.ok) {
-                setResult({ reference: res.reference, createdAt: res.createdAt, hadEmail: !!email.trim() });
-                go("done");
-              }
-              return res;
-            }}
-          />
-        )}
-
-        {step === "done" && result && cause && coin && (
-          <DoneStep
-            result={result}
-            cause={cause}
-            coin={coin}
-            total={total}
-            onAnother={() => {
-              setResult(null);
-              setCause(null);
-              setCoin(null);
-              go("cause");
-            }}
-          />
+        {post && (
+          <span className="dc-flow-country">
+            <Link href={post.href}>Read our guide to giving in {c.countryName} &rarr;</Link>{" "}
+            <span lang={post.lang} dir={post.dir}>
+              {post.title}
+            </span>
+          </span>
         )}
       </div>
-    </div>
-  );
-}
+    );
+  };
 
-/* =============================================================================== step 1 */
+  const stepClass = (id: StepId) => `dc-flow${step === id ? " dc-active" : ""}`;
+  const shareUrl = cause ? `${siteUrl}/cause/${cause.slug}/` : "";
 
-function CauseStep({
-  data,
-  catBySlug,
-  countryBySlug,
-  onPick,
-}: {
-  data: DonateData;
-  catBySlug: Map<string, DonateData["categories"][number]>;
-  countryBySlug: Map<string, DonateData["countries"][number]>;
-  onPick: (c: Cause) => void;
-}) {
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState("");
-  const [country, setCountry] = useState("");
-  const [limit, setLimit] = useState(8);
-  const searchId = useId();
+  // "Amount to send": stablecoins are exact; for the rest we don't call a third-party price API (D-04),
+  // so the box shows the USD value and tells the donor to convert in their wallet, like live's no-rate state.
+  const amountValue = coin ? (STABLE.has(coin.key) ? `${total.toFixed(2)} ${coin.ticker}` : `${money(total)} in ${coin.ticker}`) : "";
+  const amountNote = coin
+    ? STABLE.has(coin.key)
+      ? `1 ${coin.ticker} ≈ $1.00 — stablecoin, price doesn’t move`
+      : `Send ${money(total)} worth of ${coin.ticker} using your wallet’s or exchange’s own price.`
+    : "";
 
-  const countriesWithCauses = useMemo(() => {
-    const used = new Set(data.causes.map((c) => c.country));
-    return data.countries.filter((c) => used.has(c.slug));
-  }, [data]);
-
-  const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return data.causes.filter((c) => {
-      if (cat && c.cat !== cat) return false;
-      if (country && c.country !== country) return false;
-      if (!needle) return true;
-      const hay = `${c.name} ${c.desc} ${c.partner ?? ""} ${countryBySlug.get(c.country)?.name ?? ""} ${catBySlug.get(c.cat)?.name ?? ""}`.toLowerCase();
-      return needle.split(/\s+/).every((w) => hay.includes(w));
-    });
-  }, [q, cat, country, data.causes, catBySlug, countryBySlug]);
-
+  const shortTx = (t: string) => (t.length > 22 ? `${t.slice(0, 10)}…${t.slice(-8)}` : t);
 
   return (
-    <div id="dcStepBrowse">
-      <h2 className="display text-2xl text-ink sm:text-3xl">Choose a cause</h2>
-      <p className="mt-2 text-ink-2">Search {data.causes.length} vetted causes, or narrow by country and category.</p>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_220px]">
-        <div className="relative">
-          <label htmlFor={searchId} className="sr-only">
-            Search causes
-          </label>
-          <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+    <div className="dc-donate-card" id="dcDonateCard" data-nosnippet="" ref={cardRef}>
+      {/* ------------------------------------------------------------------ 1. browse */}
+      <div id="dcStepBrowse" tabIndex={-1} style={{ display: step === "dcStepBrowse" ? "block" : "none" }}>
+        <h2>Ready to donate?</h2>
+        <div className="dc-donate-sub">Select country, Search by name or browse by category, then select a cause to donate to</div>
+        <div className="dc-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4A5170" strokeWidth="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           <input
-            id={searchId}
             type="search"
+            id="dcCauseSearch"
+            aria-label="Search causes"
+            placeholder="Search causes, e.g. &quot;clean water&quot;"
             value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setLimit(8);
-            }}
-            placeholder="Try “clean water”, “Ukraine” or an organization…"
-            className="field pl-10"
-            autoComplete="off"
+            onChange={(e) => setFilter(e.target.value, country)}
           />
         </div>
-        <label className="sr-only" htmlFor={`${searchId}-country`}>
-          Select country
-        </label>
-        <select id={`${searchId}-country`} value={country} onChange={(e) => {
-            setCountry(e.target.value);
-            setLimit(8);
-          }} className="field">
-          <option value="">All countries</option>
-          {countriesWithCauses.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
+        <select
+          className="dc-country-select"
+          id="dcCountrySelect"
+          aria-label="Filter causes by country"
+          value={country}
+          onChange={(e) => setFilter(q, e.target.value)}
+        >
+          <option value="">Select Country</option>
+          {countries.map(([slug, name]) => (
+            <option key={slug} value={slug}>
+              {name}
             </option>
           ))}
         </select>
+        <div className="dc-accordion" id="dcAccordion">
+          {groups.map(({ cat, causes }) => {
+            const catMatches = !filtering || causes.some(matches);
+            const open = filtering ? catMatches : openCats.has(cat.slug);
+            return (
+              <div key={cat.slug} className={`dc-acc-item${open ? " dc-open" : ""}`} style={{ display: catMatches ? undefined : "none" }}>
+                <button
+                  type="button"
+                  className="dc-acc-head"
+                  aria-expanded={open}
+                  onClick={() =>
+                    setOpenCats((prev) => {
+                      const next = new Set(prev);
+                      if (open) next.delete(cat.slug);
+                      else next.add(cat.slug);
+                      return next;
+                    })
+                  }
+                >
+                  <span>
+                    {cat.name}
+                    <span className="dc-acc-count">({causes.length})</span>
+                  </span>
+                  <svg className="dc-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5170" strokeWidth="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div className="dc-acc-body">
+                  {causes.map((c) => {
+                    const post = data.countryPosts[c.country];
+                    return (
+                      <div key={c.slug} className="dc-cause-row-wrap" style={{ display: !filtering || matches(c) ? undefined : "none" }}>
+                        <button type="button" className="dc-cause-row" data-country={c.countryName} onClick={() => selectCause(c)}>
+                          <span className="dc-cause-info">
+                            <span className="dc-cause-name">{c.name}</span>
+                            <span className="dc-cause-preview">{c.desc}</span>
+                            {c.partner && <span className="dc-cause-partner">Organization: {c.partner}</span>}
+                            {c.partnerInfo?.track && (
+                              <span className="dc-cause-track">
+                                <b>Track record:</b> {c.partnerInfo.track}
+                              </span>
+                            )}
+                            <span className="dcx dcx-rowfund">
+                              <CauseFund t={c.totals} goalYear={data.goalYear} />
+                            </span>
+                          </span>
+                          <span className="dc-cause-loc">{c.countryName}</span>
+                        </button>
+                        {post && (
+                          <Link className="dc-cause-country-link" href={post.href}>
+                            About giving in {c.countryName} →
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="dc-no-match" id="dcNoMatch" style={{ display: anyVisible ? "none" : "block" }}>
+          No causes match your search. Try a different term.
+        </div>
       </div>
 
-      <div className="scrollbar-none -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8" role="group" aria-label="Filter by category">
-        <button type="button" className="chip shrink-0" aria-pressed={!cat} onClick={() => {
-          setCat("");
-          setLimit(8);
-        }}>
-          All categories
+      {/* ------------------------------------------------------------------ 2. amount + coin */}
+      <div className={stepClass("dcStepAmount")} id="dcStepAmount" tabIndex={-1}>
+        <button type="button" className="dc-flow-back" onClick={() => setStep("dcStepBrowse")}>
+          ← Choose a different cause
         </button>
-        {data.categories.map((c) => (
-          <button
-            key={c.slug}
-            type="button"
-            className="chip shrink-0"
-            aria-pressed={cat === c.slug}
-            onClick={() => {
-              setCat(cat === c.slug ? "" : c.slug);
-              setLimit(8);
-            }}
-          >
-            <CategoryIcon svg={c.icon} className="h-4 w-4" />
-            {c.name}
-          </button>
-        ))}
-      </div>
-
-      <p className="mt-5 text-sm text-muted" aria-live="polite">
-        {results.length === 0 ? "No causes match that search." : `${results.length} cause${results.length === 1 ? "" : "s"}`}
-      </p>
-      <ul className="mt-3 grid gap-2.5">
-        {results.slice(0, limit).map((c) => (
-          <li key={c.slug}>
-            <button
-              type="button"
-              onClick={() => onPick(c)}
-              className="group flex w-full items-start gap-4 rounded-2xl border border-line bg-white p-4 text-left transition hover:border-amber hover:shadow-card"
-            >
-              <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warn-bg text-amber-deep">
-                <CategoryIcon svg={catBySlug.get(c.cat)?.icon ?? ""} className="h-5 w-5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-ink">{c.name}</span>
-                <span className="mt-0.5 block text-sm text-muted">
-                  {countryBySlug.get(c.country)?.name}
-                  {c.partner ? ` · ${c.partner}` : ""}
-                </span>
-                <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-ink-2">{c.desc}</span>
-              </span>
-              <ArrowRight size={18} className="mt-2 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-amber-deep" />
-            </button>
-          </li>
-        ))}
-      </ul>
-      {results.length > limit && (
-        <button type="button" onClick={() => setLimit((l) => l + 12)} className="btn btn-ghost mt-4 w-full">
-          Show more causes ({results.length - limit} more)
-        </button>
-      )}
-    </div>
-  );
-}
-
-/* =============================================================================== step 2 */
-
-function AmountStep(props: {
-  data: DonateData;
-  amount: string;
-  setAmount: (v: string) => void;
-  frequency: "one_time" | "monthly";
-  setFrequency: (v: "one_time" | "monthly") => void;
-  amplify: boolean;
-  setAmplify: (v: boolean) => void;
-  coin: Coin | null;
-  setCoin: (c: Coin) => void;
-  email: string;
-  setEmail: (v: string) => void;
-  onNext: () => void;
-}) {
-  const { data, amount, setAmount, frequency, setFrequency, amplify, setAmplify, coin, setCoin, email, setEmail } = props;
-  const [touched, setTouched] = useState(false);
-  const n = Number(amount);
-  const amountOk = Number.isFinite(n) && n >= 1;
-  const emailOk = frequency === "one_time" || /^\S+@\S+\.\S+$/.test(email.trim());
-  const ready = amountOk && emailOk && !!coin;
-
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setTouched(true);
-        if (ready) props.onNext();
-      }}
-      noValidate
-    >
-      <fieldset>
-        <legend className="label">Donation amount (USD)</legend>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {PRESETS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              className="chip justify-center py-2.5"
-              aria-pressed={Number(amount) === p}
-              onClick={() => setAmount(String(p))}
-            >
-              ${p.toLocaleString()}
-            </button>
-          ))}
-        </div>
-        <div className="relative mt-3">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-semibold text-muted">$</span>
-          <input
-            type="number"
-            inputMode="decimal"
-            min={1}
-            step="0.01"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            aria-label="Custom amount in US dollars"
-            aria-invalid={touched && !amountOk}
-            className="field pl-8 text-lg font-semibold tabular"
-          />
-        </div>
-        {touched && !amountOk && <p className="mt-1.5 text-sm text-danger">The minimum donation is $1.00.</p>}
-        {n > 5000 && (
-          <p className="mt-3 flex gap-2 rounded-xl bg-warn-bg p-3 text-sm text-ink-2">
-            <Info size={18} className="mt-0.5 shrink-0 text-warn" />
-            <span>
-              US donors: the IRS treats crypto as property. If your gift is worth more than $5,000 and you plan to claim a
-              deduction, you’ll generally need a qualified appraisal and IRS Form 8283 —{" "}
-              <Link href="/contact/" className="link">
-                contact us
-              </Link>{" "}
-              and we’ll help with our part of it.
-            </span>
+        <div className="dc-flow-cause">
+          <strong id="dcChosenCauseName">{cause?.name}</strong>
+          <span id="dcChosenCauseLoc">{cause?.countryName}</span>
+          <p className="dc-flow-cause-desc" id="dcChosenCauseDesc">
+            {cause?.desc}
           </p>
-        )}
-      </fieldset>
-
-      <fieldset className="mt-6">
-        <legend className="label">Frequency</legend>
-        <div className="inline-flex rounded-full border border-line bg-paper p-1">
+          {cause && (
+            <div id="dcxChosen" className="dcx dcx-chosen">
+              <CauseFund t={cause.totals} goalYear={data.goalYear} />
+            </div>
+          )}
+          {cause && partnerBox(cause)}
+          <div className="dc-cause-share">
+            <span>Share this cause</span>
+            <div className="dc-cause-share-row">
+              <input
+                type="text"
+                id="dcChosenCauseShare"
+                aria-label="Link to this cause"
+                readOnly
+                value={shareUrl}
+                onClick={(e) => e.currentTarget.select()}
+              />
+              <button type="button" className="dc-cause-share-copy" id="dcCauseShareCopy" onClick={() => copy("share", shareUrl)}>
+                {copied === "share" ? "Copied" : "Copy"}
+              </button>
+            </div>
+          </div>
+        </div>
+        <label className="dc-field-label" htmlFor="dcAmountInput">
+          Donation amount (USD)
+        </label>
+        <input
+          type="number"
+          className={`dc-amount-input${showAmtErr ? " dc-input-invalid" : ""}`}
+          id="dcAmountInput"
+          placeholder="$50"
+          min="1"
+          step="0.01"
+          inputMode="decimal"
+          aria-describedby="dcAmountError dcBigGiftNote"
+          aria-invalid={showAmtErr}
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+        />
+        <div className={`dc-field-error${showAmtErr ? " dc-show" : ""}`} id="dcAmountError" role="alert">
+          Please enter at least $1.00.
+        </div>
+        <div className={`dc-bigGift-note${amt > 5000 ? " dc-show" : ""}`} id="dcBigGiftNote">
+          US donors: the IRS treats crypto as property. If your gift is worth more than $5,000 and you plan to claim a deduction,
+          you&apos;ll generally need a qualified appraisal and IRS Form 8283 —{" "}
+          <Link href="/contact/" style={{ color: "var(--dc-link)", fontWeight: 700 }}>
+            contact us
+          </Link>{" "}
+          and we&apos;ll help with our part of it.
+        </div>
+        <div className="dc-frequency-toggle">
           {(["one_time", "monthly"] as const).map((f) => (
             <button
               key={f}
               type="button"
+              className={`dc-freq-btn${frequency === f ? " dc-freq-active" : ""}`}
+              id={f === "one_time" ? "dcFreqOnce" : "dcFreqMonthly"}
               aria-pressed={frequency === f}
               onClick={() => setFrequency(f)}
-              className={cx(
-                "rounded-full px-5 py-2 text-sm font-semibold transition",
-                frequency === f ? "bg-navy text-white" : "text-ink-2 hover:text-ink",
-              )}
             >
               {f === "one_time" ? "One-time" : "Monthly"}
             </button>
           ))}
         </div>
-        {frequency === "monthly" && (
-          <div className="mt-3">
-            <label htmlFor="dc-freq-email" className="label">
-              Email for monthly reminders
-            </label>
-            <input
-              id="dc-freq-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={touched && !emailOk}
-              className="field"
-              placeholder="you@example.com"
-            />
-            <p className="mt-1.5 text-sm text-muted">
-              Crypto can’t be charged automatically — we’ll email a reminder each month. Unsubscribe any time.
-            </p>
-            {touched && !emailOk && <p className="mt-1 text-sm text-danger">Enter an email for your monthly reminder.</p>}
+        <div className="dc-freq-note" id="dcFreqNote" style={{ display: frequency === "monthly" ? "block" : "none" }}>
+          Crypto donations can&apos;t be auto-charged like a card. Choosing Monthly sets up an email reminder that brings you back to
+          repeat this same donation each month — you&apos;ll always confirm and send it yourself.
+        </div>
+        <div id="dcFreqEmailWrap" style={{ display: frequency === "monthly" ? "block" : "none" }}>
+          <label className="dc-field-label" htmlFor="dcFreqEmail">
+            Email for monthly reminders
+          </label>
+          <input
+            type="email"
+            className="dc-amount-input"
+            id="dcFreqEmail"
+            placeholder="you@example.com"
+            style={{ fontSize: 15 }}
+            autoComplete="email"
+            value={freqEmail}
+            onChange={(e) => setFreqEmail(e.target.value)}
+          />
+        </div>
+        <div className="dc-amplify-box">
+          <label className="dc-amplify-label">
+            <input type="checkbox" id="dcAmplifyCheck" checked={amplify} onChange={(e) => setAmplify(e.target.checked)} />
+            <span>
+              Add <strong>5%</strong> to the Amplify Fund
+            </span>
+          </label>
+          <p className="dc-amplify-desc">
+            A small extra amount, pooled from everyone who opts in, and distributed proportionally across every cause on this site at
+            the end of each month — so causes with fewer direct donors still get a boost. This is real donor money, not a matched gift
+            from us.
+          </p>
+          <div className="dc-amplify-total" id="dcAmplifyTotal" style={{ display: amplify && amt > 0 ? "block" : "none" }}>
+            {amplify && amt > 0 && `$${amt.toFixed(2)} + $${(amt * 0.05).toFixed(2)} Amplify = $${(amt * 1.05).toFixed(2)} total`}
           </div>
-        )}
-      </fieldset>
-
-      <label className="mt-6 flex cursor-pointer gap-3 rounded-2xl border border-line bg-paper p-4 transition hover:border-line-2">
-        <input
-          type="checkbox"
-          checked={amplify}
-          onChange={(e) => setAmplify(e.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-[#0E1A3A]"
-        />
-        <span>
-          <span className="font-semibold text-ink">Add 5% to the Amplify Fund</span>
-          <span className="mt-1 block text-sm leading-relaxed text-muted">
-            A small extra amount, pooled from everyone who opts in, and distributed proportionally across every cause on
-            this site at the end of each month — so causes with fewer direct donors still get a boost. This is real donor
-            money, not a matched gift from us.
-          </span>
-        </span>
-      </label>
-
-      <fieldset className="mt-6">
-        <legend className="label">Pay with</legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        </div>
+        <div className="dc-field-label" id="dcCryptoLabel">
+          Choose a cryptocurrency
+        </div>
+        <div className="dc-crypto-grid" id="dcCryptoGrid" role="group" aria-labelledby="dcCryptoLabel">
           {data.coins.map((c) => (
             <button
               key={c.key}
               type="button"
+              className={`dc-crypto-btn${coin?.key === c.key ? " dc-selected" : ""}`}
               aria-pressed={coin?.key === c.key}
+              aria-label={`${c.label} (${c.ticker}) on ${c.networkFull}`}
               onClick={() => setCoin(c)}
-              className={cx(
-                "flex items-center gap-3 rounded-2xl border bg-white p-3 text-left transition",
-                coin?.key === c.key ? "border-navy ring-2 ring-navy/15" : "border-line hover:border-line-2",
-              )}
             >
-              <Image src={`/coins/${c.key}.png`} alt="" width={32} height={32} className="h-8 w-8 rounded-full" />
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-ink">{c.label}</span>
-                <span className="block truncate text-xs text-muted">
-                  {c.ticker} · {c.network}
-                </span>
+              <span className="dc-crypto-btn-icon" data-coin={c.key} style={{ background: "#fff" }}>
+                <CoinLogo coin={c} size={20} />
+              </span>
+              <span>
+                {c.ticker}
+                <span className="dc-crypto-net">{c.network}</span>
               </span>
             </button>
           ))}
         </div>
-        {touched && !coin && <p className="mt-1.5 text-sm text-danger">Choose the cryptocurrency you’ll send.</p>}
-      </fieldset>
+        <button type="button" className="dc-continue-btn" id="dcToAddressBtn" disabled={!ready} onClick={toAddress}>
+          Get wallet address
+        </button>
+      </div>
 
-      <div className="mt-8 flex flex-col-reverse items-stretch gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">
-          {amountOk ? (
+      {/* ------------------------------------------------------------------ 3. address */}
+      <div className={stepClass("dcStepAddress")} id="dcStepAddress" tabIndex={-1}>
+        <button type="button" className="dc-flow-back" onClick={() => setStep("dcStepAmount")}>
+          ← Back
+        </button>
+        <div className="dc-flow-cause">
+          <strong id="dcAddrCauseName">{cause?.name}</strong>
+          <span id="dcAddrSummary">
+            {coin &&
+              `${money(total)} in ${coin.label} (${coin.ticker})${frequency === "monthly" ? " · Monthly" : ""}${
+                amplify ? ` (incl. $${amplifyAmount.toFixed(2)} Amplify Fund)` : ""
+              }`}
+          </span>
+        </div>
+        <div className="dc-crypto-amount-box" id="dcCryptoAmountBox" style={coin ? { borderTopColor: coin.color } : undefined}>
+          <div className="dc-crypto-amount-top">
+            <span className="dc-crypto-amount-icon" id="dcCryptoAmountIcon" style={{ background: "#fff" }}>
+              {coin && <CoinLogo coin={coin} size={16} />}
+            </span>
+            <span className="dc-crypto-amount-label">Amount to send</span>
+          </div>
+          <div className="dc-crypto-amount-value" id="dcCryptoAmountValue">
+            {amountValue}
+          </div>
+          <div className="dc-crypto-amount-note" id="dcCryptoAmountNote">
+            {amountNote}
+          </div>
+        </div>
+        <div className="dc-address-box">
+          {/* eslint-disable-next-line @next/next/no-img-element -- QR is a data: URL drawn on the donor's device */}
+          <img
+            className="dc-qr-img"
+            id="dcQrImg"
+            alt="QR code of the donation wallet address shown below"
+            src={qr ?? undefined}
+            style={qr ? undefined : { display: "none" }}
+          />
+          <div className="dc-address-value" id="dcAddressValue">
+            {coin?.address}
+          </div>
+          <button type="button" className="dc-copy-btn" id="dcCopyBtn" onClick={() => coin && copy("address", coin.address)}>
+            {copied === "address" ? "Copied" : "Copy address"}
+          </button>
+        </div>
+        <div className="dc-network-warn" id="dcNetworkWarn" role="note">
+          {coin && (
             <>
-              You’ll send <strong className="text-ink">{money2(amplify ? n * 1.05 : n)}</strong>
-              {amplify ? " including Amplify" : ""} in {coin?.ticker ?? "crypto"}.
+              <strong>
+                Send only {coin.ticker} on {coin.networkFull}.
+              </strong>{" "}
+              Sending a different coin, or this coin on another network, to this address can mean the donation is lost for good.
             </>
-          ) : (
-            "0% platform fee — network fees still apply."
-          )}
-        </p>
-        <button type="submit" className="btn btn-primary">
-          Get wallet address <ArrowRight size={18} />
-        </button>
-      </div>
-    </form>
-  );
-}
-
-/* =============================================================================== step 3 */
-
-function CopyButton({ value, label = "Copy" }: { value: string; label?: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(value);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1800);
-        } catch {
-          /* clipboard blocked — the value is selectable */
-        }
-      }}
-      className="btn btn-dark px-4 py-2.5 text-sm"
-    >
-      {copied ? <Check size={16} /> : <Copy size={16} />}
-      {copied ? "Copied" : label}
-    </button>
-  );
-}
-
-function SendStep({
-  coin,
-  total,
-  amplify,
-  onBack,
-  onNext,
-}: {
-  coin: Coin;
-  total: number;
-  amplify: boolean;
-  onBack: () => void;
-  onNext: () => void;
-}) {
-  const [qr, setQr] = useState<string | null>(null);
-  useEffect(() => {
-    QRCode.toDataURL(coin.address, { margin: 1, width: 360, color: { dark: "#0E1A3A", light: "#FFFFFF" } })
-      .then(setQr)
-      .catch(() => setQr(null));
-  }, [coin.address]);
-
-  return (
-    <div>
-      <h2 className="display text-2xl text-ink sm:text-3xl">
-        Send {money2(total)} in {coin.label}
-      </h2>
-      <p className="mt-2 text-ink-2">
-        Send from any wallet or exchange to our verified {coin.ticker} address below{amplify ? " (includes your 5% Amplify gift)" : ""}.
-        Use your exchange’s conversion to match the USD amount.
-      </p>
-
-      <div className="mt-5 flex gap-3 rounded-2xl border border-[#f3d9a8] bg-warn-bg p-4 text-sm text-ink-2">
-        <AlertTriangle size={20} className="mt-0.5 shrink-0 text-warn" />
-        <p>
-          <strong className="text-ink">Send only on {coin.networkFull}.</strong> Coins sent on a different network can’t
-          be recovered reliably. No memo or destination tag is needed.
-        </p>
-      </div>
-
-      <div className="mt-6 grid items-center gap-6 sm:grid-cols-[200px_1fr]">
-        <div className="mx-auto grid h-[200px] w-[200px] place-items-center rounded-2xl border border-line bg-white p-3">
-          {qr ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={qr} alt={`QR code for our ${coin.label} wallet address`} width={176} height={176} />
-          ) : (
-            <Loader2 className="animate-spin text-faint" />
           )}
         </div>
-        <div className="min-w-0">
-          <p className="label">
-            Our {coin.label} address ({coin.network})
-          </p>
-          <p className="break-all rounded-xl border border-line bg-paper p-3.5 font-mono text-[0.95rem] leading-relaxed text-ink select-all">
-            {coin.address}
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <CopyButton value={coin.address} label="Copy address" />
-            <span className="text-xs text-muted">Copy it fresh each time — don’t reuse it from your history.</span>
-          </div>
+        <div className="dc-hint">
+          Send exactly this amount in <span id="dcCoinNameHint">{coin?.label}</span> to the address above, then confirm below.
         </div>
-      </div>
-
-      <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <button type="button" onClick={onBack} className="btn btn-ghost">
-          <ArrowLeft size={18} /> Back
-        </button>
-        <button type="button" onClick={onNext} className="btn btn-primary">
-          I’ve sent it — confirm donation <ArrowRight size={18} />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* =============================================================================== step 4 */
-
-function ConfirmStep({
-  coin,
-  email,
-  setEmail,
-  requireEmail,
-  onBack,
-  submit,
-}: {
-  coin: Coin;
-  email: string;
-  setEmail: (v: string) => void;
-  requireEmail: boolean;
-  onBack: () => void;
-  submit: (txid: string, message: string) => Promise<{ ok: boolean; error?: string; field?: string }>;
-}) {
-  const [txid, setTxid] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState<{ text: string; field?: string } | null>(null);
-  const [pending, start] = useTransition();
-  const [hp, setHp] = useState("");
-
-  const normalized = normalizeTxid(txid, coin.txFormat);
-  const liveProblem = txid.trim().length > 8 ? txidProblem(normalized, coin) : "";
-
-  return (
-    <form
-      noValidate
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (hp) return;
-        const problem = txidProblem(normalized, coin);
-        if (problem) return setError({ text: problem, field: "txid" });
-        if (requireEmail && !/^\S+@\S+\.\S+$/.test(email.trim())) {
-          return setError({ text: "Add an email so we can send your monthly reminder.", field: "email" });
-        }
-        setError(null);
-        start(async () => {
-          const res = await submit(normalized, message);
-          if (!res.ok) setError({ text: res.error ?? "Something went wrong. Please try again.", field: res.field });
-        });
-      }}
-    >
-      <h2 className="display text-2xl text-ink sm:text-3xl">Confirm your donation</h2>
-      <p className="mt-2 text-ink-2">
-        Paste the transaction ID (TXID or hash) from your wallet or exchange. We verify it on the blockchain and tie it to
-        the cause you chose.{" "}
-        <Link href="/guides/find-transaction-id/" target="_blank" className="link">
-          Where do I find it?
-        </Link>
-      </p>
-
-      <div className="mt-6 space-y-5">
-        <div>
-          <label htmlFor="dc-txid" className="label">
-            Transaction ID (TXID) <span className="text-danger">*</span>
-          </label>
-          <input
-            id="dc-txid"
-            value={txid}
-            onChange={(e) => setTxid(e.target.value)}
-            autoComplete="off"
-            spellCheck={false}
-            aria-invalid={!!liveProblem || error?.field === "txid"}
-            aria-describedby="dc-txid-help"
-            className="field font-mono text-sm"
-            placeholder={coin.txFormat === "evm" ? "0x…" : coin.txFormat === "sol" ? "5h3…" : "a1b2c3…"}
-          />
-          <p id="dc-txid-help" className={cx("mt-1.5 text-sm", liveProblem ? "text-danger" : "text-muted")}>
-            {liveProblem || "Screenshots aren’t accepted — the TXID is how we find your transaction on-chain."}
-          </p>
-        </div>
-        <div>
-          <label htmlFor="dc-email" className="label">
-            Email for your donation receipt {requireEmail ? <span className="text-danger">*</span> : <span className="font-normal text-muted">(optional)</span>}
-          </label>
-          <input
-            id="dc-email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={error?.field === "email"}
-            className="field"
-            placeholder="you@example.com"
-          />
-          <p className="mt-1.5 text-sm text-muted">We email your official receipt with our EIN once the gift is verified.</p>
-        </div>
-        <div>
-          <label htmlFor="dc-msg" className="label">
-            Leave a message <span className="font-normal text-muted">(optional)</span>
-          </label>
-          <textarea
-            id="dc-msg"
-            rows={3}
-            maxLength={1000}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="field resize-y"
-          />
-        </div>
-        <input
-          type="text"
-          name="website"
-          value={hp}
-          onChange={(e) => setHp(e.target.value)}
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="hidden"
-        />
-      </div>
-
-      {error && (
-        <p role="alert" className="mt-5 flex gap-2 rounded-xl bg-danger-bg p-3.5 text-sm text-danger">
-          <X size={18} className="mt-0.5 shrink-0" />
-          {error.text}
-        </p>
-      )}
-
-      <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <button type="button" onClick={onBack} className="btn btn-ghost" disabled={pending}>
-          <ArrowLeft size={18} /> Back
-        </button>
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? <Loader2 size={18} className="animate-spin" /> : <Check size={18} />}
-          {pending ? "Submitting…" : "Submit confirmation"}
-        </button>
-      </div>
-    </form>
-  );
-}
-
-/* =============================================================================== step 5 */
-
-function DoneStep({
-  result,
-  cause,
-  coin,
-  total,
-  onAnother,
-}: {
-  result: { reference: string; createdAt: string; hadEmail: boolean };
-  cause: Cause;
-  coin: Coin;
-  total: number;
-  onAnother: () => void;
-}) {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [err, setErr] = useState("");
-
-  return (
-    <div className="print:p-0">
-      <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-success-bg text-success">
-          <CheckCircle2 size={26} />
-        </span>
-        <div>
-          <h2 className="display text-2xl text-ink sm:text-3xl">Thank you — your donation is submitted</h2>
-          <p className="mt-2 text-ink-2">We’ve recorded your donation. Keep this confirmation until your official receipt arrives.</p>
-        </div>
-      </div>
-
-      <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm sm:grid-cols-2">
-        {[
-          ["Reference", result.reference],
-          ["Status", "Pending verification"],
-          ["Cause", cause.name],
-          ["Amount", `${money2(total)} in ${coin.ticker}`],
-        ].map(([k, v]) => (
-          <div key={k} className="bg-white p-4">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
-            <dd className={cx("mt-1 font-semibold text-ink", k === "Reference" && "font-mono", k === "Status" && "text-warn")}>{v}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <h3 className="mt-7 font-bold text-ink">What happens next</h3>
-      <ol className="mt-3 space-y-2.5 text-[0.95rem] text-ink-2">
-        {[
-          "Our team checks your transaction on the blockchain — it reached our wallet for this coin, on the right network.",
-          "Once it’s verified, we email your official receipt with our EIN — keep it for your tax records.",
-          "Your gift is recorded against the cause you chose and sent to its partner organization within 24 hours of confirmation.",
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-white">{i + 1}</span>
-            {t}
-          </li>
-        ))}
-      </ol>
-
-      {!result.hadEmail && state !== "saved" && (
-        <form
-          className="mt-7 rounded-2xl border border-line bg-paper p-4 print:hidden"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setState("saving");
-            const res = await addReceiptEmail({ reference: result.reference, email });
-            if (res.ok) setState("saved");
-            else {
-              setState("error");
-              setErr(res.error);
-            }
+        <button
+          type="button"
+          className="dc-continue-btn"
+          id="dcToConfirmBtn"
+          style={{ marginTop: 18 }}
+          onClick={() => {
+            if (frequency === "monthly" && freqEmail.trim()) setReceiptEmail(freqEmail.trim());
+            setStep("dcStepConfirm");
           }}
         >
-          <p className="text-sm font-semibold text-ink">Want your receipt? You didn’t give an email, so we can’t send it yet. Add one now:</p>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <label htmlFor="dc-receipt-email" className="sr-only">
-              Email for your receipt
-            </label>
-            <input
-              id="dc-receipt-email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="field"
-              placeholder="you@example.com"
-            />
-            <button type="submit" className="btn btn-dark" disabled={state === "saving"}>
-              {state === "saving" ? "Saving…" : "Send my receipt"}
-            </button>
-          </div>
-          {state === "error" && <p className="mt-2 text-sm text-danger">{err}</p>}
-        </form>
-      )}
-      {state === "saved" && (
-        <p className="mt-7 rounded-xl bg-success-bg p-3.5 text-sm font-semibold text-success">
-          Thanks — we’ll email your receipt once the donation is verified.
-        </p>
-      )}
+          I&apos;ve sent it — confirm donation
+        </button>
+      </div>
 
-      <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6 print:hidden">
-        <Link href={`/track/?ref=${result.reference}`} className="btn btn-dark">
-          Track this donation
-        </Link>
-        <button type="button" onClick={() => window.print()} className="btn btn-ghost">
-          <Printer size={17} /> Print or save
+      {/* ------------------------------------------------------------------ 4. confirm */}
+      <div className={stepClass("dcStepConfirm")} id="dcStepConfirm" tabIndex={-1}>
+        <button type="button" className="dc-flow-back" onClick={() => setStep("dcStepAddress")}>
+          ← Back
         </button>
-        <button type="button" onClick={onAnother} className="btn btn-ghost">
-          Donate to another cause
+        <label className="dc-field-label" htmlFor="dcTxidInput">
+          Transaction ID (TXID)
+        </label>
+        <input
+          type="text"
+          className={`dc-txid-input${txidError ? " dc-input-invalid" : ""}`}
+          id="dcTxidInput"
+          placeholder="Paste your transaction hash"
+          autoComplete="off"
+          spellCheck={false}
+          aria-describedby="dcTxidError"
+          aria-invalid={!!txidError}
+          value={txid}
+          onChange={(e) => setTxid(e.target.value)}
+        />
+        <div className={`dc-field-error${txidError ? " dc-show" : ""}`} id="dcTxidError" role="alert">
+          {txidError}
+        </div>
+        <div className="dc-hint">
+          Find this in your wallet or exchange&apos;s transaction history right after sending.{" "}
+          <Link href="/guides/find-transaction-id/" style={{ color: "var(--dc-link)", fontWeight: 700 }}>
+            Where do I find it?
+          </Link>
+        </div>
+        <label className="dc-field-label" htmlFor="dcReceiptEmail">
+          Email for your donation receipt {frequency === "monthly" ? "(required for monthly)" : "(optional)"}
+        </label>
+        <input
+          type="email"
+          className="dc-txid-input"
+          id="dcReceiptEmail"
+          placeholder="you@example.com"
+          autoComplete="email"
+          value={receiptEmail}
+          onChange={(e) => setReceiptEmail(e.target.value)}
+        />
+        <div className="dc-hint">
+          We&apos;ll email a confirmation now, and your official receipt once our team verifies the transaction on-chain. Leave blank to
+          skip.
+        </div>
+        <label className="dc-field-label" htmlFor="dcDonorMessage">
+          Leave a message (optional)
+        </label>
+        <textarea
+          className="dc-txid-input"
+          id="dcDonorMessage"
+          rows={3}
+          maxLength={1000}
+          placeholder="Say something about why you're giving..."
+          style={{ resize: "vertical", fontFamily: "inherit" }}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
+        <div className="dc-hint">This comes straight to our team — it isn&apos;t part of the blockchain transaction and isn&apos;t shared publicly.</div>
+        <div className="dcf-hp" aria-hidden="true">
+          <label htmlFor="dcWebsite">Leave this field empty</label>
+          <input type="text" id="dcWebsite" name="website" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+        </div>
+        <button type="button" className="dc-continue-btn" id="dcSubmitBtn" disabled={pending} onClick={submit}>
+          {pending ? "Submitting..." : "Submit confirmation"}
         </button>
+        <div className={`dc-field-error${submitError ? " dc-show" : ""}`} id="dcSubmitError" role="alert" style={{ marginTop: 10 }}>
+          {submitError}
+        </div>
+      </div>
+
+      {/* ------------------------------------------------------------------ 5. success */}
+      <div className={stepClass("dcStepSuccess")} id="dcStepSuccess" tabIndex={-1}>
+        {result && cause && coin && (
+          <>
+            <div className="dc-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6B8F71" strokeWidth="2" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <h2 id="dcConfTitle" tabIndex={-1}>
+                Thank you — your donation is submitted
+              </h2>
+              <p className="dc-conf-lede">We’ve recorded your donation. Keep this confirmation until your official receipt arrives.</p>
+            </div>
+
+            <div className="dc-conf-card" role="status" aria-live="polite">
+              <div className="dc-conf-head">
+                <span>
+                  Reference <strong id="dcConfRef">{result.reference}</strong>
+                </span>
+                <span className="dc-conf-status">Pending verification</span>
+              </div>
+              <dl className="dc-conf-list">
+                <div>
+                  <dt>Cause</dt>
+                  <dd id="dcConfCause">
+                    {cause.name} ({cause.countryName})
+                  </dd>
+                </div>
+                {cause.partnerInfo && (
+                  <div id="dcConfPartnerRow">
+                    <dt>Funds handled by</dt>
+                    <dd id="dcConfPartner">
+                      {cause.partnerInfo.name}
+                      {cause.partnerInfo.country ? ` (${cause.partnerInfo.country})` : ""}
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Amount</dt>
+                  <dd id="dcConfAmount">
+                    {money(total)}
+                    {amplifyAmount > 0 ? ` (incl. ${money(amplifyAmount)} Amplify Fund)` : ""}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Sent as</dt>
+                  <dd id="dcConfCoin">
+                    {STABLE.has(coin.key) ? amountValue : coin.ticker} on {coin.networkFull}
+                  </dd>
+                </div>
+                <div id="dcConfTxRow">
+                  <dt>Transaction ID</dt>
+                  <dd>
+                    <code id="dcConfTx" title={result.txid}>
+                      {shortTx(result.txid)}
+                    </code>{" "}
+                    <button type="button" className="dc-conf-copy" id="dcConfTxCopy" onClick={() => copy("tx", result.txid)}>
+                      {copied === "tx" ? "Copied" : "Copy"}
+                    </button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Submitted</dt>
+                  <dd id="dcConfDate">{new Date(result.createdAt).toLocaleDateString()}</dd>
+                </div>
+                {frequency === "monthly" && (
+                  <div id="dcConfMonthlyRow">
+                    <dt>Monthly</dt>
+                    <dd id="dcConfMonthly">We’ll email your next reminder around this time next month.</dd>
+                  </div>
+                )}
+              </dl>
+              <a
+                href={explorerUrl(coin.explorer, result.txid)}
+                id="dcExplorerLink"
+                target="_blank"
+                rel="noopener"
+                className="dc-explorer-link"
+                style={{ display: "inline-block" }}
+              >
+                View your transaction on the block explorer →
+              </a>
+            </div>
+
+            <div className="dc-conf-next">
+              <h3>What happens next</h3>
+              <ol>
+                <li>Our team checks your transaction on the blockchain — it reached our wallet for this coin, on the right network.</li>
+                <li id="dcConfNextReceipt">
+                  {result.email || addEmailState.status === "saved"
+                    ? "Once it’s verified, we email your official receipt with our EIN — keep it for your tax records."
+                    : "Once it’s verified, your official receipt is ready — add an email below so we can send it to you."}
+                </li>
+                <li>
+                  Your gift is recorded against the cause you chose and sent to its partner organization within 24 hours of confirmation.
+                </li>
+              </ol>
+            </div>
+
+            <p className="dc-conf-note" id="dcConfEmailNote">
+              {result.email
+                ? `We’ve emailed a confirmation to ${result.email}. Your official receipt will follow at the same address once the transaction is verified.`
+                : addEmailState.status === "saved"
+                  ? `Thanks — we’ll email your receipt to ${addEmail.trim()}. Your official receipt will follow once the transaction is verified.`
+                  : ""}
+            </p>
+
+            {!result.email && addEmailState.status !== "saved" && (
+              <div className="dc-conf-box" id="dcConfAddEmail" style={{ display: "block" }}>
+                <p>
+                  <strong>Want your receipt?</strong> You didn’t give an email, so we can’t send it yet. Add one now:
+                </p>
+                <div className="dc-conf-row">
+                  <label className="dc-sr-only" htmlFor="dcConfEmailInput">
+                    Email for your receipt
+                  </label>
+                  <input
+                    type="email"
+                    id="dcConfEmailInput"
+                    className="dc-txid-input"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    value={addEmail}
+                    onChange={(e) => setAddEmail(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="dc-conf-btn"
+                    id="dcConfEmailBtn"
+                    disabled={addEmailState.status === "saving"}
+                    onClick={async () => {
+                      const email = addEmail.trim();
+                      if (!emailRe.test(email)) {
+                        setAddEmailState({ status: "idle", error: "Please enter a valid email address." });
+                        return;
+                      }
+                      setAddEmailState({ status: "saving", error: "" });
+                      try {
+                        const res = await addReceiptEmail({ reference: result.reference, email });
+                        setAddEmailState(res.ok ? { status: "saved", error: "" } : { status: "idle", error: res.error });
+                      } catch {
+                        setAddEmailState({ status: "idle", error: "Couldn’t reach the server — please try again." });
+                      }
+                    }}
+                  >
+                    Send my receipt
+                  </button>
+                </div>
+                <div className={`dc-field-error${addEmailState.error ? " dc-show" : ""}`} id="dcConfEmailError" role="alert">
+                  {addEmailState.error}
+                </div>
+              </div>
+            )}
+
+            {/* Live offers a donor account here; accounts are phase 2 (D-03), so the same box links to /track/. */}
+            <div className="dc-conf-box" id="dcConfGuest" style={{ display: "block" }}>
+              <p>
+                <strong>Track this donation.</strong>{" "}
+                <span id="dcConfGuestText">
+                  Look it up any time with reference {result.reference} or your transaction ID — no account needed. Its status switches
+                  from <em>Pending</em> to <em>Confirmed</em> once we verify it.
+                </span>
+              </p>
+              <Link className="dc-conf-btn" href={`/track/?ref=${result.reference}`}>
+                Track this donation →
+              </Link>
+            </div>
+
+            <div className="dc-conf-actions">
+              <button type="button" className="dc-conf-link" id="dcConfPrint" onClick={() => window.print()}>
+                Print or save this confirmation
+              </button>
+              <button type="button" className="dc-conf-link" id="dcConfAgain" onClick={donateAgain}>
+                Donate to another cause
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

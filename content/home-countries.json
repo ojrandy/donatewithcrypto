@@ -1,0 +1,1760 @@
+{
+ "note": "Homepage \"Where your crypto gift goes\" carousel (section.dccc), copied from the live site in live order.",
+ "cards": [
+  {
+   "post": "donate-crypto-us-charities",
+   "image": "/media/2026-10-UnitedStates.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the United States: First Generation Scholars Fund, Community College Completion Fund, Rural Telehealth Network and 21 more causes",
+   "flag": "/flags/us-charities.webp",
+   "name": {
+    "text": "United States",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in the United States",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Telehealth for rural clinics, aging water lines, shelter where rents outrun capacity, opioid response, and backing for veterans and foster youth",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-uk-charities",
+   "image": "/media/2026-10-UnitedKingdom.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the United Kingdom: Apprenticeship Bridge Programme, Arts Education Access Program, Homeless Health Outreach Program and 16 more causes",
+   "flag": "/flags/uk-charities.webp",
+   "name": {
+    "text": "United Kingdom",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in the United Kingdom",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Mental health waits for children, rough sleeping, food bank demand, unlawful evictions and winter warmth for low-income pensioners",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "krypto-spenden-deutschland",
+   "image": "/media/2026-10-Germany.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Germany: Ausbildung Access Grant, Apprenticeship Expansion Fund, Rare Disease Research Trust and 6 more causes",
+   "flag": "/flags/krypto-spenden-deutschland.webp",
+   "name": {
+    "text": "Deutschland",
+    "lang": "de",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Germany"
+   },
+   "title": "Donate crypto to causes in Germany",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Vocational pathways for refugee youth, new elder-care workers, winter shelter for homeless people and flood repair in river valleys",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in German →",
+   "moreLang": null
+  },
+  {
+   "post": "donasi-kripto-untuk-indonesia",
+   "image": "/media/2026-10-Indonesia.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Indonesia: Island Tuberculosis Access Fund, River Pollution Filtration Fund, Volcanic Displacement Fund and 3 more causes",
+   "flag": "/flags/donasi-kripto-untuk-indonesia.webp",
+   "name": {
+    "text": "Indonesia",
+    "lang": "id",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Indonesia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Tracking forest loss to palm oil, Indigenous land rights, coral reef nurseries, TB care on remote islands and shelter for volcano evacuees",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Indonesian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-bangladesh",
+   "image": "/media/2026-10-Bangladesh.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Bangladesh: Rohingya Refugee Camp Schools, Flood-Resistant Sanitation Fund, Rohingya Refugee Support Fund and 2 more causes",
+   "flag": "/flags/bangladesh.webp",
+   "name": {
+    "text": "বাংলাদেশ",
+    "lang": "bn",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Bangladesh"
+   },
+   "title": "Donate crypto to causes in Bangladesh",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Learning centers and shelter repair in Rohingya camps, raised latrines in the delta, and schooling that moves children out of brick kilns",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Bengali →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-canada",
+   "image": "/media/2026-10-Canada.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Canada: Specialist Care Access Fund, Working Poor Support Network, Youth Homelessness Prevention Fund and Harm Reduction Services Fund",
+   "flag": "/flags/canada.webp",
+   "name": {
+    "text": "Canada",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Canada",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Travel help for patients awaiting specialist care, a rent bank, early help for youth at risk of homelessness and supervised consumption sites",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donatii-criptomonede-romania",
+   "image": "/media/2026-10-Romania.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Romania: Street Dog Sterilization Programme and Depopulating Villages Elder Fund",
+   "flag": "/flags/donatii-criptomonede-romania.webp",
+   "name": {
+    "text": "România",
+    "lang": "ro",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Romania"
+   },
+   "title": "Donate crypto to causes in Romania",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Visits, food packages and helpline support for elderly villagers left behind by emigration, and humane control of street dogs",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Romanian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-india",
+   "image": "/media/2026-10-India.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for India: TB Treatment Access Fund, Rural Cooperative Farming Trust, Groundwater Access Project and 5 more causes",
+   "flag": "/flags/india.webp",
+   "name": {
+    "text": "भारत",
+    "lang": "hi",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "India"
+   },
+   "title": "Donate crypto to causes in India",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Community TB treatment, groundwater and watershed work, protection for street children and bonded workers, and free meals for schoolchildren",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Hindi →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-tunisia",
+   "image": "/media/2026-10-Tunisia.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Tunisia: Youth Employment Bridge Program and Watershed Restoration Trust",
+   "flag": "/flags/tunisia.webp",
+   "name": {
+    "text": "تونس",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Tunisia"
+   },
+   "title": "Donate crypto to causes in Tunisia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Short vocational courses for unemployed young people, and terracing and erosion control in watersheds facing desertification",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-nigeria",
+   "image": "/media/2026-10-Nigeria.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Nigeria: Girls' STEM Access Fund, TB Community Screening Program, School Sanitation Block Fund and 3 more causes",
+   "flag": "/flags/nigeria.webp",
+   "name": {
+    "text": "Nigeria",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Nigeria",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Coding classes and school toilets for girls, mobile TB screening, sickle cell research, rural boreholes and loans for women entrepreneurs",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "mag-donate-ng-crypto-sa-pilipinas",
+   "image": "/media/2026-10-Phillipines.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the Philippines: Rural Scholars Fund, Typhoon-Resistant Water Systems Fund, Typhoon Response Coalition and Investigative Journalism Fund",
+   "flag": "/flags/mag-donate-ng-crypto-sa-pilipinas.webp",
+   "name": {
+    "text": "Pilipinas",
+    "lang": "fil",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Philippines"
+   },
+   "title": "Donate crypto to causes in the Philippines",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Boats that get island children to school, typhoon-ready water storage, pre-positioned relief and investigative reporting on corruption",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Filipino →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-bolivia",
+   "image": "/media/2026-10-Bolivia.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Bolivia: Women's Cooperative Alliance, Women's Land Rights Fund and Wildlife Corridor Fund",
+   "flag": "/flags/donar-criptomonedas-bolivia.webp",
+   "name": {
+    "text": "Bolivia",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Bolivia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Shared machinery so rural women's co-ops can sell processed goods, research on women's land rights and fire alerts that protect lowland habitat",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "donera-kryptovaluta-sverige",
+   "image": "/media/2026-10-Sweden.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Sweden: Dementia Care Research Fund, Rural Mental Health Access Fund, Winter Food Security Fund and Senior Meal Delivery Fund",
+   "flag": "/flags/donera-kryptovaluta-sverige.webp",
+   "name": {
+    "text": "Sverige",
+    "lang": "sv",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Sweden"
+   },
+   "title": "Donate crypto to causes in Sweden",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Early dementia care, telepsychiatry for remote northern residents, winter food bank stocks and meal delivery for isolated seniors",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Swedish →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-palestine",
+   "image": "/media/2026-10-Palestine.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Palestine: Gaza WASH Emergency Response, Gaza Emergency Response Coalition, Gaza Children's Trauma Fund and Tropical Disease Research Fund",
+   "flag": "/flags/palestine.webp",
+   "name": {
+    "text": "فلسطين",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Palestine"
+   },
+   "title": "Donate crypto to causes in Palestine",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Water trucking and well repairs, shelter materials and blankets for families who lost homes, and psychosocial care for children in Gaza",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-ghana",
+   "image": "/media/2026-10-Ghana.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Ghana: STEM Access Program, Vocational Training Trust, Rural Well Access Fund and Coastal Cleanup Trust",
+   "flag": "/flags/ghana.webp",
+   "name": {
+    "text": "Ghana",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Ghana",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Hands-on science labs in secondary schools, trade apprenticeships for early school leavers, rural boreholes and coastal plastic cleanups",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donner-cryptomonnaies-mali",
+   "image": "/media/2026-10-Mali.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Mali: Rural Girls' Schooling Fund, Rural Teacher Training Trust, Rural Health Post Supply Fund and Community Well Project",
+   "flag": "/flags/donner-cryptomonnaies-mali.webp",
+   "name": {
+    "text": "Mali",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Mali",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "School costs for rural girls, stipends for teachers in remote postings, supplies for distant health posts and solar-powered boreholes",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-tchad",
+   "image": "/media/2026-10-Chad.JPG.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Chad: Girls' Literacy Bridge Program, Adult Literacy Network, Village Handpump Repair Fund and Girls' Secondary Retention Fund",
+   "flag": "/flags/don-crypto-tchad.webp",
+   "name": {
+    "text": "Tchad",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Chad"
+   },
+   "title": "Donate crypto to causes in Chad",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Accelerated classes and stipends that keep girls in school, literacy for adults whose schooling was disrupted, and handpump repair",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-south-korea",
+   "image": "/media/2026-10-Southkorea.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for South Korea: Elder Poverty Relief Trust, Women's Health & Rights Network and Working Women's Support Network",
+   "flag": "/flags/south-korea.webp",
+   "name": {
+    "text": "대한민국",
+    "lang": "ko",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "South Korea"
+   },
+   "title": "Donate crypto to causes in South Korea",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Free meals for poor and homeless seniors in Seoul, plus counseling, legal support and retraining for working women",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Korean →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-south-africa",
+   "image": "/media/2026-10-Southafrica-1.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for South Africa: TB & HIV Co-Infection Clinic Fund, Community Clinic Support Fund, Urban Poverty Fund and Township Feeding Program",
+   "flag": "/flags/south-africa.webp",
+   "name": {
+    "text": "South Africa",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in South Africa",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Surplus food for informal settlement kitchens, daily meals for township children, joint TB and HIV treatment and staff for public clinics",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-nepal",
+   "image": "/media/2026-10-Nepal.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Nepal: Village Classroom Initiative, Safe Migration Support Network, Widow Property Rights Fund and Himalayan Watershed Trust",
+   "flag": "/flags/nepal.webp",
+   "name": {
+    "text": "नेपाल",
+    "lang": "ne",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Nepal"
+   },
+   "title": "Donate crypto to causes in Nepal",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Teaching Fellows in rural schools, Himalayan watershed protection, legal briefings for migrant women and inheritance aid for widows",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Nepali →",
+   "moreLang": null
+  },
+  {
+   "post": "donatii-criptomonede-moldova",
+   "image": "/media/2026-10-Moldova.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Moldova: Orphan Care Alliance, Foster Family Support Network and Reforestation Trust",
+   "flag": "/flags/donatii-criptomonede-moldova.webp",
+   "name": {
+    "text": "Republica Moldova",
+    "lang": "ro",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Moldova"
+   },
+   "title": "Donate crypto to causes in Moldova",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Small family-type homes and foster care in place of large institutions for children, plus native tree planting in a sparsely forested land",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Romanian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-zambia",
+   "image": "/media/2026-10-Zambia.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Zambia: Smallholder Farmer Support Fund, Anti-Poaching Coalition, Livestock Health Support Fund and Rural Newsroom Support Fund",
+   "flag": "/flags/zambia.webp",
+   "name": {
+    "text": "Zambia",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Zambia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Conservation farming after poor harvests, veterinary care for livestock, anti-poaching rangers in South Luangwa and community radio",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-israel",
+   "image": "/media/2026-10-Israel.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Israel: Synagogue Community Relief Fund, Interfaith Coexistence Youth Program and Traditional Crafts Preservation Trust",
+   "flag": "/flags/israel.webp",
+   "name": {
+    "text": "ישראל",
+    "lang": "he",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Israel"
+   },
+   "title": "Donate crypto to causes in Israel",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Soup kitchens and groceries for elderly and low-income families, Jewish-Arab youth encounter groups and Bedouin women's weaving",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Hebrew →",
+   "moreLang": null
+  },
+  {
+   "post": "donare-criptovalute-italia",
+   "image": "/media/2026-10-Italy.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Italy: Historic Preservation Trust, Independent Film Preservation Fund, Regional Museum Support Fund and At-Risk Youth Housing Fund",
+   "flag": "/flags/donare-criptovalute-italia.webp",
+   "name": {
+    "text": "Italia",
+    "lang": "it",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Italy"
+   },
+   "title": "Donate crypto to causes in Italy",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Restoring smaller historic sites and aging film archives, training for small museum staff and housing support for young people at risk",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Italian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-japan",
+   "image": "/media/2026-10-Japan.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Japan: Senior Nutrition Program, Working Mothers' Childcare Fund, Isolation Relief Program and Alzheimer's Research Fund",
+   "flag": "/flags/japan.webp",
+   "name": {
+    "text": "日本",
+    "lang": "ja",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Japan"
+   },
+   "title": "Donate crypto to causes in Japan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Meal delivery and home visits for rural seniors living alone, dementia research and subsidized childcare to ease the strain on mothers",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Japanese →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-myanmar",
+   "image": "/media/2026-10-Myanmar.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Myanmar: Post-Coup Refugee Support Fund, Political Prisoner Support Network and Conflict-Zone Elder Outreach Fund",
+   "flag": "/flags/myanmar.webp",
+   "name": {
+    "text": "မြန်မာ",
+    "lang": "my",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Myanmar"
+   },
+   "title": "Donate crypto to causes in Myanmar",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Cross-border humanitarian aid, food and medicine for detainees and their families, and visits to elderly people in conflict-affected areas",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Burmese →",
+   "moreLang": null
+  },
+  {
+   "post": "crypto-doneren-nederland",
+   "image": "/media/2026-10-Netherlands.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the Netherlands: Community Learning Center, Urban Rewilding Trust, Coastal Wetland Restoration Trust and 2 more causes",
+   "flag": "/flags/crypto-doneren-nederland.webp",
+   "name": {
+    "text": "Nederland",
+    "lang": "nl",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Netherlands"
+   },
+   "title": "Donate crypto to causes in the Netherlands",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Coastal wetlands as flood defense, city pollinator corridors, Dutch classes for newcomers, support for seniors at home and eviction prevention",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Dutch →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-morocco",
+   "image": "/media/2026-10-Morocco.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Morocco: Earthquake Emergency Fund, Earthquake Preparedness Fund and Community Rebuilding Trust",
+   "flag": "/flags/morocco.webp",
+   "name": {
+    "text": "المغرب",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Morocco"
+   },
+   "title": "Donate crypto to causes in Morocco",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Shelter, winter support and earthquake-resistant rebuilding for High Atlas mountain villages still recovering from the 2023 quake",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-malawi",
+   "image": "/media/2026-10-Malawi.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Malawi: Community Health Worker Programme, Community Cooperative Farming Fund, Rural Youth Support Network and Community Solar Cooperative",
+   "flag": "/flags/malawi.webp",
+   "name": {
+    "text": "Malawi",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Malawi",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Village health workers far from clinics, shared irrigation for smallholders, farm training for rural youth and community solar micro-grids",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "doar-criptomoedas-brasil",
+   "image": "/media/2026-10-Brazil.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Brazil: Second-Chance Education Fund, Amazon Basin Protection Fund and Tropical Disease Research Coalition",
+   "flag": "/flags/doar-criptomoedas-brasil.webp",
+   "name": {
+    "text": "Brasil",
+    "lang": "pt-BR",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Brazil"
+   },
+   "title": "Donate crypto to causes in Brazil",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Evening classes for adults finishing secondary school, ranger patrols in Indigenous forest reserves and research on neglected tropical diseases",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Portuguese →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-bulgaria",
+   "image": "/media/2026-10-Bulgaria.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Bulgaria: Community Elder Visits Network, Rural Elder Care Cooperative and Heritage Site Preservation Fund",
+   "flag": "/flags/bulgaria.webp",
+   "name": {
+    "text": "България",
+    "lang": "bg",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Bulgaria"
+   },
+   "title": "Donate crypto to causes in Bulgaria",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Volunteer visits and caregiving for older residents of shrinking villages, and restoration of smaller archaeological and cultural sites",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Bulgarian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-belarus",
+   "image": "/media/2026-10-Belarus.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Belarus: Community Care Visits Program, Interfaith Relief Coalition and Independent Journalist Legal Defense Fund",
+   "flag": "/flags/belarus.webp",
+   "name": {
+    "text": "Беларусь",
+    "lang": "ru",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Belarus"
+   },
+   "title": "Donate crypto to causes in Belarus",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Legal defense for prosecuted reporters, support for families of political prisoners and home visits for elderly people living alone",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Russian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-afghanistan",
+   "image": "/media/2026-10-Afghanistan.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Afghanistan: Girls' Secondary Education Fund, Maternal Mortality Reduction Fund, Drought Well Rehabilitation Fund and Afghan Women's Rights Network",
+   "flag": "/flags/afghanistan.webp",
+   "name": {
+    "text": "افغانستان",
+    "lang": "fa",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Afghanistan"
+   },
+   "title": "Donate crypto to causes in Afghanistan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Community-run learning for girls, skills training for women, trained birth attendants and restored village wells in drought areas",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Dari →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-yemen",
+   "image": "/media/2026-10-Yemen.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Yemen: Famine Response Health Fund, Malnutrition Screening Program, Cholera Prevention Fund and Child Nutrition Program",
+   "flag": "/flags/yemen.webp",
+   "name": {
+    "text": "اليمن",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Yemen"
+   },
+   "title": "Donate crypto to causes in Yemen",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Early screening and therapeutic food for malnourished children, supplementary feeding, and chlorination teams during cholera outbreaks",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-greece",
+   "image": "/media/2026-10-Greece.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Greece: Wildfire Recovery Trust, Wildfire Prevention & Recovery Fund, Flood Recovery Trust and Flood Preparedness Fund",
+   "flag": "/flags/greece.webp",
+   "name": {
+    "text": "Ελλάδα",
+    "lang": "el",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Greece"
+   },
+   "title": "Donate crypto to causes in Greece",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Wildfire shelter and firebreaks, flood home repair grants, early warning systems and evacuation drills for rural communities",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Greek →",
+   "moreLang": null
+  },
+  {
+   "post": "doar-criptomoedas-portugal",
+   "image": "/media/2026-10-Portugal.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Portugal: Mental Health Access Network, City Food Bank Restocking Fund, Youth Digital Skills Fund and Community Recovery Support Network",
+   "flag": "/flags/doar-criptomoedas-portugal.webp",
+   "name": {
+    "text": "Portugal",
+    "lang": "pt-PT",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Portugal",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Peer-led harm reduction, psychological support where therapy waits run for months, food bank restocking and coding courses for teens",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Portuguese →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-sudan",
+   "image": "/media/2026-10-Sudan.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Sudan: Conflict Zone Field Hospitals, Malaria Bed Net Distribution, Sudan Famine Response Coalition and Sudan Civil War Emergency Fund",
+   "flag": "/flags/sudan.webp",
+   "name": {
+    "text": "السودان",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Sudan"
+   },
+   "title": "Donate crypto to causes in Sudan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Mobile surgical units, emergency food for cut-off areas, shelter for newly displaced households and bed nets against malaria",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-australia",
+   "image": "/media/2026-10-Australia-1.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Australia: Adult Second-Chance Education Fund, Youth Mental Health Access Fund, Rural Aged Care Fund and Indigenous Cultural Heritage Fund",
+   "flag": "/flags/australia.webp",
+   "name": {
+    "text": "Australia",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Australia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Youth mental health support in regional towns, mobile aged care in remote areas, adult literacy classes and preserving Aboriginal oral history",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-ethiopia",
+   "image": "/media/2026-10-Ethiopia.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Ethiopia: Drought-Displaced Schooling Fund, Community Nutrition Program and Drought Water Access Fund",
+   "flag": "/flags/ethiopia.webp",
+   "name": {
+    "text": "ኢትዮጵያ",
+    "lang": "am",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Ethiopia"
+   },
+   "title": "Donate crypto to causes in Ethiopia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Drought response for rural families: boreholes drilled and repaired, temporary classrooms for displaced children and supplementary feeding",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Amharic →",
+   "moreLang": null
+  },
+  {
+   "post": "darowizny-kryptowalutach-polsce",
+   "image": "/media/2026-10-Poland.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Poland: Refugee Integration Schooling Fund, Ukrainian Refugee Support Network, Belarus Border Crossing Support Fund and War Veterans Support Network",
+   "flag": "/flags/darowizny-kryptowalutach-polsce.webp",
+   "name": {
+    "text": "Polska",
+    "lang": "pl",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Poland"
+   },
+   "title": "Donate crypto to causes in Poland",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Polish classes for refugee children, jobs for displaced Ukrainian families, aid at the Belarus border and a network for UN peacekeeping veterans",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Polish →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-rdc",
+   "image": "/media/2026-10-Congo.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the Democratic Republic of the Congo: Congolese Displacement Fund, Community Reintegration Fund and Land Rights Legal Aid Fund",
+   "flag": "/flags/don-crypto-rdc.webp",
+   "name": {
+    "text": "République démocratique du Congo",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Democratic Republic of the Congo"
+   },
+   "title": "Donate crypto to causes in the Democratic Republic of the Congo",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Registering displaced people and tracing separated families in the east, help with returns and legal support in mining land disputes",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-jordan",
+   "image": "/media/2026-10-Jordan.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Jordan: Syrian Refugee Resettlement Trust, Mosque-Based Refugee Support Fund, Interfaith Winter Relief Coalition and Refugee Health Research Fund",
+   "flag": "/flags/jordan.webp",
+   "name": {
+    "text": "الأردن",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Jordan"
+   },
+   "title": "Donate crypto to causes in Jordan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Rent subsidies, food, winter fuel and blankets for Syrian refugees and their host neighbors, plus research on long-term refugee health",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-guatemala",
+   "image": "/media/2026-10-Guatemala.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Guatemala: Indigenous Language Literacy Project, Community Vocational Training Fund, Highland Spring Protection Fund and Community Animal Health Fund",
+   "flag": "/flags/donar-criptomonedas-guatemala.webp",
+   "name": {
+    "text": "Guatemala",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Guatemala",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Mayan-language teaching materials, skills training for rural youth, spring water for mountain villages and veterinary care for farm animals",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-ukraine",
+   "image": "/media/2026-10-Ukraine.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Ukraine: War-Displaced Elder Care Fund, Frontline Village Elder Support Fund, Congregational Support Network and 2 more causes",
+   "flag": "/flags/ukraine.webp",
+   "name": {
+    "text": "Україна",
+    "lang": "uk",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Ukraine"
+   },
+   "title": "Donate crypto to causes in Ukraine",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Home care and supply deliveries for elderly people in frontline villages, shelter for displaced families, and rehabilitation for veterans",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Ukrainian →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-espana",
+   "image": "/media/2026-10-Spain.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Spain: Rural Health Access Fund and Youth Employment Bridge Fund",
+   "flag": "/flags/donar-criptomonedas-espana.webp",
+   "name": {
+    "text": "España",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Spain"
+   },
+   "title": "Donate crypto to causes in Spain",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Mobile health units for depopulated rural regions and company-based training that gets young jobseekers into their first jobs",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "donner-cryptomonnaies-haiti",
+   "image": "/media/2026-10-Haiti.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Haiti: Cholera Response Fund, Gang Violence Legal Aid Fund and Independent Media Support Fund",
+   "flag": "/flags/donner-cryptomonnaies-haiti.webp",
+   "name": {
+    "text": "Haïti",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Haiti"
+   },
+   "title": "Donate crypto to causes in Haiti",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Cholera prevention in displacement settlements, free legal help for displaced families and safety support for reporters covering the violence",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donner-cryptomonnaies-france",
+   "image": "/media/2026-10-France.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for France: Refugee Youth Schooling Fund, Emergency Shelter & Meals Fund, After-School Access Program and Pensioner Heating Assistance Fund",
+   "flag": "/flags/donner-cryptomonnaies-france.webp",
+   "name": {
+    "text": "France",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in France",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Shelter beds and hot meals in Paris, French classes for young refugees, student mentors for children and winter heating for pensioners",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "kuchangia-kwa-crypto-kenya",
+   "image": "/media/2026-10-Kenya.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Kenya: Informal Settlement Upgrading Project, Youth Housing Transition Fund, Rural Housing Repair Fund and Community Addiction Treatment Fund",
+   "flag": "/flags/kuchangia-kwa-crypto-kenya.webp",
+   "name": {
+    "text": "Kenya",
+    "lang": "sw",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Kenya",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Upgraded walkways and drainage in informal settlements, mentoring for care leavers, safer homes for rural elders and addiction treatment",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Swahili →",
+   "moreLang": null
+  },
+  {
+   "post": "donner-cryptomonnaies-niger",
+   "image": "/media/2026-10-Niger.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Niger: Sahel Food Security Coalition, Girls Not Brides Coalition and Rural Women's Cooperative Fund",
+   "flag": "/flags/donner-cryptomonnaies-niger.webp",
+   "name": {
+    "text": "Niger",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Niger",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Outreach against child marriage, processing equipment for women's farm cooperatives and emergency rations for displaced farming communities",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-thailand",
+   "image": "/media/2026-10-Thailand.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Thailand: Second Chance Animal Sanctuary, Anti-Trafficking Legal Fund and Buddhist Temple Disaster Relief Network",
+   "flag": "/flags/thailand.webp",
+   "name": {
+    "text": "ประเทศไทย",
+    "lang": "th",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Thailand"
+   },
+   "title": "Donate crypto to causes in Thailand",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Care for elephants retired from tourism and logging, legal representation for trafficking survivors and flood rescue volunteers",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Thai →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-south-sudan",
+   "image": "/media/2026-10-Southsudan.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for South Sudan: Community Reading Rooms Project, Maternal Health Access Fund and Malnourished Children's Fund",
+   "flag": "/flags/south-sudan.webp",
+   "name": {
+    "text": "South Sudan",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in South Sudan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Volunteer reading tutors, certified midwives for safer births and therapeutic feeding for acutely malnourished young children",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-venezuela",
+   "image": "/media/2026-10-Venezuela.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Venezuela: Economic Collapse Relief Network and Women's Microenterprise Fund",
+   "flag": "/flags/donar-criptomonedas-venezuela.webp",
+   "name": {
+    "text": "Venezuela",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Venezuela",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Monthly food baskets for households priced out of groceries, and business and digital skills training for women supporting their families",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-centrafrique",
+   "image": "/media/2026-10-Centralafricanrepublic.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for the Central African Republic: Rural Clinic Rebuilding Fund and Child Reintegration Fund",
+   "flag": "/flags/don-crypto-centrafrique.webp",
+   "name": {
+    "text": "République centrafricaine",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Central African Republic"
+   },
+   "title": "Donate crypto to causes in the Central African Republic",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Repaired and staffed health clinics in areas emerging from fighting, and family tracing that brings separated children home",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-colombia",
+   "image": "/media/2026-10-Colombia.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Colombia: Displaced Children's Schooling Fund, Venezuelan Migrant Corridor Fund, Land Conflict Displacement Fund and Community Recovery Support Fund",
+   "flag": "/flags/donar-criptomonedas-colombia.webp",
+   "name": {
+    "text": "Colombia",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Colombia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Learning circles for displaced children, land restitution claims, aid for Venezuelan migrants on the move and harm reduction in cities",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-djibouti",
+   "image": "/media/2026-10-Djibouti.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Djibouti: Malaria Prevention Program and Displacement Camp Food Fund",
+   "flag": "/flags/don-crypto-djibouti.webp",
+   "name": {
+    "text": "Djibouti",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Djibouti",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Food for refugees and displaced people living in camps, plus indoor spraying and rapid testing against malaria",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-syria",
+   "image": "/media/2026-10-Syria.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Syria: Returnee Water Repair Fund and Winter Shelter Fund",
+   "flag": "/flags/syria.webp",
+   "name": {
+    "text": "سوريا",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Syria"
+   },
+   "title": "Donate crypto to causes in Syria",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Repaired water pumping stations for returning families, plus insulation, heating fuel and blankets through the cold months",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "ku-deeq-crypto-soomaaliya",
+   "image": "/media/2026-10-Somalia.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Somalia: Drought Malnutrition Treatment Fund and Displacement Camp Water Fund",
+   "flag": "/flags/ku-deeq-crypto-soomaaliya.webp",
+   "name": {
+    "text": "Soomaaliya",
+    "lang": "so",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Somalia"
+   },
+   "title": "Donate crypto to causes in Somalia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Outpatient treatment for malnourished young children, plus water trucking and latrines in camps for displaced families",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Somali →",
+   "moreLang": null
+  },
+  {
+   "post": "lahjoita-kryptovaluuttaa-suomessa",
+   "image": "/media/2026-10-Finland.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Finland: Youth Employment Support Fund, Youth Mental Health Fund and Cold Climate Conservation Fund",
+   "flag": "/flags/lahjoita-kryptovaluuttaa-suomessa.webp",
+   "name": {
+    "text": "Suomi",
+    "lang": "fi",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Finland"
+   },
+   "title": "Donate crypto to causes in Finland",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Job-readiness training and early mental health support for young people, and protection for carbon-rich peatlands and boreal forests",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Finnish →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-costa-rica",
+   "image": "/media/2026-10-Costarica.gif",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Costa Rica: Cloud Forest Trust and Sea Turtle Conservation Trust",
+   "flag": "/flags/donar-criptomonedas-costa-rica.webp",
+   "name": {
+    "text": "Costa Rica",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Costa Rica",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Reforested cloud forest corridors in the mountains and protected sea turtle nests on beaches under pressure from development",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-burkina-faso",
+   "image": "/media/2026-10-Burkinafaso.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Burkina Faso: Displaced Children's Learning Fund and Blockaded Towns Relief Fund",
+   "flag": "/flags/don-crypto-burkina-faso.webp",
+   "name": {
+    "text": "Burkina Faso",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Burkina Faso",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Temporary learning spaces for children whose schools have closed, and food and supplies for towns cut off by blockades",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-pakistan",
+   "image": "/media/2026-10-Pakistan.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Pakistan: Afghan Refugee Children's Schooling Fund and Flood Recovery Shelter Fund",
+   "flag": "/flags/pakistan.webp",
+   "name": {
+    "text": "پاکستان",
+    "lang": "ur",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Pakistan"
+   },
+   "title": "Donate crypto to causes in Pakistan",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "School places for Afghan refugee children in host communities, and flood-resilient homes rebuilt after recurring monsoon floods",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Urdu →",
+   "moreLang": null
+  },
+  {
+   "post": "doar-criptomoedas-mocambique",
+   "image": "/media/2026-10-Mozambique.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Mozambique: Cyclone Recovery Fund and Cabo Delgado Displacement Fund",
+   "flag": "/flags/doar-criptomoedas-mocambique.webp",
+   "name": {
+    "text": "Moçambique",
+    "lang": "pt-PT",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Mozambique"
+   },
+   "title": "Donate crypto to causes in Mozambique",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Home repairs and livelihood recovery after coastal cyclones, and shelter kits for families who fled conflict in Cabo Delgado",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Portuguese →",
+   "moreLang": null
+  },
+  {
+   "post": "don-crypto-cameroun",
+   "image": "/media/2026-10-Cameroon.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Cameroon: Anglophone Regions Education Fund and Far North Food Security Fund",
+   "flag": "/flags/don-crypto-cameroun.webp",
+   "name": {
+    "text": "Cameroun",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Cameroon"
+   },
+   "title": "Donate crypto to causes in Cameroon",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Community learning centers where fighting has shut schools, plus seeds, tools and food for farming families in the Far North",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-lebanon",
+   "image": "/media/2026-10-Lebanon.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Lebanon: Primary Care Access Fund and Lebanon Displaced Families Fund",
+   "flag": "/flags/lebanon.webp",
+   "name": {
+    "text": "لبنان",
+    "lang": "ar",
+    "dir": "rtl"
+   },
+   "localName": {
+    "text": "Lebanon"
+   },
+   "title": "Donate crypto to causes in Lebanon",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Subsidized consultations and medicines at community clinics, and rent support for displaced Lebanese families and Syrian refugees",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Arabic →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-mexico",
+   "image": "/media/2026-10-Mexico.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Mexico: Migrant Shelter Network and Journalist Protection Fund",
+   "flag": "/flags/donar-criptomonedas-mexico.webp",
+   "name": {
+    "text": "México",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Mexico"
+   },
+   "title": "Donate crypto to causes in Mexico",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Beds, meals and basic medical care for migrants in transit, and safety training and relocation for threatened journalists",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-vanuatu",
+   "image": "/media/2026-10-Vanuatu.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Vanuatu: Cyclone-Resilient Housing Fund",
+   "flag": "/flags/vanuatu.webp",
+   "name": {
+    "text": "Vanuatu",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Vanuatu",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Cyclone-resistant rebuilding for island homes damaged by repeated storms, so new houses can stand up to the next one",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-uganda",
+   "image": "/media/2026-10-Uganda.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Uganda: Refugee Settlement Health Posts",
+   "flag": "/flags/uganda.webp",
+   "name": {
+    "text": "Uganda",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Uganda",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Medicines and staff for health posts inside refugee settlements, home to families who fled South Sudan and neighboring Congo",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-honduras",
+   "image": "/media/2026-10-Honduras-1.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Honduras: Youth Violence Prevention Fund",
+   "flag": "/flags/donar-criptomonedas-honduras.webp",
+   "name": {
+    "text": "Honduras",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Honduras",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Counseling, schooling support and vocational training that give young people a path away from gang recruitment",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  },
+  {
+   "post": "turkiyeye-kripto-bagis",
+   "image": "/media/2026-10-Turkey.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Turkey: Earthquake Housing Recovery Fund",
+   "flag": "/flags/turkiyeye-kripto-bagis.webp",
+   "name": {
+    "text": "Türkiye",
+    "lang": "tr",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Turkey"
+   },
+   "title": "Donate crypto to causes in Turkey",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Rebuilding homes for families displaced by the February 2023 earthquakes, many still living in temporary housing",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Turkish →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-png",
+   "image": "/media/2026-10-PapuaNewGuinea.webp",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Papua New Guinea: Remote Maternal Health Fund",
+   "flag": "/flags/png.webp",
+   "name": {
+    "text": "Papua New Guinea",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Papua New Guinea",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Low-cost antenatal, postnatal and child health care for women who often live far from a hospital, including Highlands families",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-cambodia",
+   "image": "/media/2026-10-Cambodia-1.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Cambodia: Landmine Clearance Fund",
+   "flag": "/flags/cambodia.webp",
+   "name": {
+    "text": "កម្ពុជា",
+    "lang": "km",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Cambodia"
+   },
+   "title": "Donate crypto to causes in Cambodia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Clearing landmines and unexploded ordnance from farmland and villages, and teaching children to recognize the risks",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Khmer →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-tuvalu",
+   "image": "/media/2026-10-Tuvalu.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Tuvalu: Island Climate Adaptation Fund",
+   "flag": "/flags/tuvalu.webp",
+   "name": {
+    "text": "Tuvalu",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Tuvalu",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Coastal protection and raised, reclaimed land for low-lying atoll communities among the most exposed anywhere to sea-level rise",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "quyen-gop-tien-dien-tu-viet-nam",
+   "image": "/media/2026-10-Vietnam.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Vietnam: Mekong Delta Clean Water Fund",
+   "flag": "/flags/quyen-gop-tien-dien-tu-viet-nam.webp",
+   "name": {
+    "text": "Việt Nam",
+    "lang": "vi",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Vietnam"
+   },
+   "title": "Donate crypto to causes in Vietnam",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Household rainwater storage and filtration for Mekong Delta families whose wells have been spoiled by saltwater",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Vietnamese →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-sri-lanka",
+   "image": "/media/2026-10-SriLanka.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Sri Lanka: Family Nutrition Recovery Fund",
+   "flag": "/flags/sri-lanka.webp",
+   "name": {
+    "text": "ශ්‍රී ලංකාව",
+    "lang": "si",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Sri Lanka"
+   },
+   "title": "Donate crypto to causes in Sri Lanka",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Food support for low-income households still recovering from the economic crisis that brought shortages of fuel, food and medicine",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Sinhala →",
+   "moreLang": null
+  },
+  {
+   "post": "donner-cryptomonnaies-madagascar",
+   "image": "/media/2026-10-Madagascar.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Madagascar: Southern Drought Hunger Relief",
+   "flag": "/flags/donner-cryptomonnaies-madagascar.webp",
+   "name": {
+    "text": "Madagascar",
+    "lang": "fr",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Madagascar",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Food assistance, nutrition support and drought-resilience work for farming families in the drought-hit south of the island",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in French →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-armenia",
+   "image": "/media/2026-10-Armenia.jpeg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Armenia: Karabakh Refugee Housing Fund",
+   "flag": "/flags/armenia.webp",
+   "name": {
+    "text": "Հայաստան",
+    "lang": "hy",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Armenia"
+   },
+   "title": "Donate crypto to causes in Armenia",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Rent and housing for families who left Nagorno-Karabakh in the September 2023 exodus, leaving most of what they owned behind",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Armenian →",
+   "moreLang": null
+  },
+  {
+   "post": "donate-crypto-zimbabwe",
+   "image": "/media/2026-10-Zimbabwe.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Zimbabwe: Drought Recovery Seed Fund",
+   "flag": "/flags/zimbabwe.webp",
+   "name": {
+    "text": "Zimbabwe",
+    "lang": "en",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Zimbabwe",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Drought-tolerant seed and small-scale irrigation so farming families can replant and rely less on rainfall",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read the guide →",
+   "moreLang": null
+  },
+  {
+   "post": "kuchangia-kwa-crypto-tanzania",
+   "image": "/media/2026-10-Tanzania.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Tanzania: Girls' Secondary Scholarship Fund",
+   "flag": "/flags/kuchangia-kwa-crypto-tanzania.webp",
+   "name": {
+    "text": "Tanzania",
+    "lang": "sw",
+    "dir": "ltr"
+   },
+   "localName": null,
+   "title": "Donate crypto to causes in Tanzania",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Uniforms, supplies and boarding costs covered so girls from low-income families can stay in secondary school",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Swahili →",
+   "moreLang": null
+  },
+  {
+   "post": "donar-criptomonedas-peru",
+   "image": "/media/2026-10-Peru.jpg",
+   "objectPosition": "50% 35%",
+   "alt": "Donate Crypto for Peru: Venezuelan Migrant Integration Fund",
+   "flag": "/flags/donar-criptomonedas-peru.webp",
+   "name": {
+    "text": "Perú",
+    "lang": "es",
+    "dir": "ltr"
+   },
+   "localName": {
+    "text": "Peru"
+   },
+   "title": "Donate crypto to causes in Peru",
+   "titleLang": null,
+   "titleDir": null,
+   "excerpt": "Documentation help, job placement and school enrollment so Venezuelan families can build a settled life in Peru",
+   "exLang": null,
+   "exDir": null,
+   "more": "Read in Spanish →",
+   "moreLang": null
+  }
+ ]
+}

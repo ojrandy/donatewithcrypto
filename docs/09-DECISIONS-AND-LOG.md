@@ -52,7 +52,14 @@ This machine's screen is 1280×688 (150% scaling), so the Chrome window can't re
 **Q-01 default applied, and the newsletter message tells the truth.** (2026-11-30, T-012/T-013)
 Header, phone menu and footer show **"Track Donation" → `/track/`** in the live "Log In / Sign Up" slot (same classes, so the same position and style). The live newsletter says "Check your inbox to confirm" (double opt-in via WordPress); ours subscribes directly (F-05), so success reads "Thanks — you're subscribed." in the same `dcf-ok` style.
 
-_Add new decisions as `D-12`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-12
+**Homepage and donate card: how live's JS-built parts are reproduced, and where we differ on purpose.** (2026-11-30, T-020…T-022)
+- Live builds the cause accordion, category grid, related orgs, "Causes donors are backing this year" and the reach map in the browser from inline data. We render the same markup on the server from our DB, plus three content files copied from live: `content/home-order.json` (curated category and cause order; new causes sort after, alphabetically), `content/home-top-causes.json` (the 79-cause pool, 6 "lead", photos from `public/media`) and `content/home-countries.json` (the 79 country-post cards, flags saved to `public/flags/`). The top-causes pool is shuffled after hydration, as live does on load.
+- Live wraps the page in Astra `.entry-content` > Elementor `.elementor`; we keep both wrappers because their element rules (e.g. `.entry-content p {margin-bottom:1.6em}`) outrank single-class dc-* rules (D-09). Tailwind preflight is undone on public pages (`all: revert-layer`, in `base.css`) because live has none.
+- **Allowed differences:** (1) coin logos and the floating coin bubbles use our `/coins/*.png`, not CoinGecko (D-04); (2) "Amount to send" shows exact amounts for USDT/USDC and, for other coins, the USD value with "use your wallet's own price" (no third-party rate API, D-04); (3) no proof-of-payment upload (TXID required, F-01); (4) no save-a-cause hearts or login toast (donor accounts are phase 2, D-03), so each cause row is ~44px wider than live with the same height; (5) the "Have a DonateCrypto account?" bar keeps its look and size but reads "Already donated through us? / Track any donation by its reference or transaction ID" with Track/Donate buttons (Q-01 default); (6) the success screen's account box becomes a "Track this donation" box linking `/track/?ref=`; (7) live numbers become DB numbers (D-05).
+- The homepage card is prerendered without `useSearchParams`; `/?cause=` still 301s to `/donate/?cause=` (D-06), and `/donate/` passes the param to the same widget inside `<Suspense>`.
+
+_Add new decisions as `D-13`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
@@ -61,7 +68,7 @@ _Add new decisions as `D-12`, `D-09`…: date, the decision, why, and what it af
 | Q-01 | The live header has **"Log In / Sign Up"**, but donor accounts are phase 2 (D-03). Keep the look? | Keep the same pill **in the same style and position**, labelled **"Track Donation"** → `/track/`. Layout stays identical with no dead link | T-012, P-01 | open |
 | Q-02 | The live site shows a CookieAdmin consent icon/banner. Replicate? | **No.** We set no non-essential cookies; the cookie policy page explains that. Record it as an allowed difference | P-10 | open |
 | Q-03 | Should stats show the live site's exact figures or live DB figures? | DB figures (D-05), seeded from `content/site-stats.json` ($27,977,913 · 108,339 donors) | P-07 | answered by D-05 |
-| Q-04 | The live site has a floating "$" bubble bottom-left. What is it? | Identify it during T-020. If it's a third-party widget, omit it (D-04); if it's a native control, replicate it | P-10, T-020 | open |
+| Q-04 | The live site has a floating "$" bubble bottom-left. What is it? | Identify it during T-020. If it's a third-party widget, omit it (D-04); if it's a native control, replicate it | P-10, T-020 | **answered 2026-11-30:** it's the USDC coin bubble (`.dc-float-5`) of the hero banner; replicated |
 | Q-05 | Wallet addresses: are the 9 seeded addresses still the client's? | Keep them; launch stays blocked until the client confirms (GL-01) | GL-01 | **blocked on client** |
 | Q-06 | Which inbox gets notifications, and the SMTP credentials? | `support@donatecrypto.co`; creds at deploy time | GL-02 | **blocked on client** |
 

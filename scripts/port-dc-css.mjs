@@ -60,7 +60,13 @@ const files = {
 import postcss from "postcss";
 
 const SCOPE = ":where(html:has(.dch-root))";
-const keepSel = (sel) => !/[.#]/.test(sel.replace(/\[[^\]]*\]/g, "").replace(/:(?:not|is|where)\([^)]*\)/g, "")) && !/::?-(moz|ms)-/.test(sel);
+// Element-only selectors, optionally under the two content wrappers the live page has around the
+// homepage markup (.entry-content > .elementor). Those wrappers outrank single-class dc-* rules
+// (e.g. `.entry-content p {margin-bottom:1.6em}` beats `.dcx-meta {margin:0}`), so they must come too.
+const WRAPPER = /^\.(entry-content|elementor)\s+/;
+const keepSel = (sel) =>
+  !/[.#]/.test(sel.trim().replace(WRAPPER, "").replace(/\[[^\]]*\]/g, "").replace(/:(?:not|is|where)\([^)]*\)/g, "")) &&
+  !/::?-(moz|ms)-/.test(sel);
 const scopeSel = (sel) => {
   sel = sel.trim();
   if (sel === ":root") return sel;
@@ -99,7 +105,9 @@ function astra(css) {
 {
   const main = fs.readFileSync(path.join(root, "_source/css/astra-main.min.css"), "utf8");
   const inline = block("astra-theme-css-inline-css") + "\n" + block("global-styles-inline-css");
-  const out = astra(main) + "\n" + astra(inline);
+  // _source/css/elementor-frontend.min.css = .../plugins/elementor/assets/css/frontend.min.css?ver=4.4.2 (loads before the theme's inline CSS live)
+  const elementor = fs.readFileSync(path.join(root, "_source/css/elementor-frontend.min.css"), "utf8");
+  const out = astra(main) + "\n" + astra(elementor) + "\n" + astra(inline);
   fs.writeFileSync(
     path.join(outDir, "astra.css"),
     `/* Astra theme element-level rules, filtered and scoped by scripts/port-dc-css.mjs. Don't hand-edit. */\n${out}`,

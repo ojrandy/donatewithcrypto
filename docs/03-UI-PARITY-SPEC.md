@@ -72,7 +72,7 @@ Load them all with `next/font/google` in `src/app/layout.tsx` and expose CSS var
 | P-07 | Stats | `.dc-stat-num` (Petrona) + `.dc-stat-label`; values from `getSiteStats()` | home, impact |
 | P-08 | Trust bar | `.dc-trustbar`, navy, ~147px, 4 `.dc-trust-item` with `.dc-trust-link` | home |
 | P-09 | Floating coins | `.dc-float-coin` ×6 over the hero banner, coin PNGs from `public/coins`, gentle float animation | home hero |
-| P-10 | Floating bottom-left widgets | The live site shows a cookie icon (CookieAdmin) and a "$" bubble. See Q-02 / Q-04. | — |
+| P-10 | Floating widgets | Bottom-left: CookieAdmin cookie icon (Q-02: not replicated). The "$" bubble is the USDC floating coin `.dc-float-5`, part of P-09 (Q-04 answered). Bottom-right: Astra scroll-to-top `#ast-scroll-top`, shown after 300px. | `scroll-top.tsx` |
 
 ## Page parity checklist
 
@@ -80,7 +80,7 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 
 | ID | Page / template | Live URL | Local URL | Reference file | Status |
 |---|---|---|---|---|---|
-| P-20 | **Home** [T-020, T-021] | `/` | `/` | `_source/html/home.html` | ⬜ |
+| P-20 | **Home** [T-020, T-021] | `/` | `/` | `_source/html/home.html` | ✅ 2026-11-30 (1280 + 390: every section y/height and 60+ probed elements identical) |
 | P-21 | Donate flow [T-022] | `/?cause=<slug>` → our `/donate/?cause=` | `/donate/` | `home.html` (`dc-flow` markup) | ⬜ |
 | P-22 | Causes index [T-030] | `/causes/` | `/causes/` | live | ⬜ |
 | P-23 | Category page ×19 [T-030] | `/causes/<category>/` | same | `content/pages/category-*.json` + live | ⬜ |

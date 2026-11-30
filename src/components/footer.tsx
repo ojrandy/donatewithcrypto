@@ -134,7 +134,7 @@ export function Footer() {
           <span>A program of Global Relief Group</span>
           <div className="dcf-program-logos">
             {/* eslint-disable-next-line @next/next/no-img-element -- sized by the live .dcf-grg-logo rule (max-height 46px, auto width) */}
-            <img src="/brand/grg-logo-footer.png" alt="Global Relief Group" className="dcf-grg-logo" loading="lazy" />
+            <img src="/brand/grg-logo-footer.png" alt="Global Relief Group" className="dcf-grg-logo" />
             <span className="dcf-program-plus" aria-hidden="true">
               +
             </span>

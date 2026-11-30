@@ -1,11 +1,13 @@
+// /donate/ (P-21): live runs the donate flow inline on the homepage; this page is where /?cause=<slug>
+// deep links land (301, D-06) and where cause pages link. It shows the same live donate card, in the
+// homepage hero's layout, so the flow looks identical wherever it runs.
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BadgeCheck, Coins, Link2, ShieldCheck } from "lucide-react";
 import { getDonateData, getSiteStats } from "@/lib/data";
 import { DonateWidget } from "@/components/donate/donate-widget";
-import { Breadcrumbs } from "@/components/ui";
-import { num } from "@/lib/format";
+import { moneyShort } from "@/lib/format";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Donate Crypto Now",
@@ -14,50 +16,52 @@ export const metadata: Metadata = {
   alternates: { canonical: "/donate/" },
 };
 
-export default async function DonatePage() {
-  const [data, stats] = await Promise.all([getDonateData(), getSiteStats()]);
+async function Card({ searchParams }: { searchParams: PageProps<"/donate">["searchParams"] }) {
+  const [data, sp] = await Promise.all([getDonateData(), searchParams]);
+  const cause = typeof sp.cause === "string" ? sp.cause : null;
+  return <DonateWidget data={data} siteUrl={site.url} initialCause={cause} />;
+}
+
+export default async function DonatePage({ searchParams }: PageProps<"/donate">) {
+  const stats = await getSiteStats();
   return (
-    <div className="bg-cream/50">
-      <div className="container-x py-10 sm:py-14">
-        <Breadcrumbs items={[{ href: "/donate/", label: "Donate" }]} />
-        <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
-          <div>
-            <h1 className="display text-4xl text-ink sm:text-5xl">Ready to donate?</h1>
-            <p className="mt-3 max-w-2xl text-lg text-ink-2">
-              Pick a cause, send crypto to our verified wallet, and confirm with your transaction ID. It takes about two
-              minutes.
-            </p>
-            <div className="mt-8">
-              <Suspense fallback={<div className="card h-[520px] animate-pulse" />}>
-                <DonateWidget data={data} />
-              </Suspense>
-            </div>
-          </div>
-          <aside className="space-y-4 lg:pt-28">
-            {[
-              { icon: ShieldCheck, title: `${stats.causes} reviewed causes`, text: "Every cause and partner is checked before it’s listed." },
-              { icon: Coins, title: "0% platform fee", text: "Only the blockchain’s own network fee applies." },
-              { icon: Link2, title: "Traceable on-chain", text: "Every confirmed gift can be verified on a public explorer." },
-              { icon: BadgeCheck, title: "Tax receipt by email", text: "Global Relief Group is a US 501(c)(3), EIN 27-3281810." },
-            ].map(({ icon: Icon, title, text }) => (
-              <div key={title} className="card flex gap-4 p-5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-warn-bg text-amber-deep">
-                  <Icon size={20} />
-                </span>
+    <div className="entry-content">
+      <div className="elementor">
+        <div className="dc-root">
+          <section className="dc-wrap dc-hero">
+            <div className="dc-hero-content">
+              <div className="dc-hero-eyebrow">Give crypto directly to causes worldwide</div>
+              <h1>Ready to donate?</h1>
+              <p className="dc-lede">
+                Pick a cause, send crypto to our verified wallet, and confirm with your transaction ID. No account required, no
+                platform fee, and no card network or payment processor in between.
+              </p>
+              <div className="dc-hero-stats">
                 <div>
-                  <p className="font-bold text-ink">{title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+                  <div className="dc-stat-num">{moneyShort(stats.totalDonated)}</div>
+                  <div className="dc-stat-label">Donated through DonateCrypto since {stats.sinceYear}</div>
+                </div>
+                <div>
+                  <div className="dc-stat-num">{stats.causes}</div>
+                  <div className="dc-stat-label">Causes listed</div>
+                </div>
+                <div>
+                  <div className="dc-stat-num">{stats.countries}</div>
+                  <div className="dc-stat-label">Countries reached</div>
+                </div>
+                <div>
+                  <div className="dc-stat-num">{stats.feePercent}%</div>
+                  <div className="dc-stat-label">Platform fee</div>
                 </div>
               </div>
-            ))}
-            <p className="px-1 text-sm text-muted">
-              {num(stats.donors)} donors have given through DonateCrypto. Questions?{" "}
-              <Link href="/guides/how-to-donate-crypto/" className="link">
-                Read the step-by-step guide
+              <Link href="/guides/how-to-donate-crypto/" className="dc-trust-link" style={{ marginTop: 14 }}>
+                Read the step-by-step guide →
               </Link>
-              .
-            </p>
-          </aside>
+            </div>
+            <Suspense fallback={<div className="dc-donate-card" id="dcDonateCard" style={{ minHeight: 520 }} />}>
+              <Card searchParams={searchParams} />
+            </Suspense>
+          </section>
         </div>
       </div>
     </div>

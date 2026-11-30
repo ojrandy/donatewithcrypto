@@ -98,3 +98,47 @@ export async function getImpactHistory() {
   cacheLife("max");
   return (await readJson<ImpactHistory>("impact.json")) ?? { years: [], report: null, snapshotDate: new Date(0).toISOString() };
 }
+
+/* ------------------------------------------------------------------ homepage (T-020/T-021) */
+// All three files are copied from the live homepage so its curated order and carousels match.
+
+/** Homepage donate-card order: category slugs, then cause slugs per category. */
+export type HomeOrder = { categories: string[]; causes: Record<string, string[]> };
+export async function getHomeOrder() {
+  "use cache";
+  cacheLife("max");
+  return (await readJson<HomeOrder>("home-order.json")) ?? { categories: [], causes: {} };
+}
+
+/** "Causes donors are backing this year" pool: lead causes first, the rest shuffled per visit. */
+export type HomeTopCause = { slug: string; lead: boolean; image: string | null };
+export async function getHomeTopCauses() {
+  "use cache";
+  cacheLife("max");
+  return (await readJson<{ causes: HomeTopCause[] }>("home-top-causes.json"))?.causes ?? [];
+}
+
+type LangText = { text: string; lang?: string | null; dir?: string | null };
+/** "Where your crypto gift goes" carousel cards (section.dccc). */
+export type HomeCountryCard = {
+  post: string;
+  image: string | null;
+  objectPosition: string | null;
+  alt: string;
+  flag: string | null;
+  name: LangText;
+  localName: LangText | null;
+  title: string;
+  titleLang: string | null;
+  titleDir: string | null;
+  excerpt: string;
+  exLang: string | null;
+  exDir: string | null;
+  more: string;
+  moreLang: string | null;
+};
+export async function getHomeCountryCards() {
+  "use cache";
+  cacheLife("max");
+  return (await readJson<{ cards: HomeCountryCard[] }>("home-countries.json"))?.cards ?? [];
+}

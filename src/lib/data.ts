@@ -2,6 +2,8 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { asc, eq, and, gt, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
+import { getCountryMeta, getHomeOrder, listPosts } from "./content";
+import { longDate, monthYear } from "./format";
 
 /** Cache tags — dashboard mutations call updateTag() with these. */
 export const TAGS = {
@@ -128,27 +130,96 @@ export async function getSiteStats(): Promise<SiteStats> {
   };
 }
 
-/** Everything the donation widget needs, in one cached call. */
+/** Everything the donation widget needs, in one cached call.
+ *  Categories and causes come in the live homepage's curated order (content/home-order.json),
+ *  with each cause's partner box, verification date and funding figures (P-21, T-022). */
 export async function getDonateData() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAGS.causes, TAGS.coins);
-  const [causes, categories, countries, coins] = await Promise.all([
-    getCauseSummaries(),
+  const db = await getDb();
+  const [rows, categories, countries, coins, order, posts, meta] = await Promise.all([
+    db
+      .select({
+        slug: schema.causes.slug,
+        name: schema.causes.name,
+        shortDesc: schema.causes.shortDesc,
+        categorySlug: schema.causes.categorySlug,
+        countrySlug: schema.causes.countrySlug,
+        partner: schema.causes.partner,
+        verifiedOn: schema.causes.verifiedOn,
+        totalRaised: schema.causes.totalRaised,
+        donors: schema.causes.donors,
+        yearRaised: schema.causes.yearRaised,
+        yearGoal: schema.causes.yearGoal,
+      })
+      .from(schema.causes)
+      .where(eq(schema.causes.published, true))
+      .orderBy(asc(schema.causes.name)),
     getCategories(),
     getCountries(),
     getCoins(),
+    getHomeOrder(),
+    listPosts(),
+    getCountryMeta(),
   ]);
+  // "About giving in <country>" links: each country's post. English-slug posts are in English;
+  // the others are written in the country's language (the importer tags every post "en").
+  const countryPosts: Record<string, { href: string; title: string; lang: string; dir: string }> = {};
+  for (const p of posts) {
+    if (!p.countrySlug || countryPosts[p.countrySlug]) continue;
+    const m = meta[p.countrySlug];
+    const english = p.slug.startsWith("donate-crypto-") || !m?.localLang;
+    countryPosts[p.countrySlug] = {
+      href: `/donate-by-country/${p.slug}/`,
+      title: p.title,
+      lang: english ? "en" : m.localLang!,
+      dir: english ? "ltr" : (m.localDir ?? "ltr"),
+    };
+  }
+  const countryName = new Map(countries.map((c) => [c.slug, c.name]));
+  const catRank = new Map(order.categories.map((s, i) => [s, i]));
+  const causeRank = new Map(Object.values(order.causes).flatMap((list) => list.map((s, i) => [s, i] as const)));
+  const byRank = <T,>(rank: Map<string, number>, key: (x: T) => string) => (a: T, b: T) =>
+    (rank.get(key(a)) ?? 1e6) - (rank.get(key(b)) ?? 1e6);
+  const shortDay = (d: string | null) =>
+    d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+
   return {
-    causes: causes.map((c) => ({
-      slug: c.slug,
-      name: c.name,
-      desc: c.shortDesc,
-      cat: c.categorySlug,
-      country: c.countrySlug,
-      partner: c.partnerName,
-    })),
-    categories: categories.map((c) => ({ slug: c.slug, name: c.name, icon: c.icon })),
+    goalYear: new Date().getFullYear(),
+    countryPosts,
+    causes: [...rows].sort(byRank(causeRank, (c) => c.slug)).map((c) => {
+      const p = c.partner;
+      return {
+        slug: c.slug,
+        name: c.name,
+        desc: c.shortDesc,
+        cat: c.categorySlug,
+        country: c.countrySlug,
+        countryName: countryName.get(c.countrySlug) ?? c.countrySlug,
+        partner: p?.name ?? null,
+        partnerInfo: p
+          ? {
+              name: p.name,
+              country: p.country,
+              registrations: p.registrations,
+              track: p.details.find((d) => d.label === "Track record")?.text ?? null,
+              verified: longDate(c.verifiedOn),
+              verifiedShort: shortDay(c.verifiedOn),
+            }
+          : null,
+        totals: {
+          raised: c.totalRaised,
+          donors: c.donors,
+          since: monthYear(c.verifiedOn),
+          year: c.yearRaised,
+          goal: c.yearGoal,
+        },
+      };
+    }),
+    categories: [...categories]
+      .sort(byRank(catRank, (c) => c.slug))
+      .map((c) => ({ slug: c.slug, name: c.name, shortDesc: c.shortDesc, icon: c.icon })),
     countries: countries.map((c) => ({ slug: c.slug, name: c.name })),
     coins: coins.map((c) => ({
       key: c.key,
