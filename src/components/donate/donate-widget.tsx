@@ -650,12 +650,7 @@ export function DonateWidget({
         <div className={`dc-field-error${txidError ? " dc-show" : ""}`} id="dcTxidError" role="alert">
           {txidError}
         </div>
-        <div className="dc-hint">
-          Find this in your wallet or exchange&apos;s transaction history right after sending.{" "}
-          <Link href="/guides/find-transaction-id/" style={{ color: "var(--dc-link)", fontWeight: 700 }}>
-            Where do I find it?
-          </Link>
-        </div>
+        <div className="dc-hint">Find this in your wallet or exchange&apos;s transaction history right after sending.</div>
         <label className="dc-field-label" htmlFor="dcReceiptEmail">
           Email for your donation receipt {frequency === "monthly" ? "(required for monthly)" : "(optional)"}
         </label>

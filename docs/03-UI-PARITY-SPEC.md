@@ -81,7 +81,7 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | ID | Page / template | Live URL | Local URL | Reference file | Status |
 |---|---|---|---|---|---|
 | P-20 | **Home** [T-020, T-021] | `/` | `/` | `_source/html/home.html` | ✅ 2026-11-30 (1280 + 390: every section y/height and 60+ probed elements identical) |
-| P-21 | Donate flow [T-022] | `/?cause=<slug>` → our `/donate/?cause=` | `/donate/` | `home.html` (`dc-flow` markup) | ⬜ |
+| P-21 | Donate flow [T-022] | `/?cause=<slug>` → our `/donate/?cause=` | `/donate/` | `home.html` (`dc-flow` markup) | ✅ 2026-11-30 (browse, amount, address, confirm, success; allowed differences in D-12) |
 | P-22 | Causes index [T-030] | `/causes/` | `/causes/` | live | ⬜ |
 | P-23 | Category page ×19 [T-030] | `/causes/<category>/` | same | `content/pages/category-*.json` + live | ⬜ |
 | P-24 | Cause detail ×280 [T-031] | `/cause/?id=<slug>` | `/cause/<slug>/` | `_source/html/causes/*.html`, `cause-sample.html` | ⬜ |

@@ -13,7 +13,7 @@
 |---|---|---|
 | Phase 0: setup | 4 | 4 |
 | Phase 1: design foundation | 4 | 4 |
-| Phase 2: home + donate | 2 | 3 |
+| Phase 2: home + donate | 3 | 3 |
 | Phase 3: other templates | 0 | 7 |
 | Phase 4: hardening and QA | 0 | 7 |
 | Phase 5: launch prep | 0 | 3 |
@@ -61,7 +61,7 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 |---|---|---|---|---|---|---|
 | T-020 | **Home hero**: banner image + 6 floating coins (section 1), `dc-hero` text + 4 stats + CTA (section 2) | T-012 | [03 §Home section order](03-UI-PARITY-SPEC.md#home-section-order-measured-at-1440px-heights-for-sanity-checks) rows 1–2 | Probe + screenshots match; stats from `getSiteStats()` | done | 2026-11-30: banner + 6 coin bubbles, `dc-hero` text/stats/donate card; probe-identical @1280 + 390 |
 | T-021 | **Home sections 3–15** in live order with live markup/classes and copy | T-020 | same, rows 3–15 | Section count, order, headings identical; doc height within 5% of live (~15,150px @1440) | done | 2026-11-30: all 16 sections + logged-out bar; every section y/height identical; doc 15,153 @1280 and 22,254 @390 = live |
-| T-022 | **Donate flow reskin** (`DonateWidget`) to live `dc-flow` visuals: steps, fields, coin picker, address/QR, `dc-txid-input`, errors, `dc-conf-box` success | T-011 | [03 P-21](03-UI-PARITY-SPEC.md#page-parity-checklist), [05 F-01](05-FEATURES-AND-FLOWS.md#f-01--donate-the-core-flow) | P-21 ✅ **and** QA-01 to QA-05 pass (submit → Mailpit → track) | todo | |
+| T-022 | **Donate flow reskin** (`DonateWidget`) to live `dc-flow` visuals: steps, fields, coin picker, address/QR, `dc-txid-input`, errors, `dc-conf-box` success | T-011 | [03 P-21](03-UI-PARITY-SPEC.md#page-parity-checklist), [05 F-01](05-FEATURES-AND-FLOWS.md#f-01--donate-the-core-flow) | P-21 ✅ **and** QA-01 to QA-05 pass (submit → Mailpit → track) | done | 2026-11-30: live `#dcDonateCard` markup, all 5 steps probe-identical @1280 + 390 (amount step card 1446/1854px); QA-01…05 pass (DC-H2BQKACF); fixed wallet-as-TXID check (BUG-01) |
 
 **Day 1 exit gate:** T-000 to T-022 done, typecheck/lint green, committed, handoff written in doc 09.
 

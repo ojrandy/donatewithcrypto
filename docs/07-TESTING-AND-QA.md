@@ -104,4 +104,4 @@ Log bugs here as `BUG-nn | page | what | found in task | fixed in task`. Cross-l
 
 | ID | Page | What | Found | Fixed |
 |---|---|---|---|---|
-| | | | | |
+| BUG-01 | donate flow | Our own ETH/BNB/USDC wallet address pasted as the TXID got the generic format error instead of "That's our wallet address": `normalizeTxid` lower-cases EVM input, the address is a mixed-case checksum. Now compared case-insensitively in `src/lib/txid.ts` (client + server) | T-022 (QA-02) | T-022 |

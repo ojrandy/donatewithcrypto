@@ -18,7 +18,8 @@ export function normalizeTxid(raw: string, txFormat: string) {
 
 export function txidProblem(txid: string, coin: { txFormat: string; address: string; label: string }) {
   if (!txid) return "Enter the transaction ID from your wallet or exchange.";
-  if (txid === coin.address) {
+  // normalizeTxid lower-cases EVM input, and EVM addresses are mixed-case checksums: compare case-insensitively.
+  if (txid.toLowerCase() === coin.address.toLowerCase()) {
     return "That’s our wallet address, not your transaction ID. Find the TXID in your wallet’s transaction history.";
   }
   const p = TX_PATTERNS[coin.txFormat];
