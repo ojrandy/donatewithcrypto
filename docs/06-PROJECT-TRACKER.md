@@ -11,7 +11,7 @@
 
 | Area | Done | Total |
 |---|---|---|
-| Phase 0: setup | 1 | 4 |
+| Phase 0: setup | 4 | 4 |
 | Phase 1: design foundation | 0 | 4 |
 | Phase 2: home + donate | 0 | 3 |
 | Phase 3: other templates | 0 | 7 |
@@ -41,10 +41,10 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 
 | ID | Task | Needs | Spec | Acceptance | Status | Note |
 |---|---|---|---|---|---|---|
-| T-000 | `git init`, check `.gitignore` (keeps `.env*`, `/.data/`, `/_source/` out), first commit "baseline before parity" | — | [CLAUDE.md](../CLAUDE.md) | `git log` shows the baseline commit; `git status` clean | todo | |
-| T-001 | Environment check: Docker up, `db:setup`, dev admin exists, `npm run dev` 200, Mailpit UI loads | T-000 | [07 §Commands](07-TESTING-AND-QA.md#commands) | All 4 checks pass; note the admin email in `.env.local` comment | todo | |
+| T-000 | `git init`, check `.gitignore` (keeps `.env*`, `/.data/`, `/_source/` out), first commit "baseline before parity" | — | [CLAUDE.md](../CLAUDE.md) | `git log` shows the baseline commit; `git status` clean | done | 2026-11-30: b3c405d baseline; `.env*`, `.data`, `_source` ignored |
+| T-001 | Environment check: Docker up, `db:setup`, dev admin exists, `npm run dev` 200, Mailpit UI loads | T-000 | [07 §Commands](07-TESTING-AND-QA.md#commands) | All 4 checks pass; note the admin email in `.env.local` comment | done | 2026-11-30: Docker healthy, db:setup idempotent, :3000 200, Mailpit 200; dev admin `dev@donatecrypto.test` (pw in `.env.local`) |
 | T-002 | Extract live CSS from `_source/html` into `_source/css/*.inline.css` (`scripts/extract-source-css.mjs`) | — | [03 §Reference sources](03-UI-PARITY-SPEC.md#reference-sources-in-priority-order) | 4 files exist | **done** | 2026-11-30: 15/13/13/14 style blocks |
-| T-003 | Route inventory: compare the live sitemap (`https://donatecrypto.co/sitemap_index.xml`, or the `_source/wp/*.json` slugs) with local routes; list gaps in doc 09 | T-001 | [05 §Route map](05-FEATURES-AND-FLOWS.md#route-map) | Every live URL maps to a local route or redirect; gaps become new T-rows | todo | |
+| T-003 | Route inventory: compare the live sitemap (`https://donatecrypto.co/sitemap_index.xml`, or the `_source/wp/*.json` slugs) with local routes; list gaps in doc 09 | T-001 | [05 §Route map](05-FEATURES-AND-FLOWS.md#route-map) | Every live URL maps to a local route or redirect; gaps become new T-rows | done | 2026-11-30: 159 URLs (68 pages, 79 posts, 12 WP extras) all 200/30x; added 6 redirects (D-08) |
 
 ## Phase 1 · Design foundation (Day 1)
 

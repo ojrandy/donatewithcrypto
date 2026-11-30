@@ -32,7 +32,11 @@ Counts come from the DB; totals come from `settings.site_stats` and grow on conf
 ### D-07
 **Agents commit locally after each task and never push or deploy.** (2026-11-30)
 
-_Add new decisions as `D-08`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-08
+**Route inventory: WordPress archive and Yoast sitemap URLs redirect; permanent redirects are 308.** (2026-11-30, T-003)
+The live sitemap covers 68 pages + 79 posts; all map to local routes or existing redirects. The WP extras that 404'd locally (`/cause/` bare, `/category/*`, `/author/*`, `/sitemap_index.xml`, `/*-sitemap.xml`) now redirect (doc 05). Next's `permanent: true` emits 308, not 301; search engines treat them the same, so we keep it. `/cause/?id=x` lands on `/cause/x/?id=x` (Next carries the query string); harmless, left as is.
+
+_Add new decisions as `D-09`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

@@ -57,6 +57,13 @@ const nextConfig: NextConfig = {
       { source: "/wp-admin/:path*", destination: "/admin/", permanent: false },
       { source: "/wp-login.php", destination: "/admin/", permanent: false },
       { source: "/feed/", destination: "/guides/", permanent: true },
+      // T-003 route inventory gaps (WordPress archives + Yoast sitemaps)
+      { source: "/cause/", destination: "/causes/", permanent: true },
+      { source: "/category/donate-by-country/", destination: "/donate-by-country/", permanent: true },
+      { source: "/category/:slug/", destination: "/", permanent: true },
+      { source: "/author/:slug/", destination: "/about/", permanent: true },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/:type(page|post|category|author)-sitemap.xml", destination: "/sitemap.xml", permanent: true },
       ...causeAliasRedirects,
     ];
   },

@@ -35,6 +35,13 @@ Every flow below **already works** (tracker §Baseline). Reskinning (T-02x/T-03x
 | `/my-donations/` | `/track/` | 301 |
 | `/feed/` | `/guides/` | 301 |
 | `/wp-admin/*`, `/wp-login.php` | `/admin/` | 307 |
+| `/cause/` (no `id`) | `/causes/` | 301 |
+| `/category/donate-by-country/` | `/donate-by-country/` | 301 |
+| `/category/<other>/` | `/` | 301 |
+| `/author/<slug>/` | `/about/` | 301 |
+| `/sitemap_index.xml`, `/{page,post,category,author}-sitemap.xml` | `/sitemap.xml` | 301 |
+
+"301" here means Next's `permanent: true`, which sends **308** (D-08).
 
 Missing a live URL? Add it here **and** in `next.config.ts`, then add a row to QA-23.
 
