@@ -76,6 +76,22 @@ _Add new decisions as `D-13`, `D-09`…: date, the decision, why, and what it af
 
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
 
+### 2026-11-30 · Session 1 (Day 1 build) — exit gate met
+- **Done:** T-000, T-001, T-003, T-010, T-011, T-012, T-013, T-020, T-021, T-022 (T-002 was already done). Commits `b3c405d` → `c58c6cd`. `typecheck`, `lint` and `npm run build` all green.
+  - Header, phone menu and footer: probe-identical with live at 1280 and 390 (87px header, footer 1378/1325px, every block offset equal), dropdown hover and burger states checked.
+  - Homepage: all 16 sections + the logged-out bar in live order; every section's y and height equal to live; document height **15,153px @1280 and 22,254px @390, same as live**; 60+ probed elements identical (except the bar copy, Q-01).
+  - Donate card: browse/amount/address/confirm/success probe-identical (amount step 1446px @1280, 1854px @390). QA-01…05 pass (test donation `DC-H2BQKACF`, 2 Mailpit emails, duplicate caught, explorer URL accepted, `/track/` by ref and TXID). Add-email-after-submit path works (`DC-YNDCZFNZ`).
+  - New decisions D-08…D-12; Q-04 answered (it's the USDC coin bubble); BUG-01 fixed (wallet address pasted as TXID).
+- **Half-done:** nothing.
+- **Watch out (Day 2):**
+  - Every not-yet-ported page (causes, cause, country, impact, guides, about…, FAQ, contact, track, 404) now sits on Astra's base CSS (18px root font, Astra headings, preflight undone) while still using rebrand Tailwind markup, so they look rough until T-030…T-036 replace them. The admin dashboard is unaffected (scoped by `html:has(.dch-root)`).
+  - Port CSS only via `node scripts/port-dc-css.mjs`. For other templates, extract their `<style>` blocks from `_source/css/<page>.inline.css` the same way (add entries to `files`). Live pages wrap content in `.entry-content` (+ `.elementor` on Elementor pages); keep those wrappers (D-09/D-12).
+  - Comparison method on this machine: local as **http://127.0.0.1:3000** (localhost is zoomed 80%), desktop at **1280**, mobile in a **390px iframe** (doc 03 §Comparison method). The Chrome tool cuts output at ~1KB and blocks `key=value` text: return short hashes per selector and only dump the mismatches.
+  - Don't try to POST page data from the live tab to a local server: Chrome raises a local-network permission prompt that hangs the tab.
+- **Surprises:** live builds most homepage sections in JS (we server-render them from DB + three content files copied from live, D-12); Lightning CSS folds selector lists into `:is()` (changes specificity, D-09); Tailwind preflight had to be reverted on public pages; the live `$` bubble is a coin, not a widget.
+- **Screenshots compared** (live vs local, same scroll): FAQ header + Causes dropdown @1280; mobile menu open @390; homepage hero @1280 and @390; donate amount step (Rural Scholars Fund, ETH selected), address step, success screen (saved: `C:\Users\OJONGR~1\AppData\Local\Temp\claude-chrome-screenshots-C9oRsw\screenshot-1796043062407-0.jpg`).
+- **Next:** Day 2 prompt, starting at T-030 (causes index + categories). Open: Q-01, Q-02 (defaults applied), Q-05/Q-06 blocked on client.
+
 ### 2026-11-30 · Session 0 (planning)
 - **Done:** audited the existing build (typecheck and lint green; Docker `donatecrypto-db` and `donatecrypto-mail` up; dev server on :3000). Measured the live site in Chrome: tokens, fonts, section order, header and footer structure. Added `scripts/extract-source-css.mjs` and generated `_source/css/*.inline.css` (T-002). Wrote `CLAUDE.md`, `prompt.md` and docs 01–09.
 - **Findings:** the live hero is one image (`public/brand/donatecrypto-bigger-text-scaled.png`, already in the repo) with 6 `.dc-float-coin` overlays. Fonts are Petrona (headings) and Karla (UI/body); the current build uses Inter/Fraunces. The live header contains "Log In / Sign Up" (Q-01). The project isn't a git repo yet (T-000).
