@@ -1,0 +1,32 @@
+{
+  "slug": "convert-altcoins-before-donating",
+  "kind": "guide",
+  "path": "/guides/convert-altcoins-before-donating/",
+  "title": "Litecoin, Cardano, TON and Other Coins: Converting Before You Donate",
+  "seo": {
+    "title": "Convert Litecoin, Cardano, TON & Other Coins to Donate",
+    "description": "Hold LTC, ADA, TON, DOT, AVAX, XLM or BCH? How to convert them to a coin we accept before donating, which coins need a deposit memo, and the address mix-ups to avoid."
+  },
+  "hero": {
+    "title": "Litecoin, Cardano, TON and Other Coins: Converting Before You Donate",
+    "eyebrow": "",
+    "lede": "",
+    "updated": ""
+  },
+  "modified": "2026-10-12T10:49:05Z",
+  "faq": [
+    {
+      "q": "Can I send Litecoin to your Bitcoin address?",
+      "a": "No. Litecoin and bitcoin are separate blockchains. A Litecoin transaction can’t pay a Bitcoin address, and most wallets will reject it. Convert the LTC to BTC first."
+    },
+    {
+      "q": "I forgot the memo when depositing to my exchange. What now?",
+      "a": "Contact the exchange’s support with the transaction ID straight away. Many can credit deposits without a memo after checks, sometimes for a fee, but it isn’t guaranteed."
+    },
+    {
+      "q": "Is it taxable to convert my coin?",
+      "a": "For US donors, yes: exchanging one coin for another is a disposal. See our page on swapping first versus donating directly."
+    }
+  ],
+  "html": "<p>A coin with its own blockchain can only move on that blockchain. To donate it here, you need to exchange it for one of the coins we accept. That is usually a three-step job on an exchange: deposit, trade, withdraw.</p>\n<h2 id=\"the-route\">The usual route: deposit, trade, withdraw</h2>\n<ol class=\"steps\">\n<li><strong>Deposit.</strong> In your exchange, open the deposit page for your coin, choose its network, and copy the address. If the exchange shows a <strong>memo, tag or comment</strong>, you must include it when you send, or the exchange may not be able to credit you.</li>\n<li><strong>Trade.</strong> Once it arrives, sell or convert it for one of our coins. For a stable value, choose USDC or USDT; for low sending fees, XRP, SOL or TRX.</li>\n<li><strong>Withdraw.</strong> Withdraw the new coin to our address on the network shown on our donation screen (start from <a href=\"/donate/\">our homepage</a>), then submit the transaction ID.</li>\n</ol>\n<p>Many wallets, including Exodus, can also swap some of these coins inside the app through third-party providers. Exodus notes that swaps may include a spread as well as a network fee, so compare what you will receive with an exchange.</p>\n<h2 id=\"coin-by-coin\">Coin by coin</h2>\n<figure><table><thead><tr><th>Coin</th><th>Addresses look like</th><th>Watch out for</th></tr></thead><tbody><tr><td>Litecoin (LTC)</td><td>Usually start with L, M or ltc1 (some older wallets show addresses starting with 3, like bitcoin)</td><td>Similar to bitcoin in design, but a different coin: never send it to a Bitcoin address</td></tr><tr><td>Cardano (ADA)</td><td>Long addresses starting addr1</td><td>Delegated (staked) ADA isn’t locked and can be sent; staking rewards may need withdrawing first</td></tr><tr><td>Toncoin (TON)</td><td>Long addresses, often starting EQ or UQ</td><td>Exchanges often need a comment (memo) on deposits</td></tr><tr><td>Polkadot (DOT)</td><td>Start with 1 on the main network</td><td>Unbonding staked DOT now takes about 2 days (older requests may still be on the previous 28-day schedule); exchange and pool staking can differ</td></tr><tr><td>Avalanche (AVAX)</td><td>C-Chain addresses start with 0x; X-Chain addresses start X-avax</td><td>C-Chain addresses look like Ethereum’s: never send AVAX to our ETH address</td></tr><tr><td>Stellar (XLM)</td><td>Start with G</td><td>Exchanges require a memo on deposits; missing it can make funds hard or impossible to recover</td></tr><tr><td>Hedera (HBAR)</td><td>Look like 0.0.12345</td><td>Exchanges require a memo on deposits</td></tr><tr><td>Cosmos (ATOM)</td><td>Start with cosmos1</td><td>Exchanges require a memo on deposits</td></tr></tbody></table></figure>\n<p>Which exchanges list each coin, and in which countries, changes often. Check your exchange’s deposit page for your coin before sending anything.</p>\n<h2 id=\"bitcoin-cash\">Bitcoin Cash isn’t bitcoin</h2>\n<p>Bitcoin Cash (BCH) split from bitcoin in 2017 and is a separate coin. Older Bitcoin Cash addresses start with 1 or 3, exactly like some Bitcoin addresses, which led to costly mix-ups; the newer CashAddr format, starting bitcoincash:, q or p, was created to prevent them. Bitcoin Cash can’t send to Bitcoin’s <code>bc1</code> addresses like ours. To donate BCH, convert it to BTC or another coin we accept on an exchange first. The same applies to Bitcoin SV and to bitcoin “forks” generally.</p>\n<h2 id=\"hard-to-convert\">Coins that are hard to convert</h2>\n<p>Privacy coins are the main example. Monero (XMR) has been removed by several large platforms in recent years, including Binance in February 2024 and the Exodus wallet in August 2025, and Kraken stopped offering it in the European Economic Area in October 2024. Where it is still listed, it may only trade against other coins. Very small coins with little trading face a similar problem: there may not be a buyer at a fair price. If converting means a large loss, it may be better to give a different coin.</p>\n<h2 id=\"common-questions\">Common questions</h2>\n<details><summary>Can I send Litecoin to your Bitcoin address?</summary>\n<p>No. Litecoin and bitcoin are separate blockchains. A Litecoin transaction can’t pay a Bitcoin address, and most wallets will reject it. Convert the LTC to BTC first.</p>\n</details>\n<details><summary>I forgot the memo when depositing to my exchange. What now?</summary>\n<p>Contact the exchange’s support with the transaction ID straight away. Many can credit deposits without a memo after checks, sometimes for a fee, but it isn’t guaranteed.</p>\n</details>\n<details><summary>Is it taxable to convert my coin?</summary>\n<p>For US donors, yes: exchanging one coin for another is a disposal. See our page on <a href=\"/guides/swap-or-donate-tax/\">swapping first versus donating directly</a>.</p>\n</details>"
+}

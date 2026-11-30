@@ -1,0 +1,19 @@
+{
+  "slug": "contact",
+  "kind": "page",
+  "path": "/contact/",
+  "title": "Contact Us",
+  "seo": {
+    "title": "Contact Us",
+    "description": "Contact us with Questions about a donation, a cause, or DonateCrypto itself? Reach our team by email or mail, or send us a message directly."
+  },
+  "hero": {
+    "title": "Contact us",
+    "eyebrow": "Get in touch",
+    "lede": "Questions about a donation, a cause, or DonateCrypto itself — we read every message. Reach us directly below, or send the form and it'll land straight in our inbox.",
+    "updated": ""
+  },
+  "modified": "2026-09-29T06:39:09Z",
+  "faq": [],
+  "html": "<div class=\"icon\">\n              <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M3 6l9 6 9-6M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z\" stroke=\"#C97F1F\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n            </div>\n              <h3>Email</h3>\n              <p><a href=\"mailto:support@donatecrypto.co\">support@donatecrypto.co</a></p>\n              <p class=\"callout callout-tip\">We typically reply within 1–2 business days.</p>\n            <div class=\"icon\">\n              <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 22s7-7.58 7-12.5A7 7 0 105 9.5C5 14.42 12 22 12 22z\" stroke=\"#C97F1F\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.4\" stroke=\"#C97F1F\" stroke-width=\"1.8\"></circle></svg>\n            </div>\n              <h3>Mailing address</h3>\n              <p>Global Relief Group<br>428 J St, 4th Floor<br>Sacramento, CA 95814<br>United States</p>\n          <h3>Looking for something specific?</h3>\n          <ul>\n            <li><a href=\"/faq/\">Frequently asked questions →</a></li>\n            <li><a href=\"/how-we-vet-causes/\">How we vet causes →</a></li>\n            <li><a href=\"/about/\">About DonateCrypto →</a></li>\n            <li><a href=\"/track/\">Track a donation →</a></li>\n          </ul>\n        <h2>Send us a message</h2>\n        <p>Fill this in and it goes straight to our support inbox.</p>\n        <h3>Most questions are already answered</h3>\n        <p>Donations, wallets, tax receipts, and how causes get vetted — check the FAQ first.</p>\n      <a href=\"/faq/\">Visit the FAQ</a>"
+}

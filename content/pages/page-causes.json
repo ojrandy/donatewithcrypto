@@ -1,0 +1,19 @@
+{
+  "slug": "causes",
+  "kind": "page",
+  "path": "/causes/",
+  "title": "Every Cause You Can Support With Crypto",
+  "seo": {
+    "title": "All Causes You Can Support With Crypto",
+    "description": "Browse every verified cause on DonateCrypto by category, from health and education to water and disaster relief, with the country and the partner organization behind each one."
+  },
+  "hero": {
+    "title": "Every Cause You Can Support With Crypto",
+    "eyebrow": "",
+    "lede": "",
+    "updated": ""
+  },
+  "modified": "2026-10-08T17:11:18Z",
+  "faq": [],
+  "html": "<p>Each cause below is a specific piece of work, such as rebuilding wells, funding teachers or running a shelter, carried out by a named partner organization. Open any cause to see what it funds, the partner’s registration and track record, and when our team last verified it. Our <a href=\"/how-we-vet-causes/\">vetting checks</a> explain what “verified” means.</p>\n<p>Prefer to browse by country? Our <a href=\"/donate-by-country/\">country giving guides</a> cover all 79 countries in each country’s main language. Ready to give? <a href=\"/guides/how-to-donate-crypto/\">Here’s how donating crypto works</a>.</p>\n<div id=\"dcgCauses\"><p id=\"dcgCauseCount\">280 causes</p><p id=\"dcgCauseNone\">No causes match that search. Try a country name or a broader word.</p></div>"
+}

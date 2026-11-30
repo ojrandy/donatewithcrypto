@@ -1,0 +1,110 @@
+[
+  {
+    "key": "btc",
+    "label": "Bitcoin",
+    "ticker": "BTC",
+    "network": "Bitcoin",
+    "networkFull": "the Bitcoin network",
+    "txFormat": "hex",
+    "address": "bc1qnxk667z98t7jj6zwg5r2vkjt9uhdyyt7nxc6s8",
+    "explorer": "https://mempool.space/tx/",
+    "color": "#F7931A",
+    "sort": 0
+  },
+  {
+    "key": "eth",
+    "label": "Ethereum",
+    "ticker": "ETH",
+    "network": "Ethereum",
+    "networkFull": "the Ethereum network (ERC-20)",
+    "txFormat": "evm",
+    "address": "0xd1B4d090eC5f79d3CE0160CF9730c99E51F44819",
+    "explorer": "https://etherscan.io/tx/",
+    "color": "#627EEA",
+    "sort": 1
+  },
+  {
+    "key": "bnb",
+    "label": "BNB",
+    "ticker": "BNB",
+    "network": "BNB Smart Chain",
+    "networkFull": "BNB Smart Chain (BEP-20)",
+    "txFormat": "evm",
+    "address": "0xd1B4d090eC5f79d3CE0160CF9730c99E51F44819",
+    "explorer": "https://bscscan.com/tx/",
+    "color": "#F0B90B",
+    "sort": 2
+  },
+  {
+    "key": "usdc",
+    "label": "USD Coin",
+    "ticker": "USDC",
+    "network": "Ethereum · ERC-20",
+    "networkFull": "the Ethereum network (ERC-20)",
+    "txFormat": "evm",
+    "address": "0xd1B4d090eC5f79d3CE0160CF9730c99E51F44819",
+    "explorer": "https://etherscan.io/tx/",
+    "color": "#2775CA",
+    "sort": 3
+  },
+  {
+    "key": "usdt",
+    "label": "Tether",
+    "ticker": "USDT",
+    "network": "TRON · TRC-20",
+    "networkFull": "the TRON network (TRC-20)",
+    "txFormat": "tron",
+    "address": "TRdJSWm49MySj73TXxG3XEpwTbrNrPAf6y",
+    "explorer": "https://tronscan.org/#/transaction/",
+    "color": "#26A17B",
+    "sort": 4
+  },
+  {
+    "key": "trx",
+    "label": "TRON",
+    "ticker": "TRX",
+    "network": "TRON",
+    "networkFull": "the TRON network",
+    "txFormat": "tron",
+    "address": "TRdJSWm49MySj73TXxG3XEpwTbrNrPAf6y",
+    "explorer": "https://tronscan.org/#/transaction/",
+    "color": "#EF0027",
+    "sort": 5
+  },
+  {
+    "key": "xrp",
+    "label": "XRP",
+    "ticker": "XRP",
+    "network": "XRP Ledger",
+    "networkFull": "the XRP Ledger",
+    "txFormat": "hex",
+    "address": "rhkj87C1DcET2LeUMwSJtXbgpBmwdL7DYA",
+    "explorer": "https://xrpscan.com/tx/",
+    "color": "#23292F",
+    "sort": 6
+  },
+  {
+    "key": "sol",
+    "label": "Solana",
+    "ticker": "SOL",
+    "network": "Solana",
+    "networkFull": "the Solana network",
+    "txFormat": "sol",
+    "address": "3u8rAmjzXTa6JtCjqbCQ9FQxujvGbnm6UT8PFbMBbzE1",
+    "explorer": "https://solscan.io/tx/",
+    "color": "#9945FF",
+    "sort": 7
+  },
+  {
+    "key": "doge",
+    "label": "Dogecoin",
+    "ticker": "DOGE",
+    "network": "Dogecoin",
+    "networkFull": "the Dogecoin network",
+    "txFormat": "hex",
+    "address": "DD9gJUE6V6sqTHizLZwqrHJskA46KEbVGV",
+    "explorer": "https://live.blockcypher.com/doge/tx/",
+    "color": "#C2A633",
+    "sort": 8
+  }
+]

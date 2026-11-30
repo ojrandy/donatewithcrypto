@@ -1,0 +1,34 @@
+# Local development services for DonateCrypto.
+#   docker compose up -d        → Postgres on :5433, Mailpit (email catcher) on :1026 / web UI :8026
+# Ports are offset from the defaults so they don't clash with other local projects.
+name: donatecrypto
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: donatecrypto-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: donatecrypto
+      POSTGRES_PASSWORD: donatecrypto_dev
+      POSTGRES_DB: donatecrypto
+    ports:
+      - "5433:5432"
+    volumes:
+      - donatecrypto-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U donatecrypto -d donatecrypto"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit
+    container_name: donatecrypto-mail
+    restart: unless-stopped
+    ports:
+      - "1026:1025" # SMTP
+      - "8026:8025" # Web UI → http://localhost:8026
+
+volumes:
+  donatecrypto-pg:

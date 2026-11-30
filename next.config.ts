@@ -1,0 +1,79 @@
+import type { NextConfig } from "next";
+import aliases from "./content/aliases.json";
+
+/**
+ * URL parity with the old WordPress site. Every public URL keeps its trailing slash,
+ * and every old URL pattern 301s to its new home so search rankings carry over.
+ */
+const causeAliasRedirects = Object.entries(aliases as Record<string, string>).flatMap(([from, to]) => [
+  { source: `/cause/${from}/`, destination: `/cause/${to}/`, permanent: true },
+]);
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  trailingSlash: true,
+  poweredByHeader: false,
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // The embedded dev database (PGlite) allows one process at a time; real Postgres builds in parallel.
+  ...(process.env.DATABASE_URL ? {} : { experimental: { cpus: 1 } }),
+  outputFileTracingIncludes: {
+    "/**": ["./content/**/*.json"],
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  async redirects() {
+    return [
+      // /cause/?id=slug  →  /cause/slug/
+      {
+        source: "/cause/",
+        has: [{ type: "query", key: "id", value: "(?<id>[a-z0-9-]+)" }],
+        destination: "/cause/:id/",
+        permanent: true,
+      },
+      // /?cause=slug  →  /donate/?cause=slug
+      {
+        source: "/",
+        has: [{ type: "query", key: "cause", value: "(?<cause>[a-z0-9-]+)" }],
+        destination: "/donate/?cause=:cause",
+        permanent: true,
+      },
+      // Dated WordPress country posts  →  /donate-by-country/<slug>/
+      {
+        source: "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug/",
+        destination: "/donate-by-country/:slug/",
+        permanent: true,
+      },
+      { source: "/my-donations/", destination: "/track/", permanent: true },
+      { source: "/wp-admin/:path*", destination: "/admin/", permanent: false },
+      { source: "/wp-login.php", destination: "/admin/", permanent: false },
+      { source: "/feed/", destination: "/guides/", permanent: true },
+      ...causeAliasRedirects,
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;

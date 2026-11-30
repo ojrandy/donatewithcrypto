@@ -1,0 +1,52 @@
+[
+  {
+    "name": "UNICEF",
+    "role": "The United Nations agency focused on children's health, nutrition, education, and protection in over 190 countries and territories.",
+    "achievement": "Awarded the Nobel Peace Prize in 1965, and its advocacy helped shape the 1989 UN Convention on the Rights of the Child — now the most widely ratified human rights treaty in history."
+  },
+  {
+    "name": "World Health Organization (WHO)",
+    "role": "The United Nations agency directing international public health, coordinating disease response, and setting global health standards.",
+    "achievement": "Led the global campaign that eradicated smallpox in 1980 — still the only human disease ever fully eradicated worldwide."
+  },
+  {
+    "name": "International Committee of the Red Cross",
+    "role": "Provides humanitarian protection and assistance for victims of armed conflict and violence, and promotes international humanitarian law.",
+    "achievement": "The most-honored organization in Nobel Peace Prize history, awarded the prize three separate times — 1917, 1944, and 1963."
+  },
+  {
+    "name": "Doctors Without Borders (MSF)",
+    "role": "An international medical humanitarian organization delivering emergency aid in conflict zones, epidemics, and natural disasters.",
+    "achievement": "Awarded the Nobel Peace Prize in 1999 for pioneering independent, rapid-deployment medical relief in crisis zones worldwide."
+  },
+  {
+    "name": "UNHCR, the UN Refugee Agency",
+    "role": "Leads international action to protect refugees and forcibly displaced people, and to help resolve refugee situations worldwide.",
+    "achievement": "Awarded the Nobel Peace Prize twice — in 1954 and again in 1981 — for its work resettling and protecting refugees across multiple global crises."
+  },
+  {
+    "name": "Save the Children",
+    "role": "Works in education, health, and emergency response for children in over 100 countries, including in active conflict zones.",
+    "achievement": "Founded in 1919, it helped draft the 1924 Geneva Declaration on the Rights of the Child — the first international children's rights document, decades before the UN's own convention."
+  },
+  {
+    "name": "Oxfam International",
+    "role": "A confederation of organizations working to end poverty through emergency response, long-term development, and policy advocacy.",
+    "achievement": "Founded in Oxford in 1942 as a wartime famine relief committee, it grew into one of the founding organizations of the modern international aid movement."
+  },
+  {
+    "name": "World Wildlife Fund (WWF)",
+    "role": "One of the world's largest independent conservation organizations, working on wildlife protection and environmental sustainability.",
+    "achievement": "Founded in 1961, its panda logo became one of the most recognized conservation symbols worldwide, and it played a key role in establishing CITES, the international treaty regulating wildlife trade."
+  },
+  {
+    "name": "Amnesty International",
+    "role": "A global movement researching and campaigning to end human rights abuses, including unlawful detention and persecution.",
+    "achievement": "Awarded the Nobel Peace Prize in 1977 for its campaigning against torture and on behalf of political prisoners worldwide."
+  },
+  {
+    "name": "Reporters Without Borders (RSF)",
+    "role": "Defends press freedom worldwide, tracking violations against journalists and advocating for independent media.",
+    "achievement": "Founded in 1985, it now publishes the annual World Press Freedom Index — one of the most widely cited global benchmarks for media freedom."
+  }
+]
