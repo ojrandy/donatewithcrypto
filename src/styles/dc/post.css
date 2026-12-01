@@ -1,0 +1,56 @@
+/* Ported verbatim from the live country posts (_source/html/posts/*.html: dc-country-post-css, dc-cover-css, dc-cp > style (cause trackers)) by scripts/port-dc-css.mjs.
+   Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+/* dc-country-post-css */
+.dc-cp{--ink:#1B2340;--soft:#4A5170;--paper:#FAF6EF;--paper2:#F1EADA;--amber:#E8A33D;--link:#8F5710;--line:#E3DCC9;color:var(--ink);line-height:1.7;font-size:17px}
+.dc-cp h2{font-family:var(--font-petrona),Georgia,serif;font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:2.2em 0 .6em}
+.dc-cp h3.dc-cause-title{font-family:var(--font-petrona),Georgia,serif;font-size:clamp(21px,2.8vw,25px);margin:2em 0 .5em;padding-top:1.2em;border-top:1px solid var(--line)}
+.dc-cp .dc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:1em 0 1.2em;padding:0}
+.dc-cp .dc-stats>.wp-block-group__inner-container{display:contents}
+.dc-cp .dc-stats .dc-stat{margin:0!important;background:var(--ink);color:rgba(255,255,255,.8);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.4;min-width:0;max-width:none}
+.dc-cp .dc-stat strong{display:block;color:#fff;font-family:var(--font-petrona),Georgia,serif;font-size:clamp(20px,4.6vw,27px);line-height:1.2;margin-bottom:2px;overflow-wrap:anywhere}
+.dc-cp .dc-partner{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:1.2em 0}
+.dc-cp .dc-partner>*,.dc-cp .dc-partner>.wp-block-group__inner-container>*{max-width:none}
+.dc-cp .dc-partner p{font-size:15.5px;margin:.6em 0}
+.dc-cp .dc-partner-label{margin:0!important;font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.dc-cp h4.dc-partner-name{font-family:var(--font-petrona),Georgia,serif;font-size:20px;margin:.2em 0 .5em}
+.dc-cp .dc-partner-facts{list-style:none;margin:0 0 .6em;padding:0;font-size:15px}
+.dc-cp .dc-partner-facts li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.dc-cp .wp-block-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0 1.6em}
+.dc-cp .wp-block-button__link{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.dc-cp .wp-block-button:first-child .wp-block-button__link{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.dc-cp .is-style-outline .wp-block-button__link{background:transparent;color:var(--ink)}
+.dc-cp .wp-block-button__link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.dc-cp .dc-steps li{margin:.35em 0}
+.dc-cp .dc-closing{font-size:18px;font-style:italic;border-inline-start:4px solid var(--amber);padding-inline-start:16px}
+.dc-cp details.dc-faq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fff}
+.dc-cp details.dc-faq summary{cursor:pointer;font-weight:700}
+.dc-cp details.dc-faq p{margin:.6em 0 0}
+.dc-cp .dc-sources{font-size:14px;color:var(--soft)}
+.dc-cp .dc-stat-sub{display:flex;gap:6px;align-items:flex-start;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;line-height:1.4;color:#FFD58A}
+.dc-cp .dc-stat-sub svg{flex:none;margin-top:2px}
+.dc-cp .dc-reviewed{font-size:13.5px;color:var(--soft);margin-top:1.4em}
+.dc-cp figure.wp-block-image img{border-radius:14px;height:auto}
+.dc-cp[dir=rtl]{text-align:right}
+body.dc-rtl .entry-title,body.dc-rtl h1.elementor-heading-title,body.dc-rtl .page-header h1{direction:rtl;text-align:right;unicode-bidi:isolate}
+
+/* dc-cover-css */
+.dc-cover-fig{margin:0 0 1.6em}.dc-cover-frame{position:relative;border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:0 8px 28px rgba(27,35,64,.12)}.dc-cover-frame img.dc-cover{box-shadow:none;border-radius:0}.dc-cover-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;background:linear-gradient(to top,rgba(16,21,40,.88) 0%,rgba(16,21,40,.5) 32%,rgba(16,21,40,0) 58%);pointer-events:none}.dc-cover-logo{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:rgba(250,246,239,.94);color:#1B2340;font:800 13px/1 var(--font-karla),system-ui,sans-serif;padding:5px 12px 5px 6px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.dc-cover-logo img{width:22px;height:22px;object-fit:contain;display:block}.dc-cover-bottom{display:flex;flex-direction:column;gap:10px}.dc-cover-name{display:flex;align-items:flex-end;gap:12px}.dc-cover-flag{flex:none;width:36px;height:27px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.3);margin-bottom:4px}.dc-cover-name span{display:flex;flex-direction:column;min-width:0}.dc-cover-name b{font-family:var(--font-petrona),Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.1;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}.dc-cover-name small{font:700 12.5px/1.3 var(--font-karla),system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-top:3px}.dc-cover-causes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dc-cover-causes li{margin:0}.dc-cover-causes a{display:inline-block;background:#F1EADA;color:#1B2340;font:700 13px/1.3 var(--font-karla),system-ui,sans-serif;padding:6px 12px;border-radius:999px;text-decoration:none;border:1px solid #E3DCC9}.dc-cover-causes a:hover{background:#E8A33D;border-color:#E8A33D}.dc-cover-causes a:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}h3.dc-cause-title{scroll-margin-top:90px}@media (max-width:640px){.dc-cover-layer{padding:12px}.dc-cover-logo{font-size:11.5px}.dc-cover-flag{width:30px;height:22px}.dc-cover-causes a{font-size:12.5px}}body.dc-country-post .post-thumb-img-content,body.dc-country-post .ast-single-post-featured-section,body.dc-country-post .post-thumb,body.dc-country-post article img.wp-post-image{display:none!important}img.dc-cover{display:block;width:100%!important;max-width:100%;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 8px 28px rgba(27,35,64,.12)}.dc-country-post .post-thumb-img-content,.dc-country-post .ast-single-post-featured-section{border-radius:18px;overflow:hidden}
+
+/* dc-cp > style (cause trackers) */
+.dcct{--ink:#1B2340;--soft:#4A5170;--paper2:#F1EADA;--amber:#E8A33D;--deep:#C97F1F;--line:#E3DCC9;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 26px;font-family:var(--font-karla),system-ui,sans-serif;color:var(--ink);line-height:1.45}
+.dcct-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dcct-amt{font-family:var(--font-petrona),Georgia,serif;font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
+.dcct-amt small{display:inline-block;margin-left:6px;font-family:var(--font-karla),system-ui,sans-serif;font-size:14px;font-weight:600;color:var(--soft)}
+.dcct-donors{font-size:14px;color:var(--soft);white-space:nowrap}.dcct-donors b{color:var(--ink);font-size:16px}
+.dcct-track{height:10px;background:var(--paper2);border-radius:999px;overflow:hidden;margin:12px 0 10px}
+.dcct-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--amber))}
+.dcct-meta{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.dcct-live{display:inline-flex;align-items:center;gap:6px}.dcct-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3E9B57;box-shadow:0 0 0 3px rgba(62,155,87,.18)}
+.dcct-fill{transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.dcct-goal{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:0 0 8px}.dcct-goal b{color:var(--ink)}
+.dc-flash{animation:dcflash 1.8s ease}
+@keyframes dcflash{0%{background:rgba(232,163,61,.45);border-radius:6px}100%{background:transparent}}
+.dcct-sm{padding:12px 14px;margin:10px 0 14px;border-radius:12px}.dcct-sm .dcct-amt{font-size:21px}.dcct-sm .dcct-track{height:8px;margin:9px 0 8px}
+[dir=rtl] .dcct-fill{margin-left:auto}
+/* block-style-variation-styles-inline-css: live repeats this rule per button (is-style-outline--1, --2…) */
+:root :where(.wp-block-button[class*="is-style-outline--"] .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}

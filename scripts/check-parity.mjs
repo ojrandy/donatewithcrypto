@@ -4,6 +4,7 @@
 //   node scripts/check-parity.mjs dcg [file-prefix ...]   .dcg-wrap vs _source/html/pages/  (T-030, D-14)
 //                                                          default prefixes: category- page-causes
 //   node scripts/check-parity.mjs cause [slug ...]         .dccp-wrap vs _source/html/causes/ (T-031, D-15)
+//   node scripts/check-parity.mjs post [slug ...]          .dc-cp vs _source/html/posts/ (T-032, D-16)
 //   node scripts/check-parity.mjs dbc                      .dbc-wrap vs _source/html/donate-by-country.html (T-032, D-16)
 // `cause` masks only the documented allowed differences: image URLs (local /media), the share URL,
 // the save-for-later slot (Q-01/D-03), the "Live · updated" date and DB money/count figures (D-05).
@@ -26,7 +27,7 @@ const map = (h) => {
   if (p === "/" && u.hash === "#dcStepBrowse") return "/donate/";
   if (p.startsWith("/my-donations")) return "/track/";
   const d = p.match(/^\/\d{4}\/\d{2}\/\d{2}\/([^/]+)\/?$/);
-  if (d) return `/donate-by-country/${d[1]}/`;
+  if (d) return `/donate-by-country/${d[1]}/` + (u.hash && u.hash !== "#dcStepBrowse" ? u.hash : "");
   return p + (u.search || "") + (u.hash && u.hash !== "#dcStepBrowse" ? u.hash : "");
 };
 
@@ -64,6 +65,21 @@ const SETS = {
       c.find(".dbc-stat b, .dbc-nums b, .dbc-cause-raised").each((_, e) => {
         $(e).text($(e).text().replace(/\$[\d,]+/g, "$#").replace(/· [\d,]+ donors/, "· # donors"));
       });
+    },
+  },
+  post: {
+    dir: "_source/html/posts",
+    sel: ".entry-content > .dc-cp",
+    files: (args) => (args.length ? args.map((s) => `${s}.html`) : fs.readdirSync("_source/html/posts")),
+    path: (f) => `/donate-by-country/${f.replace(/.html$/, "")}/`,
+    mask: ($, c) => {
+      c.children("style").remove(); // live inlines the tracker CSS in every post (ours: post.css)
+      c.find("img").each((_, i) => $(i).removeAttr("src").removeAttr("srcset").removeAttr("sizes"));
+      // Tracker figures come from the DB (D-05); the "updated" stamp follows D-15.
+      c.find("[data-dc-cause],[data-dc-donors],[data-dc-year],[data-dc-goal]").text("#");
+      c.find("[data-dc-fill]").removeAttr("style");
+      c.find(".dcct-track").removeAttr("aria-label");
+      c.find(".dcct-live").text("LIVE");
     },
   },
   cause: {

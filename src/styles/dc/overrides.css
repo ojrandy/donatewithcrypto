@@ -45,3 +45,11 @@ html:has(.dch-root) {
     scroll-padding-top: 46px;
   }
 }
+
+/* Country posts (T-032, D-16): live loads the homepage block only on the homepage, but our home.css is
+   global, and its `.dc-steps {display:grid; 4 columns}` hits the posts' `<ol class="dc-steps">`
+   (the only class the two share). Give posts back the plain list live shows. */
+:where(.dcp-shell) .dc-steps {
+  display: block;
+  gap: normal;
+}

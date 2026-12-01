@@ -1,12 +1,17 @@
+// Country post ×79 (P-26, T-032): live's Astra single-post layout around the post body (.dc-cp), with
+// the original markup from content/posts/<slug>.json `live` (scripts/import-posts.mjs, D-16).
+// Styles: post-astra.css (Astra/WordPress class rules matched against the live posts, scoped to
+// .dcp-shell, which carries live's body classes) + post.css (live's post blocks, verbatim).
+// Tracker figures come from the DB (post-trackers.ts, D-05).
+import "@/styles/dc/post-astra.css";
+import "@/styles/dc/post.css";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { getCategories, getCauseSummaries, getCountries } from "@/lib/data";
+import { getCauseSummaries, getSiteStats } from "@/lib/data";
 import { getPost, listPosts } from "@/lib/content";
-import { Breadcrumbs, CauseCard, ContentHtml, JsonLd } from "@/components/ui";
-import { longDate, money } from "@/lib/format";
+import { fillTrackers } from "@/lib/post-trackers";
+import { JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -22,28 +27,57 @@ export async function generateMetadata({ params }: PageProps<"/donate-by-country
     title: post.seo.title,
     description: post.seo.description || post.excerpt,
     alternates: { canonical: post.path },
-    openGraph: { type: "article", title: post.seo.title, images: post.image ? [post.image] : undefined, publishedTime: post.date, modifiedTime: post.modified },
+    openGraph: {
+      type: "article",
+      title: post.seo.title,
+      images: post.image ? [post.image] : undefined,
+      publishedTime: post.date,
+      modifiedTime: post.modified,
+    },
   };
+}
+
+/** Live's <body> classes on a single country post (the post id is left out). */
+const BODY =
+  "wp-singular post-template-default single single-post single-format-standard wp-custom-logo wp-embed-responsive " +
+  "wp-theme-astra dc-country-post ast-desktop ast-narrow-container ast-separate-container ast-no-sidebar astra-4.14.0 " +
+  "ast-blog-single-style-1 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled " +
+  "elementor-default elementor-kit-22";
+
+function Arrow({ next }: { next?: boolean }) {
+  return (
+    <span aria-hidden="true" className="ahfb-svg-iconset ast-inline-flex svg-baseline">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path
+          d={
+            next
+              ? "M313.941 216H12c-6.627 0-12 5.373-12 12v56c0 6.627 5.373 12 12 12h301.941v46.059c0 21.382 25.851 32.09 40.971 16.971l86.059-86.059c9.373-9.373 9.373-24.569 0-33.941l-86.059-86.059c-15.119-15.119-40.971-4.411-40.971 16.971V216z"
+              : "M134.059 296H436c6.627 0 12-5.373 12-12v-56c0-6.627-5.373-12-12-12H134.059v-46.059c0-21.382-25.851-32.09-40.971-16.971L7.029 239.029c-9.373 9.373-9.373 24.569 0 33.941l86.059 86.059c15.119 15.119 40.971 4.411 40.971-16.971V296z"
+          }
+        />
+      </svg>
+    </span>
+  );
 }
 
 export default async function CountryPostPage({ params }: PageProps<"/donate-by-country/[slug]">) {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) notFound();
-  const [countries, causes, cats] = await Promise.all([getCountries(), getCauseSummaries(), getCategories()]);
-  const country = countries.find((c) => c.slug === post.countrySlug);
-  const list = country ? causes.filter((c) => c.countrySlug === country.slug) : [];
-  const catBySlug = new Map(cats.map((c) => [c.slug, c]));
+  if (!post?.live) notFound();
+  const live = post.live;
+  const [causes, stats] = await Promise.all([getCauseSummaries(), getSiteStats()]);
+  const body = fillTrackers(live.body, causes, live.lang, stats.updated, live.snapshot);
 
   return (
-    <article lang={post.lang !== "en" ? post.lang : undefined}>
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: post.hero.title,
+          headline: live.title,
           description: post.seo.description,
           image: post.image ? `${site.url}${post.image}` : undefined,
+          inLanguage: live.lang,
           datePublished: post.date,
           dateModified: post.modified,
           author: { "@id": `${site.url}/#organization` },
@@ -60,74 +94,74 @@ export default async function CountryPostPage({ params }: PageProps<"/donate-by-
           }}
         />
       )}
-
-      <header className="relative overflow-hidden bg-navy text-white">
-        {post.image && (
-          <>
-            <Image src={post.image} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/80 to-navy/40" />
-          </>
-        )}
-        <div className="container-x relative py-14 sm:py-20">
-          <div className="[&_a:hover]:text-white [&_nav]:text-white/70 [&_span[aria-current]]:text-white">
-            <Breadcrumbs
-              items={[
-                { href: "/donate-by-country/", label: "Donate by country" },
-                { href: post.path, label: country?.name ?? post.title },
-              ]}
-            />
-          </div>
-          {post.hero.eyebrow && <p className="eyebrow text-amber-2">{post.hero.eyebrow}</p>}
-          <h1 className="display mt-3 max-w-4xl text-balance text-4xl sm:text-5xl">{post.hero.title}</h1>
-          {post.hero.lede && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/80">{post.hero.lede}</p>}
-          <p className="mt-5 text-sm text-white/60">
-            Published {longDate(post.date)}
-            {post.modified.slice(0, 10) !== post.date.slice(0, 10) && <> · Updated {longDate(post.modified)}</>}
-          </p>
-        </div>
-      </header>
-
-      <div className="container-x grid gap-12 py-14 lg:grid-cols-[1fr_320px]">
-        <ContentHtml html={post.html} className="max-w-3xl" />
-        {country && (
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="card p-6">
-              <p className="eyebrow">Giving in {country.name}</p>
-              <dl className="mt-4 grid grid-cols-2 gap-4">
-                <div>
-                  <dd className="display text-3xl text-ink">{list.length}</dd>
-                  <dt className="text-sm text-muted">vetted causes</dt>
-                </div>
-                <div>
-                  <dd className="display text-3xl text-ink">{money(country.distributed)}</dd>
-                  <dt className="text-sm text-muted">donated since 2021</dt>
-                </div>
-              </dl>
-              <Link href="#country-causes" className="btn btn-primary mt-6 w-full">
-                Choose a cause <ArrowRight size={17} />
-              </Link>
-              <Link href="/donate-by-country/" className="link mt-4 block text-center text-sm">
-                All countries
-              </Link>
+      {/* Live: <html lang> is the post's language and these classes are on <body>; here they sit on a
+          wrapper that post-astra.css is scoped to (D-16). */}
+      <div className={`dcp-shell ${BODY}${live.dir === "rtl" ? " dc-rtl" : ""}`} lang={live.lang}>
+        <div id="content" className="site-content">
+          <div className="ast-container">
+            <div id="primary" className="content-area primary">
+              <div className="site-main">
+                <article
+                  className="post type-post status-publish format-standard has-post-thumbnail hentry category-donate-by-country ast-article-single"
+                  itemScope
+                  itemType="https://schema.org/CreativeWork"
+                >
+                  <div className="ast-post-format- single-layout-1">
+                    <header className="entry-header ">
+                      <h1 className="entry-title" itemProp="headline">
+                        {live.title}
+                      </h1>
+                      <div className="entry-meta">
+                        By{" "}
+                        <span className="posted-by vcard author">
+                          {" "}
+                          <Link href="/about/" rel="author" className="url fn n" title={`View all posts by ${live.author}`}>
+                            {" "}
+                            <span className="author-name">{live.author} </span>{" "}
+                          </Link>{" "}
+                        </span>{" "}
+                        /{" "}
+                        <span className="posted-on">
+                          <span className="published"> {live.published} </span>
+                        </span>
+                      </div>
+                    </header>
+                    <div className="entry-content clear" data-ast-blocks-layout="true" itemProp="text">
+                      <div className="dc-cp" lang={live.lang} dir={live.dir} dangerouslySetInnerHTML={{ __html: body }} />
+                    </div>
+                  </div>
+                </article>
+                {(live.prev || live.next) && (
+                  <nav className="navigation post-navigation" aria-label="Posts">
+                    <div className="nav-links">
+                      {live.prev && (
+                        <div className="nav-previous">
+                          <Link title={live.prev.title} href={live.prev.href} rel="prev" prefetch={false}>
+                            <span className="ast-post-nav" aria-hidden="true">
+                              <Arrow /> Previous
+                            </span>{" "}
+                            <p> {live.prev.title} </p>
+                          </Link>
+                        </div>
+                      )}
+                      {live.next && (
+                        <div className="nav-next">
+                          <Link title={live.next.title} href={live.next.href} rel="next" prefetch={false}>
+                            <span className="ast-post-nav" aria-hidden="true">
+                              Next <Arrow next />
+                            </span>{" "}
+                            <p> {live.next.title} </p>
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </nav>
+                )}
+              </div>
             </div>
-          </aside>
-        )}
-      </div>
-
-      {list.length > 0 && (
-        <section id="country-causes" className="border-t border-line bg-cream/50 py-14" lang="en">
-          <div className="container-x">
-            <h2 className="display text-3xl text-ink">Causes you can support in {country!.name}</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((c) => (
-                <li key={c.slug}>
-                  <CauseCard cause={c} category={catBySlug.get(c.categorySlug)} />
-                </li>
-              ))}
-            </ul>
           </div>
-        </section>
-      )}
-    </article>
+        </div>
+      </div>
+    </>
   );
 }

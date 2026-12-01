@@ -53,7 +53,7 @@ Run them in the browser (Claude-in-Chrome) against `http://localhost:3000`. Use 
 | QA-13 | Interactive states | Nav hover, dropdowns, mobile menu, FAQ open, buttons hover/focus, donate steps, form errors |
 | QA-14 | Home document height within 5% of live (~15,150px @1440) | `document.body.scrollHeight` in both tabs |
 | QA-15 | Fonts load with no FOUT or layout shift; no Fraunces left | DevTools / probe `fontFamily` |
-| QA-16 | Template markup equals the saved live pages: dcg pages (causes index, 19 categories; guides in T-034) and all 280 causes | `node scripts/check-parity.mjs dcg [prefix…]` and `node scripts/check-parity.mjs cause [slug…]` exit 0 (needs `npm run dev`). Then geometry on at least 3 pages with `node scripts/probe.mjs <live> <local> <selector> 1440 390` (D-14, D-15) |
+| QA-16 | Template markup equals the saved live pages: dcg pages (causes index, 19 categories; guides in T-034) and all 280 causes | `node scripts/check-parity.mjs dcg [prefix…]`, `… cause [slug…]`, `… dbc` and `… post [slug…]` exit 0 (needs `npm run dev`). Then geometry on at least 3 pages with `node scripts/probe.mjs <live> <local> <selector> 1440 390` (D-14, D-15) |
 
 ## Content & SEO
 

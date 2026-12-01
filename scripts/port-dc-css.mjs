@@ -65,6 +65,7 @@ const files = {
 // Astra and dc-* rules is the same as live, but nothing leaks into the admin dashboard.
 // _source/css/astra-main.min.css = https://donatecrypto.co/wp-content/themes/astra/assets/css/minified/main.min.css?ver=4.14.0
 import postcss from "postcss";
+import * as cheerio from "cheerio";
 
 const SCOPE = ":where(html:has(.dch-root))";
 // Element-only selectors, optionally under the two content wrappers the live page has around the
@@ -153,4 +154,126 @@ for (const [file, spec] of Object.entries(files)) {
     `/* WordPress block-layout rules from live <style id="global-styles-inline-css">, by scripts/port-dc-css.mjs. Don't hand-edit. */\n${keep.join("\n")}\n`,
   );
   console.log("wp-layout.css", keep.length, "rules");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Country posts (T-032, D-16). Live posts use Astra's standard single-post layout, so their look
+// depends on Astra/WordPress *class* rules (boxed "separate container", entry header and meta, post
+// navigation, buttons, groups). astra.css only carries element rules, so:
+//   post.css        live's three post blocks verbatim (dc-country-post-css, dc-cover-css, the trackers)
+//   post-astra.css  every Astra main / Astra inline / block-library / global-styles rule whose selector
+//                   matches an element in the saved live posts. The page renders live's body classes on
+//                   a wrapper (.dcp-shell), so a selector's leading `body…` compound is re-anchored there:
+//                   `.ast-separate-container .x` → `:where(.dcp-shell).ast-separate-container .x`
+//                   (same specificity). Every other selector is scoped `:where(.dcp-shell) sel`.
+{
+  const POSTS = ["donner-cryptomonnaies-france", "donate-crypto-afghanistan", "donate-crypto-us-charities"];
+  const docs = POSTS.map((p) => cheerio.load(fs.readFileSync(path.join(root, `_source/html/posts/${p}.html`), "utf8")));
+  const ref = docs[0];
+
+  const outline = `:root :where(.wp-block-button[class*="is-style-outline--"] .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}`;
+  const blocks = [
+    ["dc-country-post-css", ref("#dc-country-post-css").html()],
+    ["dc-cover-css", ref("#dc-cover-css").html()],
+    ["dc-cp > style (cause trackers)", ref(".dc-cp > style").first().html()],
+  ];
+  fs.writeFileSync(
+    path.join(outDir, "post.css"),
+    `/* Ported verbatim from the live country posts (_source/html/posts/*.html: ${blocks.map((b) => b[0]).join(", ")}) by scripts/port-dc-css.mjs.\n` +
+      `   Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */\n` +
+      blocks.map(([name, css]) => `/* ${name} */\n` + transform(css, "post")).join("\n") +
+      `/* block-style-variation-styles-inline-css: live repeats this rule per button (is-style-outline--1, --2…) */\n${outline}\n`,
+  );
+  console.log("post.css", blocks.map((b) => b[1].length).join("+"));
+
+  // Live <head> order: Astra main → Astra inline → block-library → global styles.
+  const sheets = [
+    ["astra main", fs.readFileSync(path.join(root, "_source/css/astra-main.min.css"), "utf8")],
+    ["astra inline", ref("#astra-theme-css-inline-css").html()],
+    ["block-library", fs.readFileSync(path.join(root, "_source/css/wp-block-library.min.css"), "utf8")],
+    ["global styles", ref("#global-styles-inline-css").html()],
+  ];
+  const PSEUDO = /::?(?:-[\w-]+|before|after|placeholder|marker|selection|first-letter|first-line|hover|focus-visible|focus-within|focus|active|visited|link|target|checked|disabled|enabled|placeholder-shown)(?![\w-])/g;
+  const matches = (sel) => {
+    const probe = sel.replace(PSEUDO, "").trim() || "*";
+    return docs.some(($) => {
+      try {
+        return $(probe).length > 0;
+      } catch {
+        return false;
+      }
+    });
+  };
+  // Split off the first compound selector (up to the first top-level combinator).
+  const firstCompound = (sel) => {
+    let depth = 0;
+    for (let i = 0; i < sel.length; i++) {
+      const ch = sel[i];
+      if (ch === "(" || ch === "[") depth++;
+      else if (ch === ")" || ch === "]") depth--;
+      else if (depth === 0 && /[\s>+~]/.test(ch)) return [sel.slice(0, i), sel.slice(i)];
+    }
+    return [sel, ""];
+  };
+  const onBody = (compound) => {
+    const probe = compound.replace(PSEUDO, "") || "*";
+    try {
+      return ref("body").is(probe) && probe !== "*";
+    } catch {
+      return false;
+    }
+  };
+  const SHELL = ":where(.dcp-shell)";
+  const rescope = (sel) => {
+    sel = sel.trim();
+    if (/^(html|:root)\b/.test(sel)) return null; // html/:root rules are element-level (astra.css) or variables
+    const [first, rest] = firstCompound(sel);
+    if (onBody(first)) return SHELL + first.replace(/^body/, "") + rest;
+    return `${SHELL} ${sel}`;
+  };
+
+  let kept = 0;
+  const out = [];
+  for (const [label, css] of sheets) {
+    const ast = postcss.parse(css);
+    ast.walkAtRules((at) => {
+      if (["charset", "import", "font-face", "keyframes", "-webkit-keyframes"].includes(at.name)) at.remove();
+    });
+    ast.walkRules((rule) => {
+      if (rule.parent.type === "atrule" && /keyframes/.test(rule.parent.name)) return;
+      const sels = rule.selectors.filter((s) => !/::?-(moz|ms)-/.test(s) && !keepSel(s) && matches(s)).map(rescope).filter(Boolean);
+      if (!sels.length) {
+        rule.remove();
+        return;
+      }
+      // one rule per selector (Lightning CSS would fold a list into :is() and change specificity)
+      for (const s of sels.slice(1)) rule.cloneBefore({ selector: s });
+      rule.selector = sels[0];
+      kept += sels.length;
+    });
+    ast.walkAtRules((at) => {
+      if (at.nodes && at.nodes.length === 0) at.remove();
+    });
+    out.push(`/* ${label} */\n${ast.toString().replace(/\n{3,}/g, "\n\n").trim()}`);
+  }
+  // Element-level and :root rules that only the post pages' Astra inline CSS has (astra.css is built from
+  // the homepage's): two post variables and a code/kbd rule. Scoped to the shell.
+  const homeInline = block("astra-theme-css-inline-css");
+  const sig = (r) => (r.parent.type === "atrule" ? `@${r.parent.params}` : "") + r.selector + "{" + r.nodes.map(String).join(";") + "}";
+  const homeSigs = new Set();
+  postcss.parse(homeInline).walkRules((r) => homeSigs.add(sig(r)));
+  const extra = [];
+  postcss.parse(ref("#astra-theme-css-inline-css").html()).walkRules((r) => {
+    if (r.parent.type !== "root" || homeSigs.has(sig(r))) return;
+    if (!r.selectors.every((x) => x === ":root" || keepSel(x))) return;
+    const sels = r.selectors.map((x) => (x === ":root" ? ".dcp-shell" : `${SHELL} ${x.trim()}`));
+    extra.push(`${sels.join(",")}{${r.nodes.map(String).join(";")}}`);
+  });
+  out.push("/* post-only Astra inline rules */\n" + extra.join("\n"));
+
+  fs.writeFileSync(
+    path.join(outDir, "post-astra.css"),
+    `/* Astra + WordPress class rules that apply to the live country posts, matched against _source/html/posts/*.html and scoped to .dcp-shell by scripts/port-dc-css.mjs. Don't hand-edit. */\n${out.join("\n")}\n`,
+  );
+  console.log("post-astra.css", kept, "selectors");
 }

@@ -38,6 +38,20 @@ export type CountryPost = Omit<ContentPage, "kind"> & {
   date: string;
   excerpt: string;
   image: string | null;
+  /** Live post with its original markup (scripts/import-posts.mjs, D-16). */
+  live?: {
+    title: string;
+    author: string;
+    published: string;
+    lang: string;
+    dir: string;
+    /** HTML of .dc-cp */
+    body: string;
+    prev: { href: string; title: string } | null;
+    next: { href: string; title: string } | null;
+    /** yyyy-mm-dd the copy was saved (the date live's tracker stamps show) */
+    snapshot: string;
+  };
 };
 export type FaqGroup = { id: string; title: string; items: { q: string; a: string }[] };
 
@@ -78,7 +92,7 @@ export async function listPosts() {
   const posts = await Promise.all(files.map((f) => readJson<CountryPost>(`posts/${f}`)));
   return posts
     .filter((p): p is CountryPost => !!p)
-    .map(({ html: _html, faq: _faq, ...rest }) => rest)
+    .map(({ html: _html, faq: _faq, live: _live, ...rest }) => rest)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
