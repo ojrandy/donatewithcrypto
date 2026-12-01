@@ -105,4 +105,5 @@ Log bugs here as `BUG-nn | page | what | found in task | fixed in task`. Cross-l
 
 | ID | Page | What | Found | Fixed |
 |---|---|---|---|---|
+| BUG-02 | 404 (live) | Live's 404 prints Astra's stock theme header (540px blue band: big logo, placeholder menu `#services` `#about` `#reviews` `#whyus` `#contact`, social icons to `#`) and a second footer "Powered by Astra WordPress Theme", because the 404 template doesn't get the header/footer-disabled settings the real pages have. **Not copied** (dead links); ours shows live's 404 body only (D-20). Client can fix live in Astra → Customizer → 404 page / Header Builder. | T-036 | not copied |
 | BUG-01 | donate flow | Our own ETH/BNB/USDC wallet address pasted as the TXID got the generic format error instead of "That's our wallet address": `normalizeTxid` lower-cases EVM input, the address is a mixed-case checksum. Now compared case-insensitively in `src/lib/txid.ts` (client + server) | T-022 (QA-02) | T-022 |

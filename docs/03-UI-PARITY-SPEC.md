@@ -94,8 +94,8 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | P-31 | FAQ [T-035] | `/faq/` | same | live | ✅ 2026-12-01 (element-identical @1440 + 390; accordion + search = live) |
 | P-32 | Contact [T-035] | `/contact/` | same | live | ✅ 2026-12-01 (element-identical @1440 + 390; form validation = live, submits to F-03) |
 | P-33 | Legal: privacy, terms, cookie, accessibility [T-035] | same | same | live | ✅ 2026-12-01 (heights = live @1440 + 390; markup identical) |
-| P-34 | Track a donation [T-036] | (`/my-donations/` was login-gated) | `/track/` | No live equivalent: build in the live visual language | ⬜ |
-| P-35 | 404 [T-036] | any bad URL | same | live 404 | ⬜ |
+| P-34 | Track a donation [T-036] | (`/my-donations/` was login-gated) | `/track/` | No live equivalent: build in the live visual language | ✅ 2026-12-01 (dcg template classes; F-02 works; D-20) |
+| P-35 | 404 [T-036] | any bad URL | same | live 404 | ✅ 2026-12-01 (live 404 body identical @1440 + 390; live's stray theme header/footer not copied, BUG-02) |
 | P-36 | Header + footer + mobile nav [T-011, T-012] | all | all | live | ✅ 2026-11-30 (1280 + 390, probe-identical) |
 
 ### Home section order (measured at 1440px; heights for sanity checks)

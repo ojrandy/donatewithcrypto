@@ -359,3 +359,23 @@ function portMatched({ docs, sheets, shell }) {
   );
   console.log("elementor-pages.css", kept, "selectors;", PAGES.length, "el-*.css");
 }
+
+// ---------------------------------------------------------------------------------------------
+// 404 (T-036, D-20): live serves Astra's stock 404 (separate container, page title, search form).
+// error-404.css = the Astra / global-styles class rules matching the saved live 404, scoped to
+// .d404-shell (the wrapper with live's error404 <body> classes).
+{
+  const docs = [cheerio.load(fs.readFileSync(path.join(root, "_source/html/pages/page-404.html"), "utf8"))];
+  const ref = docs[0];
+  const sheets = [
+    ["astra main", fs.readFileSync(path.join(root, "_source/css/astra-main.min.css"), "utf8")],
+    ["astra inline", ref("#astra-theme-css-inline-css").html()],
+    ["global styles", ref("#global-styles-inline-css").html()],
+  ];
+  const { out, kept } = portMatched({ docs, sheets, shell: "d404-shell" });
+  fs.writeFileSync(
+    path.join(outDir, "error-404.css"),
+    `/* Astra + WordPress class rules that apply to the live 404, matched against _source/html/pages/page-404.html and scoped to .d404-shell by scripts/port-dc-css.mjs. Don't hand-edit. */\n${out.join("\n")}\n`,
+  );
+  console.log("error-404.css", kept, "selectors");
+}

@@ -14,7 +14,7 @@
 | Phase 0: setup | 4 | 4 |
 | Phase 1: design foundation | 4 | 4 |
 | Phase 2: home + donate | 3 | 3 |
-| Phase 3: other templates | 6 | 7 |
+| Phase 3: other templates | 7 | 7 |
 | Phase 4: hardening and QA | 0 | 7 |
 | Phase 5: launch prep | 0 | 3 |
 
@@ -75,7 +75,7 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 | T-033 | Impact page (stats, yearly history, report PDF link) | T-011 | P-27 | ✅ | done | 2026-12-01: live `dci` markup (D-17); markup identical to live incl. every DB figure; heights = live @1440 + 390; search same |
 | T-034 | Guides index + guide article template | T-011 | P-28, P-29 | ✅ on 3 guides | done | 2026-12-01: dcg template (`DcgArticle`, D-18); 33/33 markup-identical; bitcoin, tax-us, find-txid element-identical @1440 + 390 (live rotates one Keep-reading link); font fallback fix (D-15 revised) |
 | T-035 | About, how-we-vet, editorial, for-nonprofits (form F-04), FAQ, contact (form F-03), legal pages | T-011 | P-30 to P-33 | ✅; forms still submit | done | 2026-12-01: live Elementor markup (`ElPage`, D-19) + editorial on dcg; all 10 heights = live @1440 + 390, 5 element-identical; FAQ/contact/apply behaviour = live; F-03 + F-04 reach Mailpit |
-| T-036 | `/track/` and 404 in live visual language | T-011 | P-34, P-35 | Consistent with live; F-02 works | todo | |
+| T-036 | `/track/` and 404 in live visual language | T-011 | P-34, P-35 | Consistent with live; F-02 works | done | 2026-12-01: /track/ on dcg classes (F-02 by ref + not-found checked); 404 = live's Astra 404 body, identical @1440 + 390 minus live's stray theme header/footer (BUG-02, D-20); every 404 path keeps the site chrome |
 
 ## Phase 4 · Hardening and QA (Day 2, afternoon)
 

@@ -71,3 +71,43 @@ html:has(.dch-root) {
   --font-inter: "Inter";
   --font-jakarta: "Plus Jakarta Sans";
 }
+
+/* /track/ (T-036, D-20): no live page, so it uses the dcg template's classes. The only additions: the
+   input + button row and the button itself (copies `.dcg-cta a`), and a status accent on the panel. */
+.dcg-track .dcg-track-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dcg-track .dcg-track-row input {
+  flex: 1 1 240px;
+  width: auto;
+  font-family: monospace;
+}
+.dcg-track .dcg-track-go {
+  background: var(--dc-ink);
+  color: #fff;
+  font-family: var(--font-karla), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 11px 26px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.dcg-track .dcg-track-go:focus-visible {
+  outline: 2px solid var(--dc-link);
+  outline-offset: 2px;
+}
+.dcg-body .dcg-panel.dcg-track-pending { border-left: 4px solid var(--dc-amber); }
+.dcg-body .dcg-panel.dcg-track-confirmed { border-left: 4px solid var(--dc-sage); }
+.dcg-body .dcg-panel.dcg-track-rejected { border-left: 4px solid var(--dc-clay); }
+
+/* Astra's `#page {min-height:100vh}` (flex column, .site-content grows) wraps header + footer on live.
+   Our shells render #page inside <main>, so on short pages (the 404) it would add a viewport of empty
+   space; the body's own flex column already keeps the footer down (T-036, D-20). */
+.d404-shell #page,
+.dce-shell #page {
+  min-height: 0;
+}

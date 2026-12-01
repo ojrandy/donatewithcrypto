@@ -3,12 +3,13 @@
 // /causes/ filter box (live .dcg-filter). Live filters the server-rendered list in place with a small
 // inline script; this does the same thing (match on each row's data-s, hide empty groups, update the
 // count and the "no match" line) so the 280 rows stay plain server HTML.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const plural = (n: number) => `${n} ${n === 1 ? "cause" : "causes"}`;
 
 export function CauseFilter({ total }: { total: number }) {
   const [count, setCount] = useState(total);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   function filter(value: string) {
     const q = value.trim().toLowerCase();
@@ -28,12 +29,22 @@ export function CauseFilter({ total }: { total: number }) {
     setCount(n);
   }
 
+  // The 404 page's search form sends ?q= here (D-20): start filtered.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q && inputRef.current) {
+      inputRef.current.value = q;
+      filter(q);
+    }
+  }, []);
+
   return (
     <div className="dcg-filter">
       <label htmlFor="dcgCauseFilter">Filter by cause, country or partner</label>
       <input
         type="search"
         id="dcgCauseFilter"
+        ref={inputRef}
         placeholder="e.g. water, Kenya, Red Cross"
         autoComplete="off"
         onInput={(e) => filter(e.currentTarget.value)}

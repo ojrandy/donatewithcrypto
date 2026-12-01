@@ -4,7 +4,7 @@
 //   node scripts/probe.mjs <live-url> <local-url> <selector> [width ...]
 //   e.g. node scripts/probe.mjs "https://donatecrypto.co/cause/?id=x" http://localhost:3000/cause/x/ .dccp-root 1440 390
 // Prints the doc heights and the first differing elements; exits 1 if anything differs.
-// EVAL='<js expression>' prints that expression's value on both pages instead; ROWS=a-b prints rows a..b.
+// SHOT=<dir> saves a viewport screenshot of each page per width. EVAL='<js expression>' prints that expression's value on both pages instead; ROWS=a-b prints rows a..b.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -78,6 +78,11 @@ async function measure(url, width) {
   await send("Runtime.evaluate", { expression: "document.fonts.ready", awaitPromise: true }, sessionId);
   await new Promise((r) => setTimeout(r, 1500));
   const { result } = await send("Runtime.evaluate", { expression: process.env.EVAL ? `({doc:0,sig:[String(${process.env.EVAL})]})` : SIG, returnByValue: true }, sessionId);
+  if (process.env.SHOT) {
+    const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }, sessionId);
+    fs.mkdirSync(process.env.SHOT, { recursive: true });
+    fs.writeFileSync(path.join(process.env.SHOT, `${new URL(url).hostname.replace(/W/g, "_")}-${width}.png`), Buffer.from(data, "base64"));
+  }
   await send("Target.closeTarget", { targetId });
   return result.value;
 }

@@ -115,7 +115,15 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - About's `data-dc-live` figures (headline total, total, donors, grants) come from `getSiteStats()` (D-05). The other counts in About's prose ("280 causes … 269 organizations") are hand-written copy on live too and stay as copy.
 - Old rebrand components no longer used were removed: `forms.tsx`, `faq-list.tsx`, `article.tsx`, `share-box.tsx`.
 
-_Add new decisions as `D-20`, `D-21`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-20
+**`/track/` uses the dcg template's classes; the 404 copies live's Astra 404 body but not its stray theme header/footer.** (2026-12-01, T-036)
+- `/track/` has no live page (live's "My donations" needed an account, D-03). It is built from dcg classes only (frame, `dcg-filter` form, `dcg-panel` status with an accent per status, `wp-block-table` details, `dcg-warn` for not found, "Keep reading", CTA). The only new CSS is the input row and the navy "Check status" pill (copies `.dcg-cta a`) in `overrides.css`. F-02 logic unchanged.
+- 404: `components/not-found-404.tsx` renders live's Astra 404 body (title, sub-title, search form) in `.d404-shell` with live's `error404` body classes; `error-404.css` = Astra rules matched against the saved live 404 (`portMatched`). Live also prints Astra's stock theme header (big logo, placeholder `#services/#reviews` menu) and a "Powered by Astra" footer on its 404: a misconfiguration with dead links, **not copied** (BUG-02). Ask the user if they want it reproduced anyway.
+- The search form goes to `/causes/?q=` (no WordPress search here); `CauseFilter` applies `q` on load.
+- `app/not-found.tsx` handles URLs that match no route; it renders inside the root layout only, so the public chrome moved into `components/site-chrome.tsx` (CSS imports, header, main, footer, scroll-top), used by both it and `(site)/layout.tsx`. With cache components a `notFound()` 404 streams its UI (status 404; curl sees only the shell, a browser renders the full page).
+- Astra's `#page {min-height:100vh}` is reset inside `.d404-shell` / `.dce-shell` (our `#page` sits inside `<main>`; it padded short pages by a viewport).
+
+_Add new decisions as `D-21`, `D-22`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

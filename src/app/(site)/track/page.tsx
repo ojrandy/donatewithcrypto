@@ -1,11 +1,14 @@
+// Track a donation (P-34, T-036; F-02). No live equivalent (live's "My donations" needed an account,
+// D-03), so it's built from the live dcg template's own classes (dcg.css): frame, filter box, white
+// panel, details table, warn box, "Keep reading" pills (D-20).
+import "@/styles/dc/dcg-parts.css";
+import "@/styles/dc/dcg.css";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { eq, or } from "drizzle-orm";
-import { CheckCircle2, Clock, Search, XCircle } from "lucide-react";
 import { getDb, schema } from "@/lib/db";
-import { PageHero } from "@/components/ui";
 import { dateTime, money2 } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -17,60 +20,90 @@ export const metadata: Metadata = {
 
 export default function TrackPage({ searchParams }: PageProps<"/track">) {
   return (
-    <>
-      <PageHero
-        eyebrow="My donations"
-        title="Track a donation"
-        lede="Enter the reference from your confirmation (it starts with DC-) or the transaction ID you submitted. Donations show as Pending until our team verifies them on the blockchain."
-        crumbs={[{ href: "/track/", label: "Track a donation" }]}
-      />
-      <div className="container-x max-w-3xl py-12 sm:py-16">
-        <Suspense fallback={<TrackForm />}>
-          <TrackResult searchParams={searchParams} />
-        </Suspense>
-        <p className="mt-10 text-sm leading-relaxed text-muted">
-          Lost your reference? Your confirmation email contains it. Otherwise{" "}
-          <Link href="/contact/" className="link">
-            contact us
-          </Link>{" "}
-          with the coin, approximate amount and date and we’ll find it. See also{" "}
-          <Link href="/guides/find-transaction-id/" className="link">
-            how to find your transaction ID
-          </Link>
-          .
-        </p>
-      </div>
-    </>
+    <div className="dc-guide-page">
+      <article className="page ast-article-single">
+        <div className="entry-content clear">
+          <div className="dcg-root">
+            <div className="dcg-wrap dcg-track">
+              <div className="dcg-eyebrow">My donations</div>
+              <h1 className="dcg-title">Track a donation</h1>
+              <p className="dcg-lede">
+                Enter the reference from your confirmation (it starts with DC-) or the transaction ID you submitted. Donations
+                show as Pending until our team verifies them on the blockchain.
+              </p>
+              <div className="dcg-body">
+                <Suspense fallback={<TrackForm />}>
+                  <TrackResult searchParams={searchParams} />
+                </Suspense>
+                <p>
+                  Lost your reference? Your confirmation email contains it. Otherwise{" "}
+                  <Link href="/contact/">contact us</Link> with the coin, approximate amount and date and we’ll find it.
+                </p>
+              </div>
+              <div className="dcg-note">
+                <h2>Keep reading</h2>
+                <div className="dcg-pills">
+                  <Link href="/guides/find-transaction-id/">How to Find Your Transaction ID (TXID) After Donating Crypto</Link>
+                  <Link href="/guides/verify-crypto-donation/">How to Verify Your Crypto Donation</Link>
+                  <Link href="/guides/what-happens-to-your-donation/">What Happens to Your Donation</Link>
+                  <Link href="/faq/">FAQ</Link>
+                </div>
+              </div>
+              <div className="dcg-cta">
+                <Link href="/donate/">Browse causes to support &rarr;</Link>
+              </div>
+              <div className="dcg-report">
+                <Link href="/contact/">Still have a question? Contact us &rarr;</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }
 
 function TrackForm({ value = "" }: { value?: string }) {
   return (
-    <form method="get" action="/track/" className="card flex flex-col gap-3 p-4 sm:flex-row">
-      <label htmlFor="ref" className="sr-only">
-        Reference or transaction ID
-      </label>
-      <input
-        id="ref"
-        name="ref"
-        defaultValue={value}
-        required
-        spellCheck={false}
-        autoComplete="off"
-        placeholder="DC-XXXXXXXX or transaction ID"
-        className="field font-mono"
-      />
-      <button type="submit" className="btn btn-dark">
-        <Search size={17} /> Check status
-      </button>
+    <form method="get" action="/track/" className="dcg-filter">
+      <label htmlFor="ref">Reference or transaction ID</label>
+      <div className="dcg-track-row">
+        <input
+          id="ref"
+          name="ref"
+          defaultValue={value}
+          required
+          spellCheck={false}
+          autoComplete="off"
+          placeholder="DC-XXXXXXXX or transaction ID"
+        />
+        <button type="submit" className="dcg-track-go">
+          Check status
+        </button>
+      </div>
     </form>
   );
 }
 
+const STATUS = {
+  pending: {
+    label: "Pending verification",
+    text: "Our team is checking this transaction on the blockchain. You’ll get your official receipt by email once it’s verified.",
+  },
+  confirmed: {
+    label: "Confirmed",
+    text: "Verified on-chain and recorded against your cause. Funds are sent to the partner organization within 24 hours of confirmation.",
+  },
+  rejected: {
+    label: "Not verified",
+    text: "We couldn’t verify this transaction. Please contact us with your reference so we can look into it.",
+  },
+} as const;
+
 async function TrackResult({ searchParams }: { searchParams: PageProps<"/track">["searchParams"] }) {
   await connection();
   const sp = await searchParams;
-  const raw =(Array.isArray(sp.ref) ? sp.ref[0] : sp.ref)?.trim().slice(0, 200) ?? "";
+  const raw = (Array.isArray(sp.ref) ? sp.ref[0] : sp.ref)?.trim().slice(0, 200) ?? "";
   if (!raw) return <TrackForm />;
 
   const db = await getDb();
@@ -95,47 +128,49 @@ async function TrackResult({ searchParams }: { searchParams: PageProps<"/track">
     return (
       <>
         <TrackForm value={raw} />
-        <p role="alert" className="mt-6 rounded-xl bg-warn-bg p-4 text-ink-2">
-          We couldn’t find a donation with that reference or transaction ID. Check for typos — references look like{" "}
-          <span className="font-mono">DC-7KQ2M9XA</span>.
-        </p>
+        <div className="dcg-warn" role="alert">
+          <p className="dcg-label">No donation found</p>
+          <p>
+            We couldn’t find a donation with that reference or transaction ID. Check for typos — references look like{" "}
+            <code>DC-7KQ2M9XA</code>.
+          </p>
+        </div>
       </>
     );
   }
 
-  const status = {
-    pending: { icon: Clock, label: "Pending verification", cls: "bg-warn-bg text-warn", text: "Our team is checking this transaction on the blockchain. You’ll get your official receipt by email once it’s verified." },
-    confirmed: { icon: CheckCircle2, label: "Confirmed", cls: "bg-success-bg text-success", text: "Verified on-chain and recorded against your cause. Funds are sent to the partner organization within 24 hours of confirmation." },
-    rejected: { icon: XCircle, label: "Not verified", cls: "bg-danger-bg text-danger", text: "We couldn’t verify this transaction. Please contact us with your reference so we can look into it." },
-  }[d.status];
-  const Icon = status.icon;
+  const status = STATUS[d.status];
+  const rows: [string, string][] = [
+    ["Status", status.label],
+    ["Reference", d.reference],
+    ["Cause", d.causeName],
+    ["Amount entered", `${money2(d.amountUsd)} in ${d.coinKey.toUpperCase()}`],
+    ["Submitted", dateTime(d.createdAt)],
+    ...(d.confirmedAt ? ([["Confirmed", dateTime(d.confirmedAt)]] as [string, string][]) : []),
+  ];
 
   return (
     <>
       <TrackForm value={raw} />
-      <section className="card mt-6 p-6 sm:p-8" aria-live="polite">
-        <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-bold ${status.cls}`}>
-          <Icon size={17} /> {status.label}
-        </span>
-        <p className="mt-4 text-ink-2">{status.text}</p>
-        <dl className="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
-          {[
-            ["Reference", d.reference],
-            ["Cause", d.causeName],
-            ["Amount entered", `${money2(d.amountUsd)} in ${d.coinKey.toUpperCase()}`],
-            ["Submitted", dateTime(d.createdAt)],
-            ...(d.confirmedAt ? [["Confirmed", dateTime(d.confirmedAt)]] : []),
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
-              <dd className="mt-1 font-semibold text-ink">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link href={`/cause/${d.causeSlug}/`} className="link mt-6 inline-block">
-          View the cause →
-        </Link>
-      </section>
+      <div className={`dcg-panel dcg-track-${d.status}`} aria-live="polite">
+        <p className="dcg-label">{status.label}</p>
+        <p>{status.text}</p>
+      </div>
+      <figure className="wp-block-table">
+        <table>
+          <tbody>
+            {rows.map(([k, v]) => (
+              <tr key={k}>
+                <td>{k}</td>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        <Link href={`/cause/${d.causeSlug}/`}>View the cause &rarr;</Link>
+      </p>
     </>
   );
 }
