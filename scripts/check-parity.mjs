@@ -4,6 +4,7 @@
 //   node scripts/check-parity.mjs dcg [file-prefix ...]   .dcg-wrap vs _source/html/pages/  (T-030, D-14)
 //                                                          default prefixes: category- page-causes
 //   node scripts/check-parity.mjs cause [slug ...]         .dccp-wrap vs _source/html/causes/ (T-031, D-15)
+//   node scripts/check-parity.mjs dbc                      .dbc-wrap vs _source/html/donate-by-country.html (T-032, D-16)
 // `cause` masks only the documented allowed differences: image URLs (local /media), the share URL,
 // the save-for-later slot (Q-01/D-03), the "Live · updated" date and DB money/count figures (D-05).
 import fs from "node:fs";
@@ -38,6 +39,32 @@ const SETS = {
       return fs.readdirSync("_source/html/pages").filter((f) => prefixes.some((p) => f.startsWith(p)));
     },
     path: (f) => JSON.parse(fs.readFileSync("content/pages/" + f.replace(/\.html$/, ".json"), "utf8")).path,
+  },
+  dbc: {
+    dir: "_source/html",
+    sel: ".dbc-wrap",
+    files: () => ["donate-by-country.html"],
+    path: () => "/donate-by-country/",
+    mask: ($, c) => {
+      c.find("#dbcCount").text("COUNT"); // live fills it by script after load
+      c.find("#dbcEmpty").removeAttr("style");
+      c.find("#dbcSearch").removeAttr("value");
+      // D-16: live sorts two causes in these cards by a category they no longer have; compare their
+      // causes as a set (sorted by name) instead of in order.
+      for (const id of ["belarus", "palestine"]) {
+        const card = c.find(`#${id}`);
+        card.removeAttr("data-search");
+        const cats = card.find(".dbc-cats");
+        cats.text(cats.text().split(" · ").sort().join(" · "));
+        const ul = card.find(".dbc-causes");
+        const items = ul.children("li").toArray().sort((x, y) => $(x).text().localeCompare($(y).text()));
+        ul.empty().append(items);
+      } // React renders the controlled input's empty value
+      // Money and donor figures come from the DB (D-05).
+      c.find(".dbc-stat b, .dbc-nums b, .dbc-cause-raised").each((_, e) => {
+        $(e).text($(e).text().replace(/\$[\d,]+/g, "$#").replace(/· [\d,]+ donors/, "· # donors"));
+      });
+    },
   },
   cause: {
     dir: "_source/html/causes",

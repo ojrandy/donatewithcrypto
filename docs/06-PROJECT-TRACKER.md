@@ -71,7 +71,7 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 |---|---|---|---|---|---|---|
 | T-030 | Causes index + 19 category pages (explorer filters, search, cards) | T-011 | P-22, P-23 | ✅ at 1440/390; filters work | done | 2026-12-01: live dcg template (`DcgPage`, D-14); index + education + veterans element-identical @1265 + 390, all 20 markup-identical (`check-parity.mjs dcg`); filter/jump = live; old explorer removed |
 | T-031 | Cause detail ×280 (use `cause-sample.html` + spot-check 3 others) | T-011 | P-24 | ✅ on 3 causes in different categories; donate CTA pre-selects cause | done | 2026-12-01: live `dccp` markup (D-15); 5 causes / 4 categories (longest story, Global, photo, source) element-identical @1440 + 390 via `probe.mjs`; all 280 markup-identical; CTA pre-selects on `/donate/` |
-| T-032 | Donate-by-country index + country post template (incl. non-English + RTL if any) | T-011 | P-25, P-26 | ✅ on an English, a French and a Spanish post | todo | |
+| T-032 | Donate-by-country index + country post template (incl. non-English + RTL if any) | T-011 | P-25, P-26 | ✅ on an English, a French and a Spanish post | doing | 2026-12-01: index done (live `dbc` markup, D-16): heights = live @1440 + 390, markup identical, search/region chips same; post template next |
 | T-033 | Impact page (stats, yearly history, report PDF link) | T-011 | P-27 | ✅ | todo | |
 | T-034 | Guides index + guide article template | T-011 | P-28, P-29 | ✅ on 3 guides | todo | |
 | T-035 | About, how-we-vet, editorial, for-nonprofits (form F-04), FAQ, contact (form F-03), legal pages | T-011 | P-30 to P-33 | ✅; forms still submit | todo | |

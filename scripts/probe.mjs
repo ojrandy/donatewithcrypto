@@ -93,7 +93,7 @@ try {
     if (show) for (let i = show[0]; i <= show[1]; i++) console.log(`  #${i}
     live: ${L.sig[i]}
     ours: ${O.sig[i]}`);
-    else for (const i of diffs.slice(0, 6)) console.log(`  #${i}\n    live: ${L.sig[i]}\n    ours: ${O.sig[i]}`);
+    else for (const i of diffs.filter((i) => !process.env.SKIP || !process.env.SKIP.split(",").includes(String(i))).slice(0, Number(process.env.N ?? 6))) console.log(`  #${i}\n    live: ${L.sig[i]}\n    ours: ${O.sig[i]}`);
     if (diffs.length || L.doc !== O.doc) bad++;
   }
 } finally {

@@ -53,6 +53,8 @@ const files = {
   "dcg.css": { src: "_source/css/pages/page-causes.inline.css", ids: ["dc-guides-css"] },
   // Cause detail (T-031): the dccp-* block. The page's dcx-cards-css is the same block as home's (dcx.css).
   "dccp.css": { src: "_source/css/cause-sample.inline.css", ids: ["10"] },
+  // Donate-by-country index (T-032): the page's own inline <style> (no id; 10th block on the page).
+  "dbc.css": { src: "_source/css/donate-by-country.inline.css", ids: ["9"] },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -69,7 +71,11 @@ const SCOPE = ":where(html:has(.dch-root))";
 // homepage markup (.entry-content > .elementor). Those wrappers outrank single-class dc-* rules
 // (e.g. `.entry-content p {margin-bottom:1.6em}` beats `.dcx-meta {margin:0}`), so they must come too.
 const WRAPPER = /^\.(entry-content|elementor)\s+/;
+// The wrappers' own rules count too (T-032): Astra's `.entry-content {word-wrap:break-word}` makes long
+// words break in narrow boxes on every page that has the wrapper.
+const BARE_WRAPPER = /^\.(entry-content|elementor)$/;
 const keepSel = (sel) =>
+  BARE_WRAPPER.test(sel.trim()) ||
   !/[.#]/.test(sel.trim().replace(WRAPPER, "").replace(/\[[^\]]*\]/g, "").replace(/:(?:not|is|where)\([^)]*\)/g, "")) &&
   !/::?-(moz|ms)-/.test(sel);
 const scopeSel = (sel) => {
