@@ -1,0 +1,66 @@
+/* Ported from the live /about/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-about) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-about) .dca-root * { box-sizing: border-box; }
+  :where(.el-about) .dca-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-link: #8F5710; --dc-clay: #C4623F; --dc-sage: #6B8F71; --dc-line: #E3DCC9;
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.6;
+  }
+  :where(.el-about) .dc-ph{background:#FFF1B8;color:#5A4500;padding:0 4px;border-radius:4px;font-weight:700;}
+  :where(.el-about) .dca-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.2; margin: 0; }
+  :where(.el-about) .dca-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.2; margin: 0; }
+  :where(.el-about) .dca-wrap { max-width: 760px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-about) .dca-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-about) .dca-root h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; max-width: 22ch; }
+  :where(.el-about) .dca-lede { font-size: 17px; color: var(--dc-ink-soft); margin-top: 18px; max-width: 62ch; }
+  :where(.el-about) .dca-updated { font-size: 13px; color: var(--dc-ink-soft); margin-top: 10px; }
+
+  :where(.el-about) .dca-stats { display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+  :where(.el-about) .dca-stat-num { font-family: var(--font-petrona), serif; font-size: 26px; font-weight: 600; }
+  :where(.el-about) .dca-stat-label { font-size: 13px; color: var(--dc-ink-soft); margin-top: 2px; }
+
+  :where(.el-about) .dca-section { margin-top: 52px; }
+  :where(.el-about) .dca-section h2 { font-size: 21px; margin-bottom: 14px; }
+  :where(.el-about) .dca-section p { font-size: 15.5px; color: var(--dc-ink-soft); margin: 0 0 14px; max-width: 62ch; }
+  :where(.el-about) .dca-section p:last-child { margin-bottom: 0; }
+  :where(.el-about) .dca-section ul { margin: 0; padding-left: 20px; font-size: 15.5px; color: var(--dc-ink-soft); }
+  :where(.el-about) .dca-section li { margin-bottom: 6px; }
+  :where(.el-about) .dca-note a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-about) .dca-grg-logo { max-height: 160px; width: auto; display: block; margin-bottom: 20px; }
+
+  :where(.el-about) .dca-panel { background: #fff; border: 1px solid var(--dc-line); border-radius: 16px; padding: 26px 28px; margin-top: 44px; }
+  :where(.el-about) .dca-panel h2 { font-size: 19px; margin-bottom: 10px; }
+  :where(.el-about) .dca-panel p { font-size: 15px; color: var(--dc-ink-soft); margin: 0 0 12px; }
+  :where(.el-about) .dca-panel ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--dc-ink-soft); }
+  :where(.el-about) .dca-panel li { margin-bottom: 8px; }
+
+  :where(.el-about) .dca-note { background: var(--dc-paper-2); border-radius: 16px; padding: 26px 28px; margin-top: 28px; }
+  :where(.el-about) .dca-note h2 { font-size: 17px; margin-bottom: 10px; }
+  :where(.el-about) .dca-note p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+
+  :where(.el-about) .dca-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+  :where(.el-about) .dca-links a {
+    font-size: 14px; font-weight: 700; color: var(--dc-link); text-decoration: none;
+    border: 1px solid var(--dc-line); border-radius: 999px; padding: 8px 16px; background: #fff;
+  }
+  :where(.el-about) .dca-links a:hover { border-color: var(--dc-link); }
+
+  :where(.el-about) .dca-cta { margin-top: 44px; text-align: center; }
+  :where(.el-about) .dca-cta a {
+    display: inline-block; background: var(--dc-ink); color: #fff; font-weight: 700; font-size: 15px;
+    padding: 14px 30px; border-radius: 999px; text-decoration: none;
+  }
+  :where(.el-about) .dca-report { margin-top: 18px; text-align: center; font-size: 14px; }
+  :where(.el-about) .dca-report a { color: var(--dc-link); font-weight: 700; text-decoration: none; }
+  :where(.el-about) .dca-report a:hover { text-decoration: underline; }
+
+  :where(.el-about) .dca-section ol.dca-flow { margin: 0; padding-left: 22px; font-size: 15.5px; color: var(--dc-ink-soft); }
+  :where(.el-about) .dca-flow li { margin-bottom: 10px; padding-left: 4px; }
+  :where(.el-about) .dca-section li strong { color: var(--dc-ink); }
+  :where(.el-about) .dca-flow li strong { color: var(--dc-ink); }
+  :where(.el-about) .dca-section a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-about) .dca-example { background: #fff; border: 1px solid var(--dc-line); border-left: 4px solid var(--dc-amber); border-radius: 12px; padding: 18px 22px; margin-top: 18px; }
+  :where(.el-about) .dca-example p { font-size: 15px; color: var(--dc-ink-soft); margin: 0; max-width: none; }
+  :where(.el-about) .dca-example p.dca-example-label { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--dc-link); margin-bottom: 6px; }
+  :where(.el-about) .dca-example a { color: var(--dc-link); font-weight: 700; }

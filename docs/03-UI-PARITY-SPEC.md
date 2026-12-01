@@ -90,10 +90,10 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | P-27 | Impact [T-033] | `/impact/` | same | `impact.html` | ✅ 2026-12-01 (heights = live @1440 + 390; markup identical, D-17) |
 | P-28 | Guides index [T-034] | `/guides/` | same | `_source/html/pages/page-guides.html` | ✅ 2026-12-01 (height = live @1440 + 390; markup identical) |
 | P-29 | Guide article ×32 [T-034] | `/guides/<slug>/` | same | `_source/html/pages/guide-*.html` | ✅ 2026-12-01 (3 guides element-identical @1440 + 390; all 32 markup-identical, D-18) |
-| P-30 | About, How we vet, Editorial policy, For nonprofits [T-035] | same paths | same | live | ⬜ |
-| P-31 | FAQ [T-035] | `/faq/` | same | live | ⬜ |
-| P-32 | Contact [T-035] | `/contact/` | same | live | ⬜ |
-| P-33 | Legal: privacy, terms, cookie, accessibility [T-035] | same | same | live | ⬜ |
+| P-30 | About, How we vet, Editorial policy, For nonprofits [T-035] | same paths | same | live | ✅ 2026-12-01 (About, How we vet, For nonprofits element-identical/height = live @1440 + 390; Editorial on dcg; D-19) |
+| P-31 | FAQ [T-035] | `/faq/` | same | live | ✅ 2026-12-01 (element-identical @1440 + 390; accordion + search = live) |
+| P-32 | Contact [T-035] | `/contact/` | same | live | ✅ 2026-12-01 (element-identical @1440 + 390; form validation = live, submits to F-03) |
+| P-33 | Legal: privacy, terms, cookie, accessibility [T-035] | same | same | live | ✅ 2026-12-01 (heights = live @1440 + 390; markup identical) |
 | P-34 | Track a donation [T-036] | (`/my-donations/` was login-gated) | `/track/` | No live equivalent: build in the live visual language | ⬜ |
 | P-35 | 404 [T-036] | any bad URL | same | live 404 | ⬜ |
 | P-36 | Header + footer + mobile nav [T-011, T-012] | all | all | live | ✅ 2026-11-30 (1280 + 390, probe-identical) |

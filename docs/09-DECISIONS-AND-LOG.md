@@ -107,7 +107,15 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Stat strips are editorial except a few site figures, keyed by live's label: "Verified causes", the coin counts ("Cryptocurrencies accepted", "Coins we accept", …) and the platform fee come from `getSiteStats()` (D-05). Today they equal live's.
 - Live picks the second-to-last "Keep reading" link at random per request (one of the coin guides); ours shows the link saved in the snapshot. Allowed difference.
 
-_Add new decisions as `D-19`, `D-20`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-19
+**About, How we vet, For nonprofits, FAQ, Contact and the legal pages render live's Elementor markup; live's scripts become behaviour components.** (2026-12-01, T-035)
+- Each live page is one Elementor container with an HTML widget (`.dca-root`, `.dcv-root`, `.dcn-root`, `.dcq-root`, `.dcy-root`, `.dcp/dct/dcc/dcx-root`). `scripts/import-elementor-pages.mjs` stores its `.entry-content` HTML (no styles, scripts or comments; links mapped) and live's `<body>` classes as `el` in `content/pages/page-<slug>.json`. `components/el/el-page.tsx` renders Astra's page skeleton (`#page.site > #content > .ast-container > #primary > .site-main > article > header.entry-header + .entry-content`) inside `.dce-shell <body classes> .el-<slug>`.
+- CSS (`port-dc-css.mjs`): `el-<slug>.css` = each page's own `<style>`, verbatim, every selector scoped `:where(.el-<slug>)` (no added specificity, no leaks after client-side navigation; the accessibility page's `dcx-*` names would otherwise hit the homepage's `dcx` cards) and split into one rule per selector. `elementor-pages.css` = Astra / global-styles / Elementor frontend / kit / base / per-page container rules matching these saved pages, via the same matcher as the posts (`portMatched`). `_source/css/elementor/` holds the saved Elementor files.
+- Live's inline scripts → `components/el/el-behaviors.tsx`: `FaqBehavior` (accordion, search that opens matches, live-region count), `ContactBehavior` and `ApplyBehavior` (live's validation, messages and status classes; submit to `submitContact` / `submitApplication`, F-03/F-04, instead of WordPress admin-ajax). The markup stays exactly live's.
+- About's `data-dc-live` figures (headline total, total, donors, grants) come from `getSiteStats()` (D-05). The other counts in About's prose ("280 causes … 269 organizations") are hand-written copy on live too and stay as copy.
+- Old rebrand components no longer used were removed: `forms.tsx`, `faq-list.tsx`, `article.tsx`, `share-box.tsx`.
+
+_Add new decisions as `D-20`, `D-21`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

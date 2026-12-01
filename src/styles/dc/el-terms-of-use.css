@@ -1,0 +1,39 @@
+/* Ported from the live /terms-of-use/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-terms-of-use) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-terms-of-use) .dct-root * { box-sizing: border-box; }
+  :where(.el-terms-of-use) .dct-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-link: #8F5710; --dc-clay: #C4623F; --dc-line: #E3DCC9;
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.65;
+  }
+  :where(.el-terms-of-use) .dct-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-terms-of-use) .dct-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-terms-of-use) .dct-wrap { max-width: 820px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-terms-of-use) .dct-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-terms-of-use) .dct-root h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 600; }
+  :where(.el-terms-of-use) .dct-updated { font-size: 14px; color: var(--dc-ink-soft); margin-top: 10px; }
+
+  :where(.el-terms-of-use) .dct-toc {
+    background: #fff; border: 1px solid var(--dc-line); border-radius: 14px;
+    padding: 22px 26px; margin-top: 32px;
+  }
+  :where(.el-terms-of-use) .dct-toc h2 { font-size: 15px; margin-bottom: 12px; }
+  :where(.el-terms-of-use) .dct-toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+  :where(.el-terms-of-use) .dct-toc li { font-size: 13.5px; margin-bottom: 8px; break-inside: avoid; }
+  :where(.el-terms-of-use) .dct-toc a { color: var(--dc-ink-soft); text-decoration: none; }
+  :where(.el-terms-of-use) .dct-toc a:hover { color: var(--dc-link); }
+
+  :where(.el-terms-of-use) .dct-section { margin-top: 44px; scroll-margin-top: 24px; }
+  :where(.el-terms-of-use) .dct-section h2 { font-size: 19px; margin-bottom: 12px; }
+  :where(.el-terms-of-use) .dct-section p { font-size: 15px; color: var(--dc-ink-soft); margin: 0 0 12px; }
+  :where(.el-terms-of-use) .dct-section p:last-child { margin-bottom: 0; }
+  :where(.el-terms-of-use) .dct-section ol.dct-sub { margin: 0 0 12px; padding-left: 20px; font-size: 15px; color: var(--dc-ink-soft); }
+  :where(.el-terms-of-use) .dct-section ul { margin: 0 0 12px; padding-left: 20px; font-size: 15px; color: var(--dc-ink-soft); }
+  :where(.el-terms-of-use) .dct-section li { margin-bottom: 6px; }
+  :where(.el-terms-of-use) .dct-section a { color: var(--dc-link); font-weight: 600; text-decoration: none; }
+  :where(.el-terms-of-use) .dct-section a:hover { text-decoration: underline; }
+  :where(.el-terms-of-use) .dc-ph{background:#FFF1B8;color:#5A4500;padding:0 4px;border-radius:4px;font-weight:700;}
+
+  :where(.el-terms-of-use) .dct-footer-note { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--dc-line); font-size: 13.5px; color: var(--dc-ink-soft); }
+  @media (max-width: 560px) { :where(.el-terms-of-use) .dct-toc ol { columns: 1; } }

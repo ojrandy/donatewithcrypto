@@ -1,8 +1,12 @@
+// FAQ (P-31, T-035): live's Elementor page (.dcq-root) with its accordion + search (FaqBehavior), D-19.
+// The FAQPage JSON-LD comes from content/faq.json, the same questions the page shows.
+import "@/styles/dc/el-faq.css";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getFaq, getPage } from "@/lib/content";
-import { FaqList } from "@/components/faq-list";
-import { JsonLd, PageHero } from "@/components/ui";
+import { ElPage } from "@/components/el/el-page";
+import { FaqBehavior } from "@/components/el/el-behaviors";
+import { JsonLd } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("page", "faq");
@@ -14,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FaqPage() {
-  const groups = await getFaq();
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const [page, groups] = await Promise.all([getPage("page", "faq"), getFaq()]);
+  if (!page?.el) notFound();
   return (
     <>
       <JsonLd
@@ -31,24 +35,9 @@ export default async function FaqPage() {
           ),
         }}
       />
-      <PageHero
-        eyebrow="Help center"
-        title="Frequently asked questions"
-        lede={`Everything about donating crypto, how causes get chosen, taxes, and how DonateCrypto works — ${total} answers organized by topic below.`}
-        crumbs={[{ href: "/faq/", label: "FAQ" }]}
-      />
-      <div className="container-x py-12 sm:py-16">
-        <FaqList groups={groups} />
-        <div className="mt-16 rounded-[1.5rem] bg-navy p-8 text-white sm:flex sm:items-center sm:justify-between">
-          <div>
-            <p className="display text-2xl">Still have a question?</p>
-            <p className="mt-1 text-white/70">We reply within 1–2 business days.</p>
-          </div>
-          <Link href="/contact/" className="btn btn-primary mt-5 sm:mt-0">
-            Contact us
-          </Link>
-        </div>
-      </div>
+      <ElPage slug="faq" el={page.el}>
+        <FaqBehavior />
+      </ElPage>
     </>
   );
 }

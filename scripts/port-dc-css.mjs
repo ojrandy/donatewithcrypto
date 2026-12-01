@@ -159,6 +159,79 @@ for (const [file, spec] of Object.entries(files)) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// portMatched: keep the class rules of `sheets` whose selectors match an element in the saved live
+// pages `docs`, scoped to a wrapper (`shell`) that the page renders with live's <body> classes. A
+// selector whose leading compound matches <body> is re-anchored on the wrapper at the same specificity
+// (`.ast-separate-container .x` → `:where(.shell).ast-separate-container .x`); every other selector is
+// scoped `:where(.shell) sel`. Element-only selectors are skipped (astra.css has them). Returns CSS chunks.
+const PSEUDO = /::?(?:-[\w-]+|before|after|placeholder|marker|selection|first-letter|first-line|hover|focus-visible|focus-within|focus|active|visited|link|target|checked|disabled|enabled|placeholder-shown)(?![\w-])/g;
+function portMatched({ docs, sheets, shell }) {
+  const ref = docs[0];
+  const matches = (sel) => {
+    const probe = sel.replace(PSEUDO, "").trim() || "*";
+    return docs.some(($) => {
+      try {
+        return $(probe).length > 0;
+      } catch {
+        return false;
+      }
+    });
+  };
+  // Split off the first compound selector (up to the first top-level combinator).
+  const firstCompound = (sel) => {
+    let depth = 0;
+    for (let i = 0; i < sel.length; i++) {
+      const ch = sel[i];
+      if (ch === "(" || ch === "[") depth++;
+      else if (ch === ")" || ch === "]") depth--;
+      else if (depth === 0 && /[\s>+~]/.test(ch)) return [sel.slice(0, i), sel.slice(i)];
+    }
+    return [sel, ""];
+  };
+  const onBody = (compound) => {
+    const probe = compound.replace(PSEUDO, "") || "*";
+    try {
+      return ref("body").is(probe) && probe !== "*";
+    } catch {
+      return false;
+    }
+  };
+  const SHELL = `:where(.${shell})`;
+  const rescope = (sel) => {
+    sel = sel.trim();
+    if (/^(html|:root)\b/.test(sel)) return null; // html/:root rules are element-level (astra.css) or variables
+    const [first, rest] = firstCompound(sel);
+    if (onBody(first)) return SHELL + first.replace(/^body/, "") + rest;
+    return `${SHELL} ${sel}`;
+  };
+  let kept = 0;
+  const out = [];
+  for (const [label, css] of sheets) {
+    const ast = postcss.parse(css);
+    ast.walkAtRules((at) => {
+      if (["charset", "import", "font-face", "keyframes", "-webkit-keyframes"].includes(at.name)) at.remove();
+    });
+    ast.walkRules((rule) => {
+      if (rule.parent.type === "atrule" && /keyframes/.test(rule.parent.name)) return;
+      const sels = rule.selectors.filter((s) => !/::?-(moz|ms)-/.test(s) && !keepSel(s) && matches(s)).map(rescope).filter(Boolean);
+      if (!sels.length) {
+        rule.remove();
+        return;
+      }
+      // one rule per selector (Lightning CSS would fold a list into :is() and change specificity)
+      for (const s of sels.slice(1)) rule.cloneBefore({ selector: s });
+      rule.selector = sels[0];
+      kept += sels.length;
+    });
+    ast.walkAtRules((at) => {
+      if (at.nodes && at.nodes.length === 0) at.remove();
+    });
+    out.push(`/* ${label} */\n${ast.toString().replace(/\n{3,}/g, "\n\n").trim()}`);
+  }
+  return { out, kept, SHELL, ref };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Country posts (T-032, D-16). Live posts use Astra's standard single-post layout, so their look
 // depends on Astra/WordPress *class* rules (boxed "separate container", entry header and meta, post
 // navigation, buttons, groups). astra.css only carries element rules, so:
@@ -195,69 +268,8 @@ for (const [file, spec] of Object.entries(files)) {
     ["block-library", fs.readFileSync(path.join(root, "_source/css/wp-block-library.min.css"), "utf8")],
     ["global styles", ref("#global-styles-inline-css").html()],
   ];
-  const PSEUDO = /::?(?:-[\w-]+|before|after|placeholder|marker|selection|first-letter|first-line|hover|focus-visible|focus-within|focus|active|visited|link|target|checked|disabled|enabled|placeholder-shown)(?![\w-])/g;
-  const matches = (sel) => {
-    const probe = sel.replace(PSEUDO, "").trim() || "*";
-    return docs.some(($) => {
-      try {
-        return $(probe).length > 0;
-      } catch {
-        return false;
-      }
-    });
-  };
-  // Split off the first compound selector (up to the first top-level combinator).
-  const firstCompound = (sel) => {
-    let depth = 0;
-    for (let i = 0; i < sel.length; i++) {
-      const ch = sel[i];
-      if (ch === "(" || ch === "[") depth++;
-      else if (ch === ")" || ch === "]") depth--;
-      else if (depth === 0 && /[\s>+~]/.test(ch)) return [sel.slice(0, i), sel.slice(i)];
-    }
-    return [sel, ""];
-  };
-  const onBody = (compound) => {
-    const probe = compound.replace(PSEUDO, "") || "*";
-    try {
-      return ref("body").is(probe) && probe !== "*";
-    } catch {
-      return false;
-    }
-  };
-  const SHELL = ":where(.dcp-shell)";
-  const rescope = (sel) => {
-    sel = sel.trim();
-    if (/^(html|:root)\b/.test(sel)) return null; // html/:root rules are element-level (astra.css) or variables
-    const [first, rest] = firstCompound(sel);
-    if (onBody(first)) return SHELL + first.replace(/^body/, "") + rest;
-    return `${SHELL} ${sel}`;
-  };
+  const { out, kept, SHELL } = portMatched({ docs, sheets, shell: "dcp-shell" });
 
-  let kept = 0;
-  const out = [];
-  for (const [label, css] of sheets) {
-    const ast = postcss.parse(css);
-    ast.walkAtRules((at) => {
-      if (["charset", "import", "font-face", "keyframes", "-webkit-keyframes"].includes(at.name)) at.remove();
-    });
-    ast.walkRules((rule) => {
-      if (rule.parent.type === "atrule" && /keyframes/.test(rule.parent.name)) return;
-      const sels = rule.selectors.filter((s) => !/::?-(moz|ms)-/.test(s) && !keepSel(s) && matches(s)).map(rescope).filter(Boolean);
-      if (!sels.length) {
-        rule.remove();
-        return;
-      }
-      // one rule per selector (Lightning CSS would fold a list into :is() and change specificity)
-      for (const s of sels.slice(1)) rule.cloneBefore({ selector: s });
-      rule.selector = sels[0];
-      kept += sels.length;
-    });
-    ast.walkAtRules((at) => {
-      if (at.nodes && at.nodes.length === 0) at.remove();
-    });
-    out.push(`/* ${label} */\n${ast.toString().replace(/\n{3,}/g, "\n\n").trim()}`);
-  }
   // Element-level and :root rules that only the post pages' Astra inline CSS has (astra.css is built from
   // the homepage's): two post variables and a code/kbd rule. Scoped to the shell.
   const homeInline = block("astra-theme-css-inline-css");
@@ -278,4 +290,72 @@ for (const [file, spec] of Object.entries(files)) {
     `/* Astra + WordPress class rules that apply to the live country posts, matched against _source/html/posts/*.html and scoped to .dcp-shell by scripts/port-dc-css.mjs. Don't hand-edit. */\n${out.join("\n")}\n`,
   );
   console.log("post-astra.css", kept, "selectors");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Elementor pages (T-035, D-19): about, how-we-vet, for-nonprofits, faq, contact and the four legal
+// pages are each one Elementor container holding an HTML widget: a `.dcX-root` block + its own <style>.
+//   el-<slug>.css        that page's <style>, verbatim
+//   elementor-pages.css  Astra / WordPress / Elementor class rules matching these saved pages, scoped
+//                        to .dce-shell (the wrapper that carries live's <body> classes), plus the
+//                        element and :root rules only these pages' Astra inline CSS has
+{
+  const scopeAll = (css, cls) => {
+    const ast = postcss.parse(css);
+    ast.walkRules((r) => {
+      if (r.parent.type === "atrule" && /keyframes/.test(r.parent.name)) return;
+      const sels = r.selectors.map((x) => (/^(html|body|:root)\b/.test(x.trim()) ? x : `:where(.${cls}) ${x.trim()}`));
+      // one rule per selector: Lightning CSS folds a shared-prefix list into :is(), which takes the
+      // highest specificity in the list (D-09)
+      for (const x of sels.slice(1)) r.cloneBefore({ selector: x });
+      r.selector = sels[0];
+    });
+    return ast.toString();
+  };
+  const PAGES = ["about", "how-we-vet-causes", "for-nonprofits", "faq", "contact", "privacy-policy", "terms-of-use", "cookie-policy", "accessibility"];
+  const docs = PAGES.map((p) => cheerio.load(fs.readFileSync(path.join(root, `_source/html/pages/page-${p}.html`), "utf8")));
+  PAGES.forEach((p, i) => {
+    const css = docs[i](".entry-content style").first().html();
+    fs.writeFileSync(
+      path.join(outDir, `el-${p}.css`),
+      `/* Ported from the live /${p}/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,\n` +
+        `   each selector scoped :where(.el-${p}) (no added specificity) so it can't leak into other pages after\n` +
+        `   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */\n` +
+        scopeAll(transform(css, `el-${p}`), `el-${p}`),
+    );
+  });
+  const ref = docs[0];
+  const el = (f) => fs.readFileSync(path.join(root, "_source/css/elementor", f), "utf8");
+  const locals = fs.readdirSync(path.join(root, "_source/css/elementor")).filter((f) => /^local-\d+-frontend-desktop\.css$/.test(f)).sort();
+  // Live <head> order: Astra main → Astra inline → global styles → Elementor frontend → its inline →
+  // kit (post-22) → base-desktop → the page's local-<id> → base-mobile.
+  const sheets = [
+    ["astra main", fs.readFileSync(path.join(root, "_source/css/astra-main.min.css"), "utf8")],
+    ["astra inline", ref("#astra-theme-css-inline-css").html()],
+    ["global styles", ref("#global-styles-inline-css").html()],
+    ["elementor frontend", fs.readFileSync(path.join(root, "_source/css/elementor-frontend.min.css"), "utf8")],
+    ["elementor frontend inline", ref("#elementor-frontend-inline-css").html()],
+    ["elementor kit (post-22)", el("post-22.css")],
+    ["elementor base-desktop", el("base-desktop.css")],
+    ...locals.map((f) => [`elementor ${f}`, el(f)]),
+    ["elementor base-mobile", el("base-mobile.css")],
+  ];
+  const { out, kept, SHELL } = portMatched({ docs, sheets, shell: "dce-shell" });
+  const homeInline = block("astra-theme-css-inline-css");
+  const sig = (r) => (r.parent.type === "atrule" ? `@${r.parent.params}` : "") + r.selector + "{" + r.nodes.map(String).join(";") + "}";
+  const homeSigs = new Set();
+  postcss.parse(homeInline).walkRules((r) => homeSigs.add(sig(r)));
+  const extra = [];
+  postcss.parse(ref("#astra-theme-css-inline-css").html()).walkRules((r) => {
+    if (r.parent.type !== "root" || homeSigs.has(sig(r))) return;
+    if (!r.selectors.every((x) => x === ":root" || keepSel(x))) return;
+    const sels = r.selectors.map((x) => (x === ":root" ? ".dce-shell" : `${SHELL} ${x.trim()}`));
+    extra.push(`${sels.join(",")}{${r.nodes.map(String).join(";")}}`);
+  });
+  out.push("/* Elementor-page-only Astra inline rules */\n" + extra.join("\n"));
+  fs.writeFileSync(
+    path.join(outDir, "elementor-pages.css"),
+    `/* Astra + WordPress + Elementor class rules that apply to the live Elementor pages, matched against _source/html/pages/page-*.html and scoped to .dce-shell by scripts/port-dc-css.mjs. Don't hand-edit. */\n${out.join("\n")}\n`,
+  );
+  console.log("elementor-pages.css", kept, "selectors;", PAGES.length, "el-*.css");
 }

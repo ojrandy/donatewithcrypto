@@ -1,0 +1,119 @@
+/* Ported from the live /for-nonprofits/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-for-nonprofits) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-for-nonprofits) .dcn-root * { box-sizing: border-box; }
+  :where(.el-for-nonprofits) .dcn-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-sage: #6B8F71; --dc-clay: #C4623F; --dc-line: #E3DCC9;
+    --dc-link: #8F5710; /* text/link amber — 5.5:1 on --dc-paper */
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.65;
+  }
+  :where(.el-for-nonprofits) .dcn-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-for-nonprofits) .dcn-root h3 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-for-nonprofits) .dcn-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-for-nonprofits) .dcn-wrap { max-width: 900px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-for-nonprofits) .dcn-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-for-nonprofits) .dcn-root h1 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 600; max-width: 18ch; }
+  :where(.el-for-nonprofits) .dcn-lede { font-size: 17px; color: var(--dc-ink-soft); margin-top: 18px; max-width: 62ch; }
+
+  :where(.el-for-nonprofits) .dcn-stats { display: flex; gap: 36px; margin-top: 36px; flex-wrap: wrap; }
+  :where(.el-for-nonprofits) .dcn-stat-num { font-family: var(--font-petrona), serif; font-size: 27px; font-weight: 600; }
+  :where(.el-for-nonprofits) .dcn-stat-label { font-size: 13px; color: var(--dc-ink-soft); margin-top: 2px; }
+
+  :where(.el-for-nonprofits) .dcn-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
+  @media (max-width: 720px) { :where(.el-for-nonprofits) .dcn-benefits { grid-template-columns: 1fr; } }
+  :where(.el-for-nonprofits) .dcn-benefit { background: #fff; border: 1px solid var(--dc-line); border-radius: 16px; padding: 24px 22px; }
+  :where(.el-for-nonprofits) .dcn-benefit-icon {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--dc-paper-2);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  :where(.el-for-nonprofits) .dcn-benefit h3 { font-size: 16px; margin-bottom: 8px; }
+  :where(.el-for-nonprofits) .dcn-benefit p { font-size: 14px; color: var(--dc-ink-soft); margin: 0; }
+
+  :where(.el-for-nonprofits) .dcn-section { margin-top: 60px; }
+  :where(.el-for-nonprofits) .dcn-section h2 { font-size: 22px; margin-bottom: 8px; }
+  :where(.el-for-nonprofits) .dcn-section > p.dcn-section-sub { font-size: 15px; color: var(--dc-ink-soft); margin: 0 0 28px; max-width: 62ch; }
+
+  :where(.el-for-nonprofits) .dcn-steps { margin-top: 8px; }
+  :where(.el-for-nonprofits) .dcn-step { display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--dc-line); }
+  :where(.el-for-nonprofits) .dcn-step:first-child { border-top: none; }
+  :where(.el-for-nonprofits) .dcn-step-num {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--dc-amber);
+    color: var(--dc-ink); font-family: var(--font-petrona), serif; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  :where(.el-for-nonprofits) .dcn-step h3 { font-size: 16.5px; margin-bottom: 5px; }
+  :where(.el-for-nonprofits) .dcn-step p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; max-width: 56ch; }
+
+  :where(.el-for-nonprofits) .dcn-elig { background: #fff; border: 1px solid var(--dc-line); border-radius: 16px; padding: 28px 30px; }
+  :where(.el-for-nonprofits) .dcn-elig ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--dc-ink-soft); }
+  :where(.el-for-nonprofits) .dcn-elig li { margin-bottom: 10px; }
+  :where(.el-for-nonprofits) .dcn-elig li:last-child { margin-bottom: 0; }
+
+  :where(.el-for-nonprofits) .dcn-form-card { background: #fff; border: 1px solid var(--dc-line); border-radius: 18px; padding: 32px 30px; margin-top: 8px; }
+  :where(.el-for-nonprofits) .dcn-field { margin-bottom: 18px; }
+  :where(.el-for-nonprofits) .dcn-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--dc-ink); margin-bottom: 6px; }
+  :where(.el-for-nonprofits) .dcn-field .dcn-hint { font-weight: 400; color: var(--dc-ink-soft); font-size: 12.5px; }
+  :where(.el-for-nonprofits) .dcn-field select {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-for-nonprofits) .dcn-field textarea {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-for-nonprofits) .dcn-field input {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-for-nonprofits) .dcn-field select:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-for-nonprofits) .dcn-field textarea:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-for-nonprofits) .dcn-field input:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-for-nonprofits) .dcn-hp { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  :where(.el-for-nonprofits) .dcn-submit:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-for-nonprofits) .dcn-root a:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-for-nonprofits) .dcn-field textarea { resize: vertical; min-height: 110px; }
+  :where(.el-for-nonprofits) .dcn-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { :where(.el-for-nonprofits) .dcn-row2 { grid-template-columns: 1fr; } }
+
+  :where(.el-for-nonprofits) .dcn-submit {
+    background: var(--dc-amber-deep); color: #fff; border: none; border-radius: 999px;
+    padding: 14px 30px; font-weight: 700; font-size: 15px; font-family: var(--font-karla), sans-serif;
+    cursor: pointer; transition: background .15s ease;
+  }
+  :where(.el-for-nonprofits) .dcn-submit:hover { background: #a8690f; }
+  :where(.el-for-nonprofits) .dcn-submit:disabled { opacity: .6; cursor: default; }
+  :where(.el-for-nonprofits) .dcn-status { margin-top: 14px; font-size: 14px; font-weight: 600; display: none; }
+  :where(.el-for-nonprofits) .dcn-status.dcn-ok { color: var(--dc-sage); display: block; }
+  :where(.el-for-nonprofits) .dcn-status.dcn-err { color: var(--dc-clay); display: block; }
+
+  :where(.el-for-nonprofits) .dcn-faq-item { border-top: 1px solid var(--dc-line); padding: 18px 2px; }
+  :where(.el-for-nonprofits) .dcn-faq-item:last-child { border-bottom: 1px solid var(--dc-line); }
+  :where(.el-for-nonprofits) .dcn-faq-item h3 { font-size: 15.5px; margin-bottom: 6px; }
+  :where(.el-for-nonprofits) .dcn-faq-item p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+  :where(.el-for-nonprofits) .dcn-faq-item a { color: var(--dc-link); font-weight: 700; text-decoration: none; }
+
+  :where(.el-for-nonprofits) .dcn-links { display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+  :where(.el-for-nonprofits) .dcn-links a { font-size: 14px; font-weight: 700; color: var(--dc-link); text-decoration: none; }
+  :where(.el-for-nonprofits) .dcn-links a:hover { text-decoration: underline; }
+
+  :where(.el-for-nonprofits) .dcn-updated { font-size: 13px; color: var(--dc-ink-soft); margin-top: 10px; }
+  :where(.el-for-nonprofits) .dcn-elig strong { color: var(--dc-ink); }
+  :where(.el-for-nonprofits) .dcn-note { font-size: 15px; color: var(--dc-ink-soft); margin: 18px 0 0; max-width: 62ch; }
+  :where(.el-for-nonprofits) .dcn-faq-item a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-for-nonprofits) .dcn-note a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-for-nonprofits) .dcn-reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 720px) { :where(.el-for-nonprofits) .dcn-reg-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { :where(.el-for-nonprofits) .dcn-reg-grid { grid-template-columns: 1fr; } }
+  :where(.el-for-nonprofits) .dcn-reg-grid div { background: #fff; border: 1px solid var(--dc-line); border-radius: 12px; padding: 14px 16px; }
+  :where(.el-for-nonprofits) .dcn-reg-grid strong { display: block; font-size: 14px; color: var(--dc-ink); }
+  :where(.el-for-nonprofits) .dcn-reg-grid span { display: block; font-size: 13.5px; color: var(--dc-ink-soft); margin-top: 2px; }
+  :where(.el-for-nonprofits) .dcn-checklist { list-style: none; padding-left: 0 !important; }
+  :where(.el-for-nonprofits) .dcn-checklist li { position: relative; padding-left: 28px; }
+  :where(.el-for-nonprofits) .dcn-checklist li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border: 1.6px solid var(--dc-amber-deep); border-radius: 4px; }

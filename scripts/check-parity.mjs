@@ -5,7 +5,8 @@
 //                                                          default prefixes: category- page-causes
 //   node scripts/check-parity.mjs cause [slug ...]         .dccp-wrap vs _source/html/causes/ (T-031, D-15)
 //   node scripts/check-parity.mjs post [slug ...]          .dc-cp vs _source/html/posts/ (T-032, D-16)
-//   node scripts/check-parity.mjs impact                   .dci-wrap vs _source/html/impact.html (T-033, D-17)
+//   node scripts/check-parity.mjs el [slug ...]            .entry-content vs _source/html/pages/page-*.html (T-035, D-19)
+//   node scripts/check-parity.mjs impact                  .dci-wrap vs _source/html/impact.html (T-033, D-17)
 //   node scripts/check-parity.mjs dbc                      .dbc-wrap vs _source/html/donate-by-country.html (T-032, D-16)
 // `cause` masks only the documented allowed differences: image URLs (local /media), the share URL,
 // the save-for-later slot (Q-01/D-03), the "Live · updated" date and DB money/count figures (D-05).
@@ -99,6 +100,20 @@ const SETS = {
       c.find(".dci-cause .dci-mini i").removeAttr("style");
     },
   },
+  el: {
+    dir: "_source/html/pages",
+    sel: ".entry-content",
+    files: (args) =>
+      (args.length
+        ? args
+        : ["about", "how-we-vet-causes", "for-nonprofits", "faq", "contact", "privacy-policy", "terms-of-use", "cookie-policy", "accessibility"]
+      ).map((x) => `page-${x}.html`),
+    path: (f) => `/${f.replace(/^page-|\.html$/g, "")}/`,
+    mask: ($, c) => {
+      c.find("style, script").remove(); // ported to el-*.css / el-behaviors.tsx
+      c.find("[data-dc-live]").text("#"); // About's figures come from the DB (D-05, D-19)
+    },
+  },
   cause: {
     dir: "_source/html/causes",
     sel: ".dccp-wrap",
@@ -136,11 +151,12 @@ const norm = ($, el, mask) => {
   // Attribute order and style-string formatting differ between WordPress and React output.
   c.find("*").addBack().each((_, e) => {
     if (!e.attribs) return;
+    if (e.attribs.class) e.attribs.class = e.attribs.class.replace(/s+/g, " ").trim();
     if (e.attribs.style) e.attribs.style = e.attribs.style.split(";").map((d) => d.trim().replace(/\s*:\s*/, ":")).filter(Boolean).join(";");
     e.attribs = Object.fromEntries(Object.entries(e.attribs).sort(([a], [b]) => a.localeCompare(b)));
   });
   return $.html(c)
-    .replace(/<!--.*?-->/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/\s+/g, " ")
     .replace(/> </g, "><")
     .replace(/ (readonly|readOnly)(="")?/g, " readonly")

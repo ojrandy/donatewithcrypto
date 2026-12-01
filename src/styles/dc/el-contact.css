@@ -1,0 +1,100 @@
+/* Ported from the live /contact/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-contact) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-contact) .dcy-root * { box-sizing: border-box; }
+  :where(.el-contact) .dcy-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-sage: #6B8F71; --dc-clay: #C4623F; --dc-line: #E3DCC9;
+    --dc-link: #8F5710; /* text/link amber — 5.5:1 on --dc-paper */
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.65;
+  }
+  :where(.el-contact) .dcy-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-contact) .dcy-root h3 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-contact) .dcy-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-contact) .dcy-wrap { max-width: 1040px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-contact) .dcy-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-contact) .dcy-root h1 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 600; }
+  :where(.el-contact) .dcy-lede { font-size: 16.5px; color: var(--dc-ink-soft); margin-top: 14px; max-width: 620px; }
+
+  :where(.el-contact) .dcy-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; margin-top: 48px; align-items: start; }
+  @media (max-width: 860px) { :where(.el-contact) .dcy-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+  :where(.el-contact) .dcy-card {
+    background: #fff; border: 1px solid var(--dc-line); border-radius: 16px; padding: 28px 26px;
+  }
+  :where(.el-contact) .dcy-card + .dcy-card { margin-top: 20px; }
+  :where(.el-contact) .dcy-card h3 { font-size: 15px; margin-bottom: 10px; }
+  :where(.el-contact) .dcy-card-row { display: flex; gap: 14px; align-items: flex-start; }
+  :where(.el-contact) .dcy-card-icon {
+    width: 38px; height: 38px; border-radius: 10px; background: var(--dc-paper-2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  :where(.el-contact) .dcy-card p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+  :where(.el-contact) .dcy-card a { color: var(--dc-link); font-weight: 700; text-decoration: none; }
+  :where(.el-contact) .dcy-card a:hover { text-decoration: underline; }
+  :where(.el-contact) .dcy-card .dcy-note { font-size: 12.5px; color: var(--dc-ink-soft); opacity: .85; margin-top: 8px; font-style: italic; }
+
+  :where(.el-contact) .dcy-links-list { margin: 0; padding: 0; list-style: none; }
+  :where(.el-contact) .dcy-links-list li { margin-bottom: 10px; }
+  :where(.el-contact) .dcy-links-list a { font-size: 14.5px; }
+
+  :where(.el-contact) .dcy-form-card {
+    background: #fff; border: 1px solid var(--dc-line); border-radius: 18px; padding: 32px 30px;
+  }
+  :where(.el-contact) .dcy-form-card h2 { font-size: 20px; margin-bottom: 6px; }
+  :where(.el-contact) .dcy-form-card > p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0 0 24px; }
+  :where(.el-contact) .dcy-field { margin-bottom: 18px; }
+  :where(.el-contact) .dcy-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--dc-ink); margin-bottom: 6px; }
+  :where(.el-contact) .dcy-field select {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-contact) .dcy-field textarea {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-contact) .dcy-field input {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 10px; padding: 12px 14px;
+    font-family: var(--font-karla), sans-serif; font-size: 14.5px; color: var(--dc-ink); background: var(--dc-paper);
+  }
+  :where(.el-contact) .dcy-field select:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-contact) .dcy-field textarea:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-contact) .dcy-field input:focus {
+    outline: 2px solid var(--dc-link); outline-offset: 1px; border-color: var(--dc-link); background: #fff;
+  }
+  :where(.el-contact) .dcy-req { font-weight: 400; color: var(--dc-ink-soft); font-size: 12.5px; }
+  :where(.el-contact) .dcy-note a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-contact) .dcy-hp { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  :where(.el-contact) .dcy-submit:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-contact) .dcy-root a:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-contact) .dcy-field textarea { resize: vertical; min-height: 120px; }
+  :where(.el-contact) .dcy-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px) { :where(.el-contact) .dcy-row2 { grid-template-columns: 1fr; } }
+
+  :where(.el-contact) .dcy-submit {
+    background: var(--dc-amber-deep); color: #fff; border: none; border-radius: 999px;
+    padding: 14px 30px; font-weight: 700; font-size: 15px; font-family: var(--font-karla), sans-serif;
+    cursor: pointer; transition: background .15s ease;
+  }
+  :where(.el-contact) .dcy-submit:hover { background: #a8690f; }
+  :where(.el-contact) .dcy-submit:disabled { opacity: .6; cursor: default; }
+
+  :where(.el-contact) .dcy-status { margin-top: 14px; font-size: 14px; font-weight: 600; display: none; }
+  :where(.el-contact) .dcy-status.dcy-ok { color: var(--dc-sage); display: block; }
+  :where(.el-contact) .dcy-status.dcy-err { color: var(--dc-clay); display: block; }
+
+  :where(.el-contact) .dcy-faq-cta {
+    margin-top: 56px; background: var(--dc-paper-2); border-radius: 18px; padding: 30px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  :where(.el-contact) .dcy-faq-cta h3 { font-size: 18px; margin-bottom: 6px; }
+  :where(.el-contact) .dcy-faq-cta p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+  :where(.el-contact) .dcy-faq-cta a {
+    background: var(--dc-ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
+    padding: 12px 24px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  :where(.el-contact) .dcy-faq-cta a:hover { background: #2a3358; }

@@ -1,8 +1,12 @@
+// Contact (P-32, T-035): live's Elementor page (.dcy-root); the form submits to submitContact (F-03)
+// through ContactBehavior, which ports live's script (D-19).
+import "@/styles/dc/el-contact.css";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Clock, Mail, MapPin } from "lucide-react";
-import { ContactForm } from "@/components/forms";
-import { PageHero } from "@/components/ui";
+import { notFound } from "next/navigation";
+import { getPage } from "@/lib/content";
+import { ElPage } from "@/components/el/el-page";
+import { ContactBehavior } from "@/components/el/el-behaviors";
+import { JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,74 +16,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact/" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const page = await getPage("page", "contact");
+  if (!page?.el) notFound();
   return (
     <>
-      <PageHero
-        eyebrow="Get in touch"
-        title="Contact us"
-        lede="Questions about a donation, a cause, or DonateCrypto itself — we read every message. Reach us directly below, or send the form and it'll land straight in our inbox."
-        crumbs={[{ href: "/contact/", label: "Contact" }]}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact DonateCrypto",
+          url: `${site.url}/contact/`,
+          about: { "@id": `${site.url}/#organization` },
+        }}
       />
-      <div className="container-x grid gap-10 py-12 sm:py-16 lg:grid-cols-[360px_1fr]">
-        <aside className="space-y-4">
-          <div className="card p-6">
-            <Mail className="text-amber-deep" size={22} />
-            <h2 className="mt-3 font-bold text-ink">Email</h2>
-            <a href={`mailto:${site.email}`} className="link mt-1 block">
-              {site.email}
-            </a>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
-              <Clock size={15} /> We typically reply within 1–2 business days.
-            </p>
-          </div>
-          <div className="card p-6">
-            <MapPin className="text-amber-deep" size={22} />
-            <h2 className="mt-3 font-bold text-ink">Mailing address</h2>
-            <address className="mt-1 not-italic leading-relaxed text-ink-2">
-              {site.org.legalName}
-              <br />
-              {site.org.street}
-              <br />
-              {site.org.city}, {site.org.region} {site.org.postalCode}
-              <br />
-              United States
-            </address>
-          </div>
-          <div className="card p-6">
-            <h2 className="font-bold text-ink">Looking for something specific?</h2>
-            <ul className="mt-3 space-y-2">
-              {[
-                ["/faq/", "Frequently asked questions"],
-                ["/track/", "Track a donation"],
-                ["/how-we-vet-causes/", "How we vet causes"],
-                ["/for-nonprofits/", "Apply to list your cause"],
-                ["/about/", "About DonateCrypto"],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href} className="link inline-flex items-center gap-1.5">
-                    {label} <ArrowRight size={15} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-        <section className="card p-6 sm:p-10" aria-labelledby="form-title">
-          <h2 id="form-title" className="display text-3xl text-ink">
-            Send us a message
-          </h2>
-          <p className="mt-2 mb-8 text-ink-2">
-            Fill this in and it goes straight to our support inbox. Donations, wallets, tax receipts, and how causes get
-            vetted — most questions are already answered in the{" "}
-            <Link href="/faq/" className="link">
-              FAQ
-            </Link>
-            .
-          </p>
-          <ContactForm />
-        </section>
-      </div>
+      <ElPage slug="contact" el={page.el}>
+        <ContactBehavior />
+      </ElPage>
     </>
   );
 }

@@ -1,0 +1,79 @@
+/* Ported from the live /how-we-vet-causes/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-how-we-vet-causes) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-how-we-vet-causes) .dcv-root * { box-sizing: border-box; }
+  :where(.el-how-we-vet-causes) .dcv-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-link: #8F5710; --dc-clay: #C4623F; --dc-sage: #6B8F71; --dc-line: #E3DCC9;
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.6;
+  }
+  :where(.el-how-we-vet-causes) .dcv-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.2; margin: 0; }
+  :where(.el-how-we-vet-causes) .dcv-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.2; margin: 0; }
+  :where(.el-how-we-vet-causes) .dcv-wrap { max-width: 760px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-how-we-vet-causes) .dcv-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-how-we-vet-causes) .dcv-root h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; max-width: 22ch; }
+  :where(.el-how-we-vet-causes) .dcv-lede { font-size: 17px; color: var(--dc-ink-soft); margin-top: 18px; max-width: 62ch; }
+  :where(.el-how-we-vet-causes) .dcv-updated { font-size: 13px; color: var(--dc-ink-soft); margin-top: 10px; }
+
+  :where(.el-how-we-vet-causes) .dcv-stats { display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+  :where(.el-how-we-vet-causes) .dcv-stat-num { font-family: var(--font-petrona), serif; font-size: 26px; font-weight: 600; }
+  :where(.el-how-we-vet-causes) .dcv-stat-label { font-size: 13px; color: var(--dc-ink-soft); margin-top: 2px; }
+
+  :where(.el-how-we-vet-causes) .dcv-steps { margin-top: 56px; }
+  :where(.el-how-we-vet-causes) .dcv-step { display: flex; gap: 20px; padding: 26px 0; border-top: 1px solid var(--dc-line); }
+  :where(.el-how-we-vet-causes) .dcv-step:first-child { border-top: none; }
+  :where(.el-how-we-vet-causes) .dcv-step-num {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--dc-amber);
+    color: var(--dc-ink); font-family: var(--font-petrona), serif; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  :where(.el-how-we-vet-causes) .dcv-step h2 { font-size: 18px; margin-bottom: 6px; }
+  :where(.el-how-we-vet-causes) .dcv-step p { font-size: 15px; color: var(--dc-ink-soft); margin: 0; max-width: 58ch; }
+
+  :where(.el-how-we-vet-causes) .dcv-panel { background: #fff; border: 1px solid var(--dc-line); border-radius: 16px; padding: 26px 28px; margin-top: 44px; }
+  :where(.el-how-we-vet-causes) .dcv-panel h2 { font-size: 19px; margin-bottom: 10px; }
+  :where(.el-how-we-vet-causes) .dcv-panel p { font-size: 15px; color: var(--dc-ink-soft); margin: 0 0 12px; }
+  :where(.el-how-we-vet-causes) .dcv-panel ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--dc-ink-soft); }
+  :where(.el-how-we-vet-causes) .dcv-panel li { margin-bottom: 8px; }
+
+  :where(.el-how-we-vet-causes) .dcv-limits { background: var(--dc-paper-2); border-radius: 16px; padding: 26px 28px; margin-top: 28px; }
+  :where(.el-how-we-vet-causes) .dcv-limits h2 { font-size: 17px; margin-bottom: 10px; }
+  :where(.el-how-we-vet-causes) .dcv-limits p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+
+  :where(.el-how-we-vet-causes) .dcv-cta { margin-top: 44px; text-align: center; }
+  :where(.el-how-we-vet-causes) .dcv-cta a {
+    display: inline-block; background: var(--dc-ink); color: #fff; font-weight: 700; font-size: 15px;
+    padding: 14px 30px; border-radius: 999px; text-decoration: none;
+  }
+  :where(.el-how-we-vet-causes) .dcv-report { margin-top: 18px; text-align: center; font-size: 14px; }
+  :where(.el-how-we-vet-causes) .dcv-report a { color: var(--dc-link); font-weight: 700; text-decoration: none; }
+  :where(.el-how-we-vet-causes) .dcv-report a:hover { text-decoration: underline; }
+
+  :where(.el-how-we-vet-causes) .dcv-h2 { font-size: 22px; margin: 56px 0 14px; scroll-margin-top: 90px; }
+  :where(.el-how-we-vet-causes) .dcv-steps { margin-top: 8px; }
+  :where(.el-how-we-vet-causes) .dcv-step h3 { font-family: var(--font-petrona), serif; font-size: 18px; margin: 0 0 6px; color: var(--dc-ink); line-height: 1.25; }
+  :where(.el-how-we-vet-causes) .dcv-text { font-size: 15.5px; color: var(--dc-ink-soft); margin: 0 0 14px; max-width: 62ch; }
+  :where(.el-how-we-vet-causes) .dcv-faq a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-how-we-vet-causes) .dcv-example a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-how-we-vet-causes) .dcv-text a { color: var(--dc-link); font-weight: 700; }
+  :where(.el-how-we-vet-causes) .dcv-list { margin: 0 0 16px; padding-left: 20px; font-size: 15.5px; color: var(--dc-ink-soft); max-width: 62ch; }
+  :where(.el-how-we-vet-causes) .dcv-list li { margin-bottom: 8px; }
+  :where(.el-how-we-vet-causes) .dcv-list strong { color: var(--dc-ink); }
+  :where(.el-how-we-vet-causes) .dcv-toc { background: #fff; border: 1px solid var(--dc-line); border-radius: 14px; padding: 18px 22px; margin-top: 40px; }
+  :where(.el-how-we-vet-causes) .dcv-toc p { font-size: 13px; font-weight: 700; color: var(--dc-ink); margin: 0 0 8px; }
+  :where(.el-how-we-vet-causes) .dcv-toc ul { margin: 0; padding-left: 18px; font-size: 14.5px; columns: 2; column-gap: 28px; }
+  @media (max-width: 560px) { :where(.el-how-we-vet-causes) .dcv-toc ul { columns: 1; } }
+  :where(.el-how-we-vet-causes) .dcv-toc li { margin-bottom: 4px; break-inside: avoid; }
+  :where(.el-how-we-vet-causes) .dcv-toc a { color: var(--dc-link); text-decoration: none; font-weight: 600; }
+  :where(.el-how-we-vet-causes) .dcv-toc a:hover { text-decoration: underline; }
+  :where(.el-how-we-vet-causes) .dcv-example { background: #fff; border: 1px solid var(--dc-line); border-left: 4px solid var(--dc-amber); border-radius: 12px; padding: 18px 22px; margin: 6px 0 8px; }
+  :where(.el-how-we-vet-causes) .dcv-example p { font-size: 15px; color: var(--dc-ink-soft); margin: 0; }
+  :where(.el-how-we-vet-causes) .dcv-example p.dcv-example-label { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--dc-link); margin-bottom: 6px; }
+  :where(.el-how-we-vet-causes) .dcv-limits { scroll-margin-top: 90px; }
+  :where(.el-how-we-vet-causes) .dcv-faq-item { border-top: 1px solid var(--dc-line); padding: 18px 2px; }
+  :where(.el-how-we-vet-causes) .dcv-faq-item:last-child { border-bottom: 1px solid var(--dc-line); }
+  :where(.el-how-we-vet-causes) .dcv-faq-item h3 { font-family: var(--font-petrona), serif; font-size: 16px; margin: 0 0 6px; color: var(--dc-ink); }
+  :where(.el-how-we-vet-causes) .dcv-faq-item p { font-size: 15px; color: var(--dc-ink-soft); margin: 0; max-width: 62ch; }
+  :where(.el-how-we-vet-causes) .dcv-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+  :where(.el-how-we-vet-causes) .dcv-links a { font-size: 14px; font-weight: 700; color: var(--dc-link); text-decoration: none; border: 1px solid var(--dc-line); border-radius: 999px; padding: 8px 16px; background: #fff; }
+  :where(.el-how-we-vet-causes) .dcv-links a:hover { border-color: var(--dc-link); }

@@ -1,0 +1,88 @@
+/* Ported from the live /faq/ page (its Elementor HTML widget's <style>) by scripts/port-dc-css.mjs: rules verbatim,
+   each selector scoped :where(.el-faq) (no added specificity) so it can't leak into other pages after
+   client-side navigation (D-19). Don't hand-edit; put parity fixes in src/styles/dc/overrides.css. */
+:where(.el-faq) .dcq-root * { box-sizing: border-box; }
+  :where(.el-faq) .dcq-root {
+    --dc-ink: #1B2340; --dc-ink-soft: #4A5170; --dc-paper: #FAF6EF; --dc-paper-2: #F1EADA;
+    --dc-amber: #E8A33D; --dc-amber-deep: #C97F1F; --dc-sage: #6B8F71; --dc-line: #E3DCC9;
+    --dc-link: #8F5710; /* text/link amber — 5.5:1 on --dc-paper */
+    background: var(--dc-paper); color: var(--dc-ink); font-family: var(--font-karla), sans-serif; line-height: 1.65;
+  }
+  :where(.el-faq) .dcq-root h2 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-faq) .dcq-root h1 { font-family: var(--font-petrona), serif; color: var(--dc-ink); line-height: 1.25; margin: 0; }
+  :where(.el-faq) .dcq-wrap { max-width: 800px; margin: 0 auto; padding: 64px 24px 84px; }
+  :where(.el-faq) .dcq-eyebrow { font-size: 14px; color: var(--dc-link); font-weight: 600; margin-bottom: 14px; }
+  :where(.el-faq) .dcq-root h1 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 600; }
+  :where(.el-faq) .dcq-lede { font-size: 16.5px; color: var(--dc-ink-soft); margin-top: 14px; max-width: 560px; }
+
+  :where(.el-faq) .dcq-search { position: relative; margin-top: 32px; }
+  :where(.el-faq) .dcq-search input {
+    width: 100%; border: 1px solid var(--dc-line); border-radius: 999px; padding: 14px 20px 14px 46px;
+    font-family: var(--font-karla), sans-serif; font-size: 15px; color: var(--dc-ink); background: #fff;
+  }
+  :where(.el-faq) .dcq-search input:focus { outline: none; border-color: var(--dc-amber); }
+  :where(.el-faq) .dcq-search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+  :where(.el-faq) .dcq-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  :where(.el-faq) .dcq-jump a {
+    font-size: 13px; font-weight: 700; color: var(--dc-ink-soft); background: #fff;
+    border: 1px solid var(--dc-line); border-radius: 999px; padding: 7px 14px; text-decoration: none;
+  }
+  :where(.el-faq) .dcq-jump a:hover { border-color: var(--dc-amber-deep); color: var(--dc-link); }
+
+  :where(.el-faq) .dcq-cat { margin-top: 48px; scroll-margin-top: 24px; }
+  :where(.el-faq) .dcq-cat h2 { font-size: 20px; margin-bottom: 4px; }
+  :where(.el-faq) .dcq-cat-count { font-size: 13px; color: var(--dc-ink-soft); margin-bottom: 16px; display: block; }
+
+  :where(.el-faq) .dcq-item { border-bottom: 1px solid var(--dc-line); }
+  :where(.el-faq) .dcq-item:first-of-type { border-top: 1px solid var(--dc-line); }
+  :where(.el-faq) .dcq-root button.dcq-q {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%;
+    padding: 18px 4px; margin: 0; cursor: pointer; font-family: var(--font-karla), sans-serif; font-weight: 700;
+    font-size: 15.5px; line-height: 1.65; letter-spacing: normal; text-transform: none; text-align: left;
+    color: var(--dc-ink); background: none; border: 0; border-radius: 0; box-shadow: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  :where(.el-faq) .dcq-root button.dcq-q:focus {
+    background: none; color: var(--dc-ink); box-shadow: none; border: 0;
+  }
+  :where(.el-faq) .dcq-root button.dcq-q:active {
+    background: none; color: var(--dc-ink); box-shadow: none; border: 0;
+  }
+  :where(.el-faq) .dcq-root button.dcq-q:hover {
+    background: none; color: var(--dc-ink); box-shadow: none; border: 0;
+  }
+  :where(.el-faq) .dcq-root button.dcq-q:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; border-radius: 4px; }
+  :where(.el-faq) .dcq-search input:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-faq) .dcq-root a:focus-visible { outline: 3px solid var(--dc-ink); outline-offset: 2px; }
+  :where(.el-faq) .dcq-sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  :where(.el-faq) .dcq-icon { font-size: 20px; color: var(--dc-link); flex-shrink: 0; transition: transform .15s ease; font-weight: 400; }
+  :where(.el-faq) .dcq-item.dcq-open .dcq-icon { transform: rotate(45deg); }
+  :where(.el-faq) .dcq-a {
+    max-height: 0; overflow: hidden; visibility: hidden;
+    transition: max-height .25s ease, visibility 0s linear .25s;
+    font-size: 14.5px; color: var(--dc-ink-soft); padding: 0 4px;
+  }
+  :where(.el-faq) .dcq-item.dcq-open .dcq-a { max-height: 1200px; padding-bottom: 18px; visibility: visible; transition: max-height .25s ease, visibility 0s; }
+  :where(.el-faq) .dcq-a ul { margin: 0 0 12px; padding-left: 20px; }
+  :where(.el-faq) .dcq-a li { margin-bottom: 2px; }
+  :where(.el-faq) .dcq-a a { color: var(--dc-link); font-weight: 700; text-decoration: none; }
+  :where(.el-faq) .dcq-a a:hover { text-decoration: underline; }
+  :where(.el-faq) .dcq-item.dcq-hidden { display: none; }
+
+  :where(.el-faq) .dcq-empty { display: none; text-align: center; padding: 40px 0; color: var(--dc-ink-soft); font-size: 14.5px; }
+
+  :where(.el-faq) .dcq-cta {
+    margin-top: 56px; background: var(--dc-paper-2); border-radius: 18px; padding: 30px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  :where(.el-faq) .dcq-cta h3 { font-family: var(--font-petrona), serif; font-size: 18px; margin-bottom: 6px; }
+  :where(.el-faq) .dcq-cta p { font-size: 14.5px; color: var(--dc-ink-soft); margin: 0; }
+  :where(.el-faq) .dcq-cta a {
+    background: var(--dc-ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
+    padding: 12px 24px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  :where(.el-faq) .dcq-cta a:hover { background: #2a3358; }

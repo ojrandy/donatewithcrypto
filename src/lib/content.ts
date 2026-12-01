@@ -17,6 +17,8 @@ export type ContentPage = {
   html: string;
   /** Live "dcg" template frame + body with its original markup (scripts/import-dcg.mjs, D-14). */
   dcg?: DcgContent;
+  /** Live Elementor page: its entry-content HTML + <body> classes (scripts/import-elementor-pages.mjs, D-19). */
+  el?: { elementorId?: string; bodyClass: string; html: string };
 };
 export type DcgContent = {
   eyebrow: string;
@@ -76,7 +78,7 @@ export async function listPages(kind: ContentPage["kind"]) {
   cacheLife("max");
   const files = (await fs.readdir(path.join(DIR, "pages"))).filter((f) => f.startsWith(`${kind}-`));
   const pages = await Promise.all(files.map((f) => readJson<ContentPage>(`pages/${f}`)));
-  return pages.filter((p): p is ContentPage => !!p).map(({ html: _html, faq: _faq, dcg: _dcg, ...rest }) => rest);
+  return pages.filter((p): p is ContentPage => !!p).map(({ html: _html, faq: _faq, dcg: _dcg, el: _el, ...rest }) => rest);
 }
 
 export async function getPost(slug: string) {
