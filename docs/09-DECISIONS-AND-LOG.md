@@ -111,6 +111,14 @@ _Add new decisions as `D-17`, `D-18`…: date, the decision, why, and what it af
 
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
 
+### 2026-12-01 · Session 2 (Day 2, part 1: T-030 to T-032)
+- **Done:** T-030 (causes index + 19 categories, D-14), T-031 (cause ×280, D-15), T-032 (country index + 79 posts, D-16). Commits `8d5f93a`, `76541bf`, `41531a9`, `c150115`. typecheck + lint green.
+- **New QA tools:** `scripts/check-parity.mjs {dcg|cause|dbc|post}` (markup vs saved live pages; all identical) and `scripts/probe.mjs <live> <local> <selector> 1440 390` (headless Chrome geometry diff at exact widths, independent of the Chrome extension). Use these for T-033+.
+- **Pattern that works:** save the live page under `_source/html/…`, import its body with original classes into content JSON, port its `<style>` blocks verbatim via `port-dc-css.mjs`, keep live's wrappers (`article > .entry-content`), fill numbers from the DB, then `check-parity` + `probe`.
+- **Pending verification:** D-15's `adjustFontFallback: false` (`src/app/layout.tsx`) only takes effect after `npm run dev` restarts (Turbopack caches font options). Simulated in the probe: RTL posts and the Afghanistan cause match live with it. Re-probe `donate-crypto-afghanistan` after a restart or in T-046's production build.
+- **Surprises:** another Claude session committed in this repo at the same time (`48339c3`, reach map) and shares the Chrome tab group, which made the extension unreliable (tabs closed or detached under us). The git index is shared: check `git status` before committing. Python on Windows writes CRLF; several repo files are CRLF and others LF, so check `git diff --stat` for whole-file diffs before committing.
+- **Next:** T-033 (impact), T-034 (guides: the `dcg` content for all 32 guides + guides index is already imported, D-14), T-035, T-036, then Phase 4.
+
 ### 2026-11-30 · Session 1b (Day 1 re-check, T-100)
 - **Done:** element-level probe of the whole homepage vs live at 1280 and in a 390px iframe. Every section's y and height is equal; the only element diffs are the Q-01 "Track Donation" label (nav starts 5px right of live), DB numbers (D-05), the cause hearts (D-12), and `next/image`'s `color: transparent` (invisible). Fixed reach-map stutter (layered, D-13) and the phone footer opening before hydration (D-13). typecheck + lint green.
 - **Surprises:** the user's localhost tab is at 80% zoom (cause of "fonts look different"). The Chrome tool throttles rAF to 1fps, so it can't measure frame rates; reasoned from paint cost instead. The live tab sometimes gets another extension's overlay ("Cannot access a chrome-extension:// URL"); open a fresh tab group.
