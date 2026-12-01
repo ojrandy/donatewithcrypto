@@ -5,8 +5,8 @@ import "./globals.css";
 
 // Live site fonts (doc 03 §Typography): Petrona headings, Karla UI/body, Astra's Inter + Plus Jakarta Sans.
 // Only the normal styles are loaded, as on live (italics are browser-synthesized there too).
-const petrona = Petrona({ variable: "--font-petrona", subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal"], display: "swap", adjustFontFallback: false });
-const karla = Karla({ variable: "--font-karla", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal"], display: "swap", adjustFontFallback: false });
+const petrona = Petrona({ variable: "--font-petrona", subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal"], display: "swap" });
+const karla = Karla({ variable: "--font-karla", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "600"], display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["600"], display: "swap" });
 

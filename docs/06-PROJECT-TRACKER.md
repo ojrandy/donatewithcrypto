@@ -14,7 +14,7 @@
 | Phase 0: setup | 4 | 4 |
 | Phase 1: design foundation | 4 | 4 |
 | Phase 2: home + donate | 3 | 3 |
-| Phase 3: other templates | 4 | 7 |
+| Phase 3: other templates | 5 | 7 |
 | Phase 4: hardening and QA | 0 | 7 |
 | Phase 5: launch prep | 0 | 3 |
 
@@ -73,7 +73,7 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 | T-031 | Cause detail ×280 (use `cause-sample.html` + spot-check 3 others) | T-011 | P-24 | ✅ on 3 causes in different categories; donate CTA pre-selects cause | done | 2026-12-01: live `dccp` markup (D-15); 5 causes / 4 categories (longest story, Global, photo, source) element-identical @1440 + 390 via `probe.mjs`; all 280 markup-identical; CTA pre-selects on `/donate/` |
 | T-032 | Donate-by-country index + country post template (incl. non-English + RTL if any) | T-011 | P-25, P-26 | ✅ on an English, a French and a Spanish post | done | 2026-12-01: live `dbc` index + Astra single-post layout (D-16). Index, FR, EN (US), ES (Bolivia) posts: heights = live @1440 + 390, element-identical except D-15/D-16 differences; RTL (fa, ar) identical once the dev server picks up D-15's font change; all 79 posts markup-identical |
 | T-033 | Impact page (stats, yearly history, report PDF link) | T-011 | P-27 | ✅ | done | 2026-12-01: live `dci` markup (D-17); markup identical to live incl. every DB figure; heights = live @1440 + 390; search same |
-| T-034 | Guides index + guide article template | T-011 | P-28, P-29 | ✅ on 3 guides | todo | |
+| T-034 | Guides index + guide article template | T-011 | P-28, P-29 | ✅ on 3 guides | done | 2026-12-01: dcg template (`DcgArticle`, D-18); 33/33 markup-identical; bitcoin, tax-us, find-txid element-identical @1440 + 390 (live rotates one Keep-reading link); font fallback fix (D-15 revised) |
 | T-035 | About, how-we-vet, editorial, for-nonprofits (form F-04), FAQ, contact (form F-03), legal pages | T-011 | P-30 to P-33 | ✅; forms still submit | todo | |
 | T-036 | `/track/` and 404 in live visual language | T-011 | P-34, P-35 | Consistent with live; F-02 works | todo | |
 

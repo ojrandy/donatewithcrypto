@@ -1,7 +1,8 @@
+// Guide article ×32 (P-29, T-034): live's dcg template (D-14, D-18).
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage, listPages } from "@/lib/content";
-import { Article } from "@/components/article";
+import { DcgArticle } from "@/components/dcg/dcg-article";
 
 export async function generateStaticParams() {
   const guides = await listPages("guide");
@@ -23,14 +24,6 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
 export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
   const { slug } = await params;
   const page = await getPage("guide", slug);
-  if (!page) notFound();
-  return (
-    <Article
-      page={page}
-      crumbs={[
-        { href: "/guides/", label: "Guides" },
-        { href: page.path, label: page.title },
-      ]}
-    />
-  );
+  if (!page?.dcg) notFound();
+  return <DcgArticle page={{ ...page, dcg: page.dcg }} />;
 }

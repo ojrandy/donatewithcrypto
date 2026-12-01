@@ -82,7 +82,7 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - `cause/[slug]/page.tsx` renders live's `.dccp-root` inside `article > .entry-content` (live has the wrapper; Astra's `.entry-content p {margin-bottom:1.6em}` sets the intent/description spacing). Styles: `dccp.css` (live `<style id="10">`, via `port-dc-css.mjs`) + the existing `dcx.css` panel (same block as home). The old "More … causes" section is gone (live has none).
 - Data: cause, partner, country, totals from the DB (D-05). Photo (79 causes) = the homepage pool image (`home-top-causes.json`, same files live uses). "Source: …" line (23 causes) = `content/cause-sources.json` (`scripts/import-cause-sources.mjs`). Guide-title `lang`/`dir` = the guide post's tag from `home-countries.json` (`pt-PT`, `sw`, `fa`…). Live's wording rules are copied: "the" before 6 country names, Global = "working worldwide" / "Giving beyond borders" with no guide, one-cause countries say "This is currently the only cause we list in X" and drop "· all N causes", goal-reached % has one decimal.
 - **Allowed differences:** (1) "Log in to save this cause for later" → "Already donated? Track your donation →" to `/track/`, same slot and style (D-03, Q-01); (2) "Live · updated" shows when the totals last changed (`settings.site_stats.updated`), not today's date as live does; (3) no polling of a live-totals endpoint (count-up and bar fill on view are copied: `cause-client.tsx`); (4) back link and CTA go to `/donate/` (D-06); share box shows the canonical `/cause/<slug>/` URL.
-- **`adjustFontFallback: false` for Petrona and Karla** (`app/layout.tsx`). next/font's size-adjusted fallback faces were rendering glyphs the Latin subsets lack (Persian, Arabic, Amharic…) 6–7% wider than live, which falls back to plain `serif`/`sans-serif` (Afghanistan guide title 380px vs 360px). Turbopack caches font options: restart `npm run dev` to see it.
+- **No next/font fallback faces on public pages** (revised in T-034). next/font lists a size-adjusted local fallback face after each family; it rendered the glyphs the Latin subsets lack (Persian, Arabic, Amharic, arrows…) 6–7% wider than live, which falls straight to plain `serif`/`sans-serif` (Afghanistan guide title 380px vs 360px; RTL posts 170px shorter). `adjustFontFallback: false` was tried first but Turbopack ignores it (fallback faces still emitted after a clean `.next`), so `overrides.css` redefines `--font-petrona/karla/inter/jakarta` without the fallback face on `html:has(.dch-root)`. The admin keeps next/font's defaults.
 - QA tools: `scripts/check-parity.mjs` (was `check-dcg-parity.mjs`; sets `dcg`, `cause`) and `scripts/probe.mjs` (headless geometry diff at exact widths, doc 03 §Comparison method).
 
 ### D-16
@@ -101,7 +101,13 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Per-cause "this year vs goal" bars: live's HTML has whole numbers, then its polling script rewrites them to one decimal; visitors see the one-decimal width, so we render that (`check-parity.mjs impact` masks those inline widths). Headline total and donors count up like the cause page (`DcxNum as="div"`). Live's polling of its live-totals endpoint is not copied (D-04, D-15); "Updated" shows when totals last changed (D-15).
 - `DciSearch` filters the country list in place like live's script (opens matches for queries over 2 characters).
 
-_Add new decisions as `D-18`, `D-19`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-18
+**Guides and the guides index render through `DcgArticle`; site figures in their stat strips come from the DB.** (2026-12-01, T-034)
+- `components/dcg/dcg-article.tsx` = the JSON-LD the old `Article` gave (Article/WebPage + FAQPage) + `DcgPage` with the imported live content (D-14). Editorial policy (T-035) uses it too.
+- Stat strips are editorial except a few site figures, keyed by live's label: "Verified causes", the coin counts ("Cryptocurrencies accepted", "Coins we accept", …) and the platform fee come from `getSiteStats()` (D-05). Today they equal live's.
+- Live picks the second-to-last "Keep reading" link at random per request (one of the coin guides); ours shows the link saved in the snapshot. Allowed difference.
+
+_Add new decisions as `D-19`, `D-20`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
@@ -122,7 +128,7 @@ Newest at the top. Each entry: date/time, tasks finished, half-done work (file +
 - **Done:** T-030 (causes index + 19 categories, D-14), T-031 (cause ×280, D-15), T-032 (country index + 79 posts, D-16). Commits `8d5f93a`, `76541bf`, `41531a9`, `c150115`. typecheck + lint green.
 - **New QA tools:** `scripts/check-parity.mjs {dcg|cause|dbc|post}` (markup vs saved live pages; all identical) and `scripts/probe.mjs <live> <local> <selector> 1440 390` (headless Chrome geometry diff at exact widths, independent of the Chrome extension). Use these for T-033+.
 - **Pattern that works:** save the live page under `_source/html/…`, import its body with original classes into content JSON, port its `<style>` blocks verbatim via `port-dc-css.mjs`, keep live's wrappers (`article > .entry-content`), fill numbers from the DB, then `check-parity` + `probe`.
-- **Pending verification:** D-15's `adjustFontFallback: false` (`src/app/layout.tsx`) only takes effect after `npm run dev` restarts (Turbopack caches font options). Simulated in the probe: RTL posts and the Afghanistan cause match live with it. Re-probe `donate-crypto-afghanistan` after a restart or in T-046's production build.
+- **Font fallback:** resolved in T-034 (D-15 revised): CSS variables without next/font's fallback faces; RTL posts and the Afghanistan cause now match live.
 - **Surprises:** another Claude session committed in this repo at the same time (`48339c3`, reach map) and shares the Chrome tab group, which made the extension unreliable (tabs closed or detached under us). The git index is shared: check `git status` before committing. Python on Windows writes CRLF; several repo files are CRLF and others LF, so check `git diff --stat` for whole-file diffs before committing.
 - **Next:** T-033 (impact), T-034 (guides: the `dcg` content for all 32 guides + guides index is already imported, D-14), T-035, T-036, then Phase 4.
 

@@ -1,7 +1,8 @@
+// Guides index (P-28, T-034): live's dcg template (D-14, D-18).
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage } from "@/lib/content";
-import { Article } from "@/components/article";
+import { DcgArticle } from "@/components/dcg/dcg-article";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("page", "guides");
@@ -14,6 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function GuidesIndex() {
   const page = await getPage("page", "guides");
-  if (!page) notFound();
-  return <Article page={page} crumbs={[{ href: "/guides/", label: "Guides" }]} />;
+  if (!page?.dcg) notFound();
+  return <DcgArticle page={{ ...page, dcg: page.dcg }} />;
 }

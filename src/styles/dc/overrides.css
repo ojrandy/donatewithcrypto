@@ -59,3 +59,15 @@ html:has(.dch-root) {
 .entry-content > .dci-root > .dci-wrap {
   max-width: none;
 }
+
+/* Fonts (D-15, revised T-034). next/font lists a size-adjusted local fallback face after each family
+   ("Petrona", "Petrona Fallback"). It also renders every glyph the Latin subsets lack (Persian, Arabic,
+   Amharic, arrows…), 6–7% wider than live, which falls straight through to the generic serif/sans-serif.
+   Turbopack ignores `adjustFontFallback: false`, so public pages drop the fallback face here
+   (specificity 0,1,1 beats next/font's class on <html>). The admin keeps next/font's defaults. */
+html:has(.dch-root) {
+  --font-petrona: "Petrona";
+  --font-karla: "Karla";
+  --font-inter: "Inter";
+  --font-jakarta: "Plus Jakarta Sans";
+}
