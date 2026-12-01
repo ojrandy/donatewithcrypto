@@ -22,7 +22,17 @@ function onFirstView(el: Element, run: () => void) {
   return () => io.disconnect();
 }
 
-export function DcxNum({ value, money = false, className }: { value: number; money?: boolean; className?: string }) {
+export function DcxNum({
+  value,
+  money = false,
+  className,
+  as: Tag = "b",
+}: {
+  value: number;
+  money?: boolean;
+  className?: string;
+  as?: "b" | "div" | "span";
+}) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -44,9 +54,9 @@ export function DcxNum({ value, money = false, className }: { value: number; mon
     };
   }, [value, money]);
   return (
-    <b ref={ref} className={className}>
+    <Tag ref={ref as React.Ref<never>} className={className}>
       {fmt(value, money)}
-    </b>
+    </Tag>
   );
 }
 

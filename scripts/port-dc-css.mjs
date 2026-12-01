@@ -55,6 +55,8 @@ const files = {
   "dccp.css": { src: "_source/css/cause-sample.inline.css", ids: ["10"] },
   // Donate-by-country index (T-032): the page's own inline <style> (no id; 10th block on the page).
   "dbc.css": { src: "_source/css/donate-by-country.inline.css", ids: ["9"] },
+  // Impact (T-033): the page's own inline <style> (no id).
+  "dci.css": { src: "_source/css/impact.inline.css", ids: ["9"] },
 };
 
 // ---------------------------------------------------------------------------------------------

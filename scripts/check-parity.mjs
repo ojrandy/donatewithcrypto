@@ -5,6 +5,7 @@
 //                                                          default prefixes: category- page-causes
 //   node scripts/check-parity.mjs cause [slug ...]         .dccp-wrap vs _source/html/causes/ (T-031, D-15)
 //   node scripts/check-parity.mjs post [slug ...]          .dc-cp vs _source/html/posts/ (T-032, D-16)
+//   node scripts/check-parity.mjs impact                   .dci-wrap vs _source/html/impact.html (T-033, D-17)
 //   node scripts/check-parity.mjs dbc                      .dbc-wrap vs _source/html/donate-by-country.html (T-032, D-16)
 // `cause` masks only the documented allowed differences: image URLs (local /media), the share URL,
 // the save-for-later slot (Q-01/D-03), the "Live · updated" date and DB money/count figures (D-05).
@@ -80,6 +81,22 @@ const SETS = {
       c.find("[data-dc-fill]").removeAttr("style");
       c.find(".dcct-track").removeAttr("aria-label");
       c.find(".dcct-live").text("LIVE");
+    },
+  },
+  impact: {
+    dir: "_source/html",
+    sel: ".dci-wrap",
+    files: () => ["impact.html"],
+    path: () => "/impact/",
+    mask: ($, c) => {
+      c.find("script").remove();
+      // live tags its figures for its own polling script; inert markup (D-17)
+      c.find("*").each((_, e) => {
+        for (const k of Object.keys(e.attribs ?? {})) if (k.startsWith("data-dc-")) $(e).removeAttr(k);
+      });
+      c.find(".dci-links a").first().removeAttr("href"); // report PDF: local /media copy
+      // per-cause bars: live serves whole % and its script then sets one decimal, which we render (D-17)
+      c.find(".dci-cause .dci-mini i").removeAttr("style");
     },
   },
   cause: {

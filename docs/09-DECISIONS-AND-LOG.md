@@ -94,7 +94,14 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Tracker figures (raised, donors, this year, goal, bar %) are filled from the DB at render time (`src/lib/post-trackers.ts`); the translated labels stay live's. The "updated" stamp shows when totals last changed, in the post's language (D-15). Numbers written inside the translated prose ("264 271 $ US distribués…") stay as live wrote them: they are copy, not data.
 - QA: `check-parity.mjs dbc` and `post` sets; `probe.mjs` for geometry.
 
-_Add new decisions as `D-17`, `D-18`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-17
+**Impact page uses live's `dci` markup; figures computed from the DB and yearly history.** (2026-12-01, T-033)
+- `impact/page.tsx` renders live's `.dci-root` (`dci.css` = its inline `<style>`, verbatim) inside `article > .entry-content[data-ast-blocks-layout]`. Live's Astra page-builder rule removes `.dci-wrap`'s max-width, as on the dcg pages (D-14), so `overrides.css` does the same.
+- Every number is ours (D-05): stats from `settings.site_stats`, years from `content/impact.json` plus donations confirmed since its snapshot, categories, top six causes and countries from the DB. Live's rules copied: categories and countries ranked by total; causes in a country by total; "Global causes" label; bar widths with one decimal (years, categories), whole % (top cards). With today's data the markup equals live's, figures included.
+- Per-cause "this year vs goal" bars: live's HTML has whole numbers, then its polling script rewrites them to one decimal; visitors see the one-decimal width, so we render that (`check-parity.mjs impact` masks those inline widths). Headline total and donors count up like the cause page (`DcxNum as="div"`). Live's polling of its live-totals endpoint is not copied (D-04, D-15); "Updated" shows when totals last changed (D-15).
+- `DciSearch` filters the country list in place like live's script (opens matches for queries over 2 characters).
+
+_Add new decisions as `D-18`, `D-19`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

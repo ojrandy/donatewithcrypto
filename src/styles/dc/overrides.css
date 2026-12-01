@@ -53,3 +53,9 @@ html:has(.dch-root) {
   display: block;
   gap: normal;
 }
+
+/* Impact (T-033): the same Astra page-builder rule as the dcg pages (D-14) removes .dci-wrap's
+   max-width on live, so the report runs full width with its own side padding. */
+.entry-content > .dci-root > .dci-wrap {
+  max-width: none;
+}

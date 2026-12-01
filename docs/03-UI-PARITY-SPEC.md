@@ -87,7 +87,7 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | P-24 | Cause detail ×280 [T-031] | `/cause/?id=<slug>` | `/cause/<slug>/` | `_source/html/causes/*.html`, `cause-sample.html` | ✅ 2026-12-01 (5 causes in 4 categories, incl. longest story, Global, photo, source line: doc height and every element = live @1440 + 390 except D-15 differences; all 280 markup-identical, QA-16) |
 | P-25 | Donate by country index [T-032] | `/donate-by-country/` | same | `donate-by-country.html` | ✅ 2026-12-01 (heights = live @1440 + 390; markup identical; search + region chips same) |
 | P-26 | Country post ×79 [T-032] | `/2026/08/20/<slug>/` | `/donate-by-country/<slug>/` | `_source/html/posts/*.html` | ✅ 2026-12-01 (FR, EN, ES element-identical @1440 + 390; RTL fa/ar identical with D-15 font fix; all 79 markup-identical) |
-| P-27 | Impact [T-033] | `/impact/` | same | `impact.html` | ⬜ |
+| P-27 | Impact [T-033] | `/impact/` | same | `impact.html` | ✅ 2026-12-01 (heights = live @1440 + 390; markup identical, D-17) |
 | P-28 | Guides index [T-034] | `/guides/` | same | live | ⬜ |
 | P-29 | Guide article ×32 [T-034] | `/guides/<slug>/` | same | live | ⬜ |
 | P-30 | About, How we vet, Editorial policy, For nonprofits [T-035] | same paths | same | live | ⬜ |
