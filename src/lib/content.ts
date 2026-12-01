@@ -133,6 +133,13 @@ export async function getHomeTopCauses() {
   return (await readJson<{ causes: HomeTopCause[] }>("home-top-causes.json"))?.causes ?? [];
 }
 
+/** "Source: …" line under a cause's description, for the causes that have one (live .dccp-source). */
+export async function getCauseSource(slug: string) {
+  "use cache";
+  cacheLife("max");
+  return (await readJson<{ sources: Record<string, string> }>("cause-sources.json"))?.sources[slug] ?? null;
+}
+
 type LangText = { text: string; lang?: string | null; dir?: string | null };
 /** "Where your crypto gift goes" carousel cards (section.dccc). */
 export type HomeCountryCard = {

@@ -1,15 +1,20 @@
+// Cause detail ×280 (P-24, T-031): live's .dccp-root markup (reference _source/html/causes/*.html).
+// Styles: src/styles/dc/dccp.css (ported verbatim) + dcx.css (panel). Cause, partner, country and
+// totals come from the DB (D-05); the photo is the homepage pool image (content/home-top-causes.json)
+// and the "Source:" line is content/cause-sources.json, both copied from live (D-15).
+import "@/styles/dc/dccp.css"; // live <style id="10"> on the cause page
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
-import { ArrowRight, BadgeCheck, Building2, CheckCircle2, MapPin } from "lucide-react";
-import { getCategories, getCause, getCauseSummaries, getCountries, TAGS } from "@/lib/data";
+import { getCategories, getCause, getCauseSummaries, getCountries, getSiteStats, TAGS } from "@/lib/data";
+import { getCauseSource, getHomeCountryCards, getHomeTopCauses } from "@/lib/content";
 import { getDb, schema } from "@/lib/db";
-import { CauseCard, CategoryIcon, GoalBar, JsonLd, Breadcrumbs } from "@/components/ui";
-import { ShareBox } from "@/components/share-box";
-import { longDate, money, monthYear, num, pct } from "@/lib/format";
+import { JsonLd } from "@/components/ui";
+import { DcxFill, DcxNum, ShareUrl } from "@/components/cause/cause-client";
+import { goalPct } from "@/components/donate/cause-fund";
+import { longDate, money, monthYear } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -26,6 +31,29 @@ async function resolveAlias(slug: string) {
   return row?.slug ?? null;
 }
 
+/** Live writes "the" before these country names ("in the United States"). */
+const WITH_THE = new Set([
+  "united-states",
+  "united-kingdom",
+  "netherlands",
+  "philippines",
+  "central-african-republic",
+  "democratic-republic-of-the-congo",
+]);
+const inCountry = (c: { slug: string; name: string }) => (WITH_THE.has(c.slug) ? `the ${c.name}` : c.name);
+
+/** Share of this year's goal, as live: one decimal, trailing ".0" dropped (11.97 → 12, 29.13 → 29.1). */
+const reachedPct = (raised: number, goal: number) => (goal > 0 ? Math.min(100, Math.round((raised / goal) * 1000) / 10) : 0);
+
+/** "30 Nov 2026", as live's "Live · updated" stamp. */
+const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 export async function generateMetadata({ params }: PageProps<"/cause/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const [cause, countries, cats] = await Promise.all([getCause(slug), getCountries(), getCategories()]);
@@ -34,9 +62,17 @@ export async function generateMetadata({ params }: PageProps<"/cause/[slug]">): 
   const cat = cats.find((c) => c.slug === cause.categorySlug);
   return {
     title: `${cause.name} — Donate Crypto${country && country.slug !== "global" ? ` in ${country.name}` : ""}`,
-    description: `Donate crypto to ${cause.name}${cause.partner ? `, run with ${cause.partner.name}` : ""}. ${cause.shortDesc}`.slice(0, 300),
+    description:
+      `Donate crypto to ${cause.name}${cause.partner ? `, run with ${cause.partner.name}` : ""}. ${cause.shortDesc}`.slice(
+        0,
+        300,
+      ),
     alternates: { canonical: `/cause/${slug}/` },
-    openGraph: { title: cause.name, description: cause.shortDesc, images: country?.image ? [country.image] : undefined },
+    openGraph: {
+      title: cause.name,
+      description: cause.shortDesc,
+      images: country?.image ? [country.image] : undefined,
+    },
     other: { "article:section": cat?.name ?? "" },
   };
 }
@@ -49,12 +85,31 @@ export default async function CausePage({ params }: PageProps<"/cause/[slug]">) 
     if (target) permanentRedirect(`/cause/${target}/`);
     notFound();
   }
-  const [cats, countries, all] = await Promise.all([getCategories(), getCountries(), getCauseSummaries()]);
+  const [cats, countries, all, stats, pool, source, cards] = await Promise.all([
+    getCategories(),
+    getCountries(),
+    getCauseSummaries(),
+    getSiteStats(),
+    getHomeTopCauses(),
+    getCauseSource(cause.slug),
+    getHomeCountryCards(),
+  ]);
   const cat = cats.find((c) => c.slug === cause.categorySlug)!;
   const country = countries.find((c) => c.slug === cause.countrySlug)!;
+  const global = country.slug === "global";
+  const where = global ? "worldwide" : inCountry(country);
   const countryCauses = all.filter((c) => c.countrySlug === cause.countrySlug).length;
-  const related = all.filter((c) => c.categorySlug === cause.categorySlug && c.slug !== cause.slug).slice(0, 3);
-  const goalPct = pct(cause.yearRaised, cause.yearGoal);
+  const photo = pool.find((p) => p.slug === cause.slug)?.image ?? null;
+  // The guide post's language tag (pt-PT, sw…), as live; kept with the homepage country cards.
+  const guideLang = cards.find((c) => c.post === country.guideSlug)?.name;
+  const year = new Date(stats.updated).getUTCFullYear();
+  const totals = {
+    raised: cause.totalRaised,
+    donors: cause.donors,
+    since: "",
+    year: cause.yearRaised,
+    goal: cause.yearGoal,
+  };
   const url = `${site.url}/cause/${cause.slug}/`;
 
   return (
@@ -69,229 +124,255 @@ export default async function CausePage({ params }: PageProps<"/cause/[slug]">) 
           breadcrumb: {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-              { "@type": "ListItem", position: 2, name: "Causes", item: `${site.url}/causes/` },
-              { "@type": "ListItem", position: 3, name: cat.name, item: `${site.url}/causes/${cat.slug}/` },
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: `${site.url}/`,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Causes",
+                item: `${site.url}/causes/`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: cat.name,
+                item: `${site.url}/causes/${cat.slug}/`,
+              },
               { "@type": "ListItem", position: 4, name: cause.name },
             ],
           },
           about: cause.partner
-            ? { "@type": "NGO", name: cause.partner.name, address: { "@type": "PostalAddress", addressCountry: cause.partner.country } }
+            ? {
+                "@type": "NGO",
+                name: cause.partner.name,
+                address: {
+                  "@type": "PostalAddress",
+                  addressCountry: cause.partner.country,
+                },
+              }
             : undefined,
         }}
       />
-
-      <section className="border-b border-line bg-cream/60">
-        <div className="container-x py-10 sm:py-14">
-          <Breadcrumbs
-            items={[
-              { href: "/causes/", label: "Causes" },
-              { href: `/causes/${cat.slug}/`, label: cat.name },
-              { href: `/cause/${cause.slug}/`, label: cause.name },
-            ]}
-          />
-          <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
-            <div>
-              <Link href={`/causes/${cat.slug}/`} className="eyebrow inline-flex items-center gap-1.5 hover:underline">
-                <CategoryIcon svg={cat.icon} className="h-4 w-4" />
-                {cat.name}
-              </Link>
-              <h1 className="display mt-3 text-balance text-4xl text-ink sm:text-5xl">{cause.name}</h1>
-              <p className="mt-3 inline-flex items-center gap-1.5 font-semibold text-ink-2">
-                <MapPin size={17} className="text-amber-deep" />
-                {country.name}
-              </p>
-              <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2">{cause.shortDesc}</p>
-              <p className="mt-4 max-w-2xl text-sm text-muted">
-                Donate crypto to this {cat.name.toLowerCase()} cause{country.slug !== "global" ? ` in ${country.name}` : ""}.
-                We accept Bitcoin, Ethereum, USDT and six other coins, with no platform fee.
-              </p>
-            </div>
-
-            {/* Stats + CTA */}
-            <div className="card self-start p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Total raised</p>
-              <p className="display mt-1 text-4xl text-ink tabular">{money(cause.totalRaised)}</p>
-              {cause.verifiedOn && (
-                <p className="mt-1 text-sm text-muted">
-                  donated since {longDate(cause.verifiedOn)}, when our team verified this cause’s organization
-                </p>
+      {/* Live: article > .entry-content > .dccp-root. Astra's `.entry-content p {margin-bottom:1.6em}`
+          outranks the single-class dccp-* margins there, so the wrapper is part of the look (D-09). */}
+      <article className="page ast-article-single">
+        <div className="entry-content clear">
+          <div className="dccp-root">
+            <div className="dccp-wrap">
+              <Link className="dccp-back" href="/donate/">
+                ← All causes
+              </Link>{" "}
+              {/* live has whitespace here; the eyebrow is inline-block, so it sits one space to the right */}
+              <div className="dccp-eyebrow">
+                <Link href={`/causes/${cat.slug}/`} style={{ color: "inherit", textDecoration: "none" }}>
+                  {cat.name}
+                </Link>
+              </div>
+              <h1>{cause.name}</h1>
+              <div className="dccp-loc">{country.name}</div>
+              {photo && (
+                // Same file as the homepage card; live serves the 768px WordPress size here.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="dcx-photo" src={photo} alt={cause.name} loading="lazy" />
               )}
-              {cause.yearGoal > 0 && (
-                <>
-                  <GoalBar raised={cause.yearRaised} goal={cause.yearGoal} className="mt-5" />
-                  <div className="mt-2 flex justify-between text-sm">
-                    <span className="text-ink-2">
-                      Raised this year: <strong className="text-ink tabular">{money(cause.yearRaised)}</strong>
+              <p className="dccp-intent">
+                Donate crypto to this {cat.name.toLowerCase()} cause {global ? "working" : "in"} {where}. We accept
+                Bitcoin, Ethereum, USDT and six other coins, with no platform fee.
+              </p>
+              <p className="dccp-desc">{cause.shortDesc}</p>
+              {source && <p className="dccp-source">{source}</p>}
+              <div className="dcx dcx-panel" data-dc-slug={cause.slug}>
+                <div className="dcx-panel-top">
+                  <span className="dcx-panel-label">Total raised</span>
+                  <span className="dcx-live">Live · updated {shortDate(stats.updated)}</span>
+                </div>
+                <div className="dcx-total">
+                  <DcxNum className="dcx-amt" value={cause.totalRaised} money />
+                  {cause.verifiedOn && (
+                    <span className="dcx-since">
+                      donated since {longDate(cause.verifiedOn)}, when our team verified this cause’s organization
                     </span>
-                    <span className="text-muted tabular">Goal {money(cause.yearGoal)}</span>
-                  </div>
-                </>
-              )}
-              <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
-                <div>
-                  <dt className="text-xs text-muted">Donors</dt>
-                  <dd className="mt-0.5 font-bold text-ink tabular">{num(cause.donors)}</dd>
+                  )}
                 </div>
-                <div>
-                  <dt className="text-xs text-muted">Goal reached</dt>
-                  <dd className="mt-0.5 font-bold text-ink tabular">{goalPct}%</dd>
+                <div
+                  className="dcx-track"
+                  role="img"
+                  aria-label={`${money(cause.yearRaised)} of the goal for ${year} (${money(cause.yearGoal)})`}
+                >
+                  <DcxFill pct={goalPct(totals)} />
                 </div>
-                <div>
-                  <dt className="text-xs text-muted">Verified</dt>
-                  <dd className="mt-0.5 font-bold text-ink">{monthYear(cause.verifiedOn) || "—"}</dd>
-                </div>
-              </dl>
-              <Link href={`/donate/?cause=${cause.slug}`} className="btn btn-primary mt-6 w-full py-4 text-base">
-                Support this cause <ArrowRight size={18} />
-              </Link>
-              <p className="mt-3 text-center text-xs text-muted">0% platform fee · tax receipt by email</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="container-x grid gap-12 py-14 lg:grid-cols-[1fr_400px]">
-        <div className="max-w-3xl">
-          <div className="content">
-            {cause.story.map((s) => (
-              <section key={s.heading}>
-                <h2>{s.heading}</h2>
-                {s.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </section>
-            ))}
-            {cause.funds.length > 0 && (
-              <section>
-                <h2>What your gift pays for</h2>
-                <ul className="!list-none !pl-0">
-                  {cause.funds.map((f) => (
-                    <li key={f} className="flex gap-3">
-                      <CheckCircle2 size={20} className="mt-1 shrink-0 text-success" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-
-          <section className="mt-12 rounded-[1.5rem] border border-line bg-cream/60 p-6 sm:p-8" aria-labelledby="how-title">
-            <h2 id="how-title" className="display text-2xl text-ink">
-              How your gift reaches this cause
-            </h2>
-            <ul className="mt-5 space-y-3 text-[0.98rem] leading-relaxed text-ink-2">
-              {[
-                <>You send crypto to DonateCrypto’s verified wallet for the coin you choose. No platform fee is taken; blockchain network fees still apply.</>,
-                <>Your transaction ID ties the gift to this cause. Our team checks it on the blockchain and emails your official receipt once it’s confirmed.</>,
-                <>
-                  We then convert the funds for this cause and send them to{" "}
-                  <strong className="text-ink">{cause.partner?.name ?? "the partner organization"}</strong>, the organization
-                  named here, by bank transfer to its registered bank account, within 24 hours of confirming your donation.
-                </>,
-                <>
-                  Every cause is reviewed before it’s listed —{" "}
-                  <Link href="/how-we-vet-causes/" className="link">
-                    see how we vet causes
-                  </Link>
-                  .
-                </>,
-                <>DonateCrypto is a program of Global Relief Group, a US 501(c)(3) nonprofit, so gifts may be tax-deductible for US donors.</>,
-              ].map((item, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-navy text-[0.65rem] font-bold text-white">
-                    {i + 1}
+                <div className="dcx-yr">
+                  <span>
+                    Raised in {year}: <DcxNum value={cause.yearRaised} money />
                   </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <ShareBox url={url} title={cause.name} />
-        </div>
-
-        <aside className="space-y-6">
-          {cause.partner && (
-            <section className="card p-6" aria-labelledby="partner-title">
-              <p id="partner-title" className="eyebrow">
-                Organization
-              </p>
-              <p className="mt-2 flex items-start gap-2 text-lg font-bold text-ink">
-                <Building2 size={20} className="mt-1 shrink-0 text-amber-deep" />
-                <span>
-                  {cause.partner.name}
-                  {cause.partner.country && <span className="font-normal text-muted"> · {cause.partner.country}</span>}
-                </span>
-              </p>
-              {cause.partner.registrations.length > 0 && (
-                <ul className="mt-3 space-y-1 text-sm text-muted">
-                  {cause.partner.registrations.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              )}
-              {cause.partner.summary && <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-2">{cause.partner.summary}</p>}
-              {cause.partner.details.map((d) => (
-                <p key={d.label} className="mt-4 text-sm leading-relaxed text-ink-2">
-                  <strong className="text-ink">{d.label}:</strong> {d.text}
-                </p>
-              ))}
-              {cause.verifiedOn && (
-                <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-success-bg px-3 py-1.5 text-sm font-semibold text-success">
-                  <BadgeCheck size={16} /> Verified by our team on {longDate(cause.verifiedOn)}
-                </p>
-              )}
-            </section>
-          )}
-
-          {country.slug !== "global" && (
-            <section className="card overflow-hidden" aria-labelledby="country-title">
-              {country.image && (
-                <div className="relative aspect-[16/9]">
-                  <Image src={country.image} alt="" fill sizes="400px" className="object-cover" />
+                  <span>
+                    Goal for {year}: <b>{money(cause.yearGoal)}</b>
+                  </span>
                 </div>
+                <div className="dcx-stats">
+                  <div>
+                    <span>Donors</span>
+                    <DcxNum value={cause.donors} />
+                  </div>
+                  <div>
+                    <span>Goal for {year} reached</span>
+                    <b>{reachedPct(cause.yearRaised, cause.yearGoal)}%</b>
+                  </div>
+                  <div>
+                    <span>Organization verified</span>
+                    <b>{monthYear(cause.verifiedOn) || "—"}</b>
+                  </div>
+                </div>
+                <div className="dccp-actions">
+                  <Link className="dccp-cta" href={`/donate/?cause=${cause.slug}`}>
+                    Support this cause →
+                  </Link>
+                  {/* Live: "Log in to save this cause for later" (donor accounts are phase 2, D-03; D-15). */}
+                  <Link className="dccp-save-login" href="/track/">
+                    Already donated? Track your donation →
+                  </Link>
+                </div>
+              </div>
+              <section className="dccp-story">
+                {cause.story.map((s) => (
+                  <StorySection key={s.heading} heading={s.heading} paragraphs={s.paragraphs} />
+                ))}
+                {cause.funds.length > 0 && (
+                  <>
+                    <h2>What your gift pays for</h2>
+                    <ul className="dccp-funds">
+                      {cause.funds.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+              {cause.partner && (
+                <section className="dccp-partner" aria-labelledby="dccpPartnerTitle">
+                  <p className="dccp-partner-eyebrow" id="dccpPartnerTitle">
+                    Organization
+                  </p>
+                  <p className="dccp-partner-name">
+                    {cause.partner.name} {cause.partner.country && <span>· {cause.partner.country}</span>}
+                  </p>
+                  {cause.partner.registrations.map((r) => (
+                    <p key={r} className="dccp-partner-reg">
+                      {r}
+                    </p>
+                  ))}
+                  {cause.partner.summary && <p className="dccp-partner-how">{cause.partner.summary}</p>}
+                  {cause.partner.details.map((d) => (
+                    <p key={d.label} className="dccp-partner-track">
+                      <strong>{d.label}:</strong> {d.text}
+                    </p>
+                  ))}
+                  {cause.verifiedOn && (
+                    <p className="dccp-partner-foot">
+                      <span className="dccp-partner-verified">
+                        ✓ Verified by our team on {longDate(cause.verifiedOn)}
+                      </span>
+                    </p>
+                  )}
+                </section>
               )}
-              <div className="p-6">
-                <h2 id="country-title" className="text-lg font-bold text-ink">
-                  Giving in {country.name}
-                </h2>
-                {country.summary && <p className="mt-2 text-sm leading-relaxed text-ink-2">{country.summary}</p>}
-                <p className="mt-3 text-sm text-muted">
-                  {countryCauses} causes are listed in {country.name}. {money(country.distributed)} has been distributed to
-                  causes in {country.name} since 2021.
+              <section className="dccp-country" aria-labelledby="dccpCountryTitle">
+                <h2 id="dccpCountryTitle">{global ? "Giving beyond borders" : `Giving in ${where}`}</h2>
+                {country.summary && <p className="dccp-country-sum">{country.summary}</p>}
+                <p className="dccp-country-sub">
+                  {!global &&
+                    `${countryCauses === 1 ? `This is currently the only cause we list in ${where}.` : `${countryCauses} causes are listed in ${where}, each with its own verified organization.`} ${money(country.distributed)} has been distributed to causes in ${where} since 2021.`}
                 </p>
-                {country.guideSlug && (
-                  <Link href={`/donate-by-country/${country.guideSlug}/`} className="link mt-4 inline-flex items-center gap-1.5 text-sm">
-                    {country.guideTitle ?? `Our guide to giving in ${country.name}`} <ArrowRight size={15} />
+                {!global && country.guideSlug && (
+                  <Link className="dccp-guide" href={`/donate-by-country/${country.guideSlug}/`}>
+                    {country.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        width={300}
+                        height={225}
+                        src={country.image}
+                        className="attachment-medium size-medium"
+                        alt=""
+                      />
+                    )}
+                    <span className="dccp-guide-text">
+                      <span className="dccp-guide-label">
+                        Our guide to giving in {where}
+                        {countryCauses > 1 && ` · all ${countryCauses} causes`}
+                      </span>
+                      <span className="dccp-guide-title" lang={guideLang?.lang ?? "en"} dir={guideLang?.dir ?? "ltr"}>
+                        {country.guideTitle}
+                      </span>
+                      <span className="dccp-guide-go">Read the guide and compare causes →</span>
+                    </span>
                   </Link>
                 )}
+              </section>
+              <p className="dccp-hub-link" style={{ margin: "18px 0 0", fontSize: "14.5px" }}>
+                <Link
+                  href={`/causes/${cat.slug}/`}
+                  style={{
+                    color: "var(--dc-link)",
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  See all {cat.name} causes and how we choose them →
+                </Link>
+              </p>
+              <section className="dccp-how" aria-labelledby="dccpHowTitle">
+                <h2 id="dccpHowTitle">How your gift reaches this cause</h2>
+                <ul>
+                  <li>
+                    You send crypto to DonateCrypto’s verified wallet for the coin you choose. No platform fee is taken;
+                    blockchain network fees still apply.
+                  </li>
+                  <li>
+                    Your transaction ID ties the gift to this cause. Our team checks it on the blockchain and emails
+                    your official receipt once it’s confirmed.
+                  </li>
+                  {cause.partner && (
+                    <li>
+                      We then convert the funds for this cause and send them to <strong>{cause.partner.name}</strong>,
+                      the organization named above, by bank transfer to its registered bank account, within 24 hours of
+                      confirming your donation.
+                    </li>
+                  )}
+                  <li>
+                    Every cause is reviewed before it’s listed —{" "}
+                    <Link href="/how-we-vet-causes/">see how we vet causes</Link>.
+                  </li>
+                  <li>
+                    DonateCrypto is a program of Global Relief Group, a US 501(c)(3) nonprofit, so gifts may be
+                    tax-deductible for US donors.
+                  </li>
+                </ul>
+              </section>
+              <div className="dccp-share">
+                <label htmlFor="dccpShareUrl">Share this cause</label>
+                <ShareUrl url={url} />
               </div>
-            </section>
-          )}
-        </aside>
-      </div>
-
-      {related.length > 0 && (
-        <section className="border-t border-line bg-cream/50 py-14">
-          <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="display text-3xl text-ink">More {cat.name} causes</h2>
-              <Link href={`/causes/${cat.slug}/`} className="link inline-flex items-center gap-1.5">
-                See all {cat.name} causes and how we choose them <ArrowRight size={16} />
-              </Link>
             </div>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
-              {related.map((c) => (
-                <li key={c.slug}>
-                  <CauseCard cause={c} category={cat} country={countries.find((x) => x.slug === c.countrySlug)} />
-                </li>
-              ))}
-            </ul>
           </div>
-        </section>
-      )}
+        </div>
+      </article>
+    </>
+  );
+}
+
+function StorySection({ heading, paragraphs }: { heading: string; paragraphs: string[] }) {
+  return (
+    <>
+      <h2>{heading}</h2>
+      {paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
     </>
   );
 }

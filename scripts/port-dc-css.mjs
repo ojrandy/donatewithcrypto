@@ -51,6 +51,8 @@ const files = {
   // Template pages (T-030+): { src, ids } takes the blocks from another saved page.
   // dc-guides-css: causes index, category hubs, guides, guides index, editorial policy (one block, same on all).
   "dcg.css": { src: "_source/css/pages/page-causes.inline.css", ids: ["dc-guides-css"] },
+  // Cause detail (T-031): the dccp-* block. The page's dcx-cards-css is the same block as home's (dcx.css).
+  "dccp.css": { src: "_source/css/cause-sample.inline.css", ids: ["10"] },
 };
 
 // ---------------------------------------------------------------------------------------------

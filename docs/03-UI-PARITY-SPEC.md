@@ -84,7 +84,7 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 | P-21 | Donate flow [T-022] | `/?cause=<slug>` → our `/donate/?cause=` | `/donate/` | `home.html` (`dc-flow` markup) | ✅ 2026-11-30 (browse, amount, address, confirm, success; allowed differences in D-12) |
 | P-22 | Causes index [T-030] | `/causes/` | `/causes/` | `_source/html/pages/page-causes.html` | ✅ 2026-12-01 (1265 + 390: all 1,312 elements identical, doc 15,763/28,279px; filter + jump same as live) |
 | P-23 | Category page ×19 [T-030] | `/causes/<category>/` | same | `_source/html/pages/category-*.html` | ✅ 2026-12-01 (education + veterans element-identical at 1265 + 390; all 19 markup-identical, QA-16) |
-| P-24 | Cause detail ×280 [T-031] | `/cause/?id=<slug>` | `/cause/<slug>/` | `_source/html/causes/*.html`, `cause-sample.html` | ⬜ |
+| P-24 | Cause detail ×280 [T-031] | `/cause/?id=<slug>` | `/cause/<slug>/` | `_source/html/causes/*.html`, `cause-sample.html` | ✅ 2026-12-01 (5 causes in 4 categories, incl. longest story, Global, photo, source line: doc height and every element = live @1440 + 390 except D-15 differences; all 280 markup-identical, QA-16) |
 | P-25 | Donate by country index [T-032] | `/donate-by-country/` | same | `donate-by-country.html` | ⬜ |
 | P-26 | Country post ×79 [T-032] | `/2026/08/20/<slug>/` | `/donate-by-country/<slug>/` | live | ⬜ |
 | P-27 | Impact [T-033] | `/impact/` | same | `impact.html` | ⬜ |
@@ -134,6 +134,8 @@ Do this for every P-row before marking it ✅. Record the result in the tracker 
 4. **Measure, don't eyeball.** Run the probe below in both tabs and diff the output. Any font, size, weight, color, bg, radius or padding mismatch is a bug, and so is a height difference over 4px on a component (over 5% on a section).
 5. **States:** hover nav items and buttons, open dropdowns, open an FAQ item, open the mobile menu, and step through the donate flow. Each must look the same.
 6. Fix, reload and re-probe. Close your tabs when done. Avoid anything that triggers `alert/confirm` dialogs.
+
+**Preferred since T-031: headless probe.** `node scripts/probe.mjs <live-url> <local-url> <selector> 1440 390` renders both URLs in a private headless Chrome at exact widths and diffs every element under the selector (position, size, font, colours, text start). It doesn't touch the user's Chrome, so it works when the extension is flaky or another session shares the tab group. `ROWS=a-b` prints a range; `EVAL='<js>'` evaluates an expression on both pages. Use the extension below for screenshots and interaction states.
 
 **On this machine** (screen 1280×688 at 150% scaling, Chrome zoom 80% saved for `localhost`):
 - Open the local site as **http://127.0.0.1:3000** (zoom is per host, so this gets 100% like the live tab). `allowedDevOrigins` allows it (D-10).

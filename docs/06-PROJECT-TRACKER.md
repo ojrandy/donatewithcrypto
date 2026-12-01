@@ -14,7 +14,7 @@
 | Phase 0: setup | 4 | 4 |
 | Phase 1: design foundation | 4 | 4 |
 | Phase 2: home + donate | 3 | 3 |
-| Phase 3: other templates | 1 | 7 |
+| Phase 3: other templates | 2 | 7 |
 | Phase 4: hardening and QA | 0 | 7 |
 | Phase 5: launch prep | 0 | 3 |
 
@@ -69,8 +69,8 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 
 | ID | Task | Needs | Spec | Acceptance | Status | Note |
 |---|---|---|---|---|---|---|
-| T-030 | Causes index + 19 category pages (explorer filters, search, cards) | T-011 | P-22, P-23 | ✅ at 1440/390; filters work | done | 2026-12-01: live dcg template (`DcgPage`, D-14); index + education + veterans element-identical @1265 + 390, all 20 markup-identical (`check-dcg-parity.mjs`); filter/jump = live; old explorer removed |
-| T-031 | Cause detail ×280 (use `cause-sample.html` + spot-check 3 others) | T-011 | P-24 | ✅ on 3 causes in different categories; donate CTA pre-selects cause | todo | |
+| T-030 | Causes index + 19 category pages (explorer filters, search, cards) | T-011 | P-22, P-23 | ✅ at 1440/390; filters work | done | 2026-12-01: live dcg template (`DcgPage`, D-14); index + education + veterans element-identical @1265 + 390, all 20 markup-identical (`check-parity.mjs dcg`); filter/jump = live; old explorer removed |
+| T-031 | Cause detail ×280 (use `cause-sample.html` + spot-check 3 others) | T-011 | P-24 | ✅ on 3 causes in different categories; donate CTA pre-selects cause | done | 2026-12-01: live `dccp` markup (D-15); 5 causes / 4 categories (longest story, Global, photo, source) element-identical @1440 + 390 via `probe.mjs`; all 280 markup-identical; CTA pre-selects on `/donate/` |
 | T-032 | Donate-by-country index + country post template (incl. non-English + RTL if any) | T-011 | P-25, P-26 | ✅ on an English, a French and a Spanish post | todo | |
 | T-033 | Impact page (stats, yearly history, report PDF link) | T-011 | P-27 | ✅ | todo | |
 | T-034 | Guides index + guide article template | T-011 | P-28, P-29 | ✅ on 3 guides | todo | |

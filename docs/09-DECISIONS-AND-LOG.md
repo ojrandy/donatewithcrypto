@@ -75,9 +75,17 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Two live quirks copied for parity: (1) an Astra page-builder rule overrides `.dcg-wrap{max-width:900px}`, so live dcg pages run full width with 24px gutters; (2) WordPress prints admin-bar.css for every visitor, so `html` has `scroll-padding-top: 32px` (46px ≤782px), which offsets every anchor jump. Both are in `overrides.css`. (2) applies site-wide, homepage included, as on live.
 - Jump pills: live's inline `onclick` is dropped from the imported HTML; `DcgJump` handles `[data-dcg-target]` the same way (smooth `scrollIntoView`). The index filter is `CauseFilter`, which filters the server-rendered list in place like live's script.
 - Category "Donate to this cause" links go to `/donate/?cause=` (live: `/?cause=…#dcStepBrowse`, same mapping as D-06). The old `CausesExplorer` (rebrand) is removed.
-- QA: `node scripts/check-dcg-parity.mjs [prefix]` diffs our `.dcg-wrap` markup against the saved live page (QA-16).
+- QA: `node scripts/check-parity.mjs dcg [prefix]` diffs our `.dcg-wrap` markup against the saved live page (QA-16).
 
-_Add new decisions as `D-15`, `D-16`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-15
+**Cause pages use live's `dccp` markup; a few honest differences; next/font fallback faces off.** (2026-12-01, T-031)
+- `cause/[slug]/page.tsx` renders live's `.dccp-root` inside `article > .entry-content` (live has the wrapper; Astra's `.entry-content p {margin-bottom:1.6em}` sets the intent/description spacing). Styles: `dccp.css` (live `<style id="10">`, via `port-dc-css.mjs`) + the existing `dcx.css` panel (same block as home). The old "More … causes" section is gone (live has none).
+- Data: cause, partner, country, totals from the DB (D-05). Photo (79 causes) = the homepage pool image (`home-top-causes.json`, same files live uses). "Source: …" line (23 causes) = `content/cause-sources.json` (`scripts/import-cause-sources.mjs`). Guide-title `lang`/`dir` = the guide post's tag from `home-countries.json` (`pt-PT`, `sw`, `fa`…). Live's wording rules are copied: "the" before 6 country names, Global = "working worldwide" / "Giving beyond borders" with no guide, one-cause countries say "This is currently the only cause we list in X" and drop "· all N causes", goal-reached % has one decimal.
+- **Allowed differences:** (1) "Log in to save this cause for later" → "Already donated? Track your donation →" to `/track/`, same slot and style (D-03, Q-01); (2) "Live · updated" shows when the totals last changed (`settings.site_stats.updated`), not today's date as live does; (3) no polling of a live-totals endpoint (count-up and bar fill on view are copied: `cause-client.tsx`); (4) back link and CTA go to `/donate/` (D-06); share box shows the canonical `/cause/<slug>/` URL.
+- **`adjustFontFallback: false` for Petrona and Karla** (`app/layout.tsx`). next/font's size-adjusted fallback faces were rendering glyphs the Latin subsets lack (Persian, Arabic, Amharic…) 6–7% wider than live, which falls back to plain `serif`/`sans-serif` (Afghanistan guide title 380px vs 360px). Turbopack caches font options: restart `npm run dev` to see it.
+- QA tools: `scripts/check-parity.mjs` (was `check-dcg-parity.mjs`; sets `dcg`, `cause`) and `scripts/probe.mjs` (headless geometry diff at exact widths, doc 03 §Comparison method).
+
+_Add new decisions as `D-16`, `D-17`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

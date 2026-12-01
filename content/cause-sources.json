@@ -1,0 +1,28 @@
+{
+  "note": "Source lines shown under a cause's description (live .dccp-source). Copied from the live site.",
+  "sources": {
+    "community-reading-rooms-project": "Source: UN Women — Sectoral brief on gender, education and literacy in South Sudan, citing UNESCO (2018 data; published 2025)",
+    "elder-poverty-relief-trust": "Source: OECD — Pensions at a Glance 2025 (as reported by The Korea Times, 2026)",
+    "emergency-shelter-meals-fund": "Source: Fondation pour le logement des défavorisés — annual report on housing exclusion (2025/2026)",
+    "girls-literacy-bridge-program": "Source: World Bank (UNESCO UIS data) — Literacy rate, adult total, Chad (2022), via FRED",
+    "girls-stem-access-fund": "Source: UNICEF Nigeria, World Children's Day 2025 briefing, reported by allAfrica (Nov 2025)",
+    "homeless-support-network": "Source: German Federal Government — Second Homelessness Report (Wohnungslosenbericht), reported by BAGW (2025)",
+    "interfaith-emergency-relief-coalition": "Source: Giving USA Foundation — Giving USA 2026 (2026)",
+    "island-tuberculosis-access-fund": "Source: WHO — Global Tuberculosis Report 2025 (2024 data), as reported by Scroll.in",
+    "malaria-bed-net-distribution": "Source: WHO EMRO — Malaria epidemiological situation in the Eastern Mediterranean Region (2024 data)",
+    "maternal-mortality-reduction-fund": "Source: WHO/UNICEF/UNFPA/World Bank/UNDESA — Trends in maternal mortality 2000 to 2023 (2025), via UNICEF Data",
+    "nhs-waiting-list-relief-fund": "Source: NHS England — RTT statistical press notice, June 2026 data (Aug 2026)",
+    "opioid-overdose-prevention-fund": "Source: CDC NCHS — FastStats: Drug Overdoses (2024 data, updated 2026)",
+    "rough-sleeper-winter-shelter-fund": "Source: Shelter — At least 382,000 people are homeless in England today (2025)",
+    "rough-sleeping-outreach-fund": "Source: MHCLG — Rough sleeping snapshot in England: autumn 2025 (2026); Shelter — At least 382,000 people are homeless in England today (2025)",
+    "rural-girls-schooling-fund": "Source: World Bank (UNESCO UIS data) — Literacy rate, adult total, Mali (2024), via FRED",
+    "specialist-care-access-fund": "Source: Fraser Institute — Waiting Your Turn: Wait Times for Health Care in Canada, 2025",
+    "tb-treatment-access-fund": "Source: WHO — Global Tuberculosis Report 2025 (2024 data), as reported by Scroll.in",
+    "urban-poverty-fund": "Source: Statistics South Africa — Quarterly Labour Force Survey Q2 2026 (2026)",
+    "veteran-ptsd-treatment-fund": "Source: Journal of Clinical Psychiatry — National Trends in PTSD Among US Military Veterans: 2025–2026 National Health and Resilience in Veterans Study (2026)",
+    "youth-employment-bridge-fund": "Source: Eurostat — euro area/EU unemployment release, June 2026 (2026)",
+    "youth-employment-bridge-program": "Source: ILO — Y-NEET Tunisia (2025)",
+    "youth-employment-support-fund": "Source: OECD — Unemployment rates, updated September 2026 (2026); Statistics Finland via The Star (2026)",
+    "youth-mental-health-waiting-list-fund": "Source: Royal College of Psychiatrists — Half a million children on mental health waiting lists in England (Feb 2026)"
+  }
+}
