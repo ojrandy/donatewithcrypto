@@ -35,7 +35,7 @@ export type Coin = typeof schema.coins.$inferSelect;
 /** Lightweight cause shape used for lists, search and the donation picker. */
 export type CauseSummary = Pick<
   Cause,
-  "slug" | "name" | "shortDesc" | "categorySlug" | "countrySlug" | "totalRaised" | "donors" | "yearRaised" | "yearGoal"
+  "slug" | "name" | "shortDesc" | "categorySlug" | "countrySlug" | "totalRaised" | "donors" | "yearRaised" | "yearGoal" | "verifiedOn"
 > & { partnerName: string | null };
 
 export async function getCategories(): Promise<Category[]> {
@@ -70,6 +70,7 @@ export async function getCauseSummaries(): Promise<CauseSummary[]> {
       donors: schema.causes.donors,
       yearRaised: schema.causes.yearRaised,
       yearGoal: schema.causes.yearGoal,
+      verifiedOn: schema.causes.verifiedOn,
       partner: schema.causes.partner,
     })
     .from(schema.causes)

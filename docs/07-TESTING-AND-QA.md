@@ -53,6 +53,7 @@ Run them in the browser (Claude-in-Chrome) against `http://localhost:3000`. Use 
 | QA-13 | Interactive states | Nav hover, dropdowns, mobile menu, FAQ open, buttons hover/focus, donate steps, form errors |
 | QA-14 | Home document height within 5% of live (~15,150px @1440) | `document.body.scrollHeight` in both tabs |
 | QA-15 | Fonts load with no FOUT or layout shift; no Fraunces left | DevTools / probe `fontFamily` |
+| QA-16 | dcg template pages (causes index, 19 categories; guides in T-034): rendered `.dcg-wrap` markup equals the saved live page | `node scripts/check-dcg-parity.mjs` (default `category- page-causes`; pass `guide-` etc.) exits 0. Needs `npm run dev`. Pixel-check at least 3 pages in the browser too (D-14) |
 
 ## Content & SEO
 

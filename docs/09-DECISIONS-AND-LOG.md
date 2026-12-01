@@ -67,7 +67,17 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - The footer's `<details>` were closed by `FooterClient` after hydration, so at ≤780px the footer was ~2,900px taller for ~1s. An inline script right after the accordions (as live) now closes them during parse; `suppressHydrationWarning` on the four `<details>`.
 - Check note: the user's Chrome has **80% zoom saved for `localhost`**, which makes everything look smaller than live. Compare at 100% (Ctrl+0) or on `127.0.0.1` (D-10).
 
-_Add new decisions as `D-14`, `D-09`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-14
+**The "dcg" template pages are rebuilt from live's original markup; WP layout CSS and two live quirks are copied.** (2026-12-01, T-030)
+- The causes index, the 19 category hubs, the 32 guides, the guides index and editorial policy share one live template (`.dcg-root`, `<style id="dc-guides-css">`). The WP export has only each body, with classes our old import rewrote, and the frame (eyebrow, h1, lede, "Last updated", stats, "Keep reading", CTA) comes from a plugin. `scripts/import-dcg.mjs` saves each live page to `_source/html/pages/<kind>-<slug>.html` (delete a file to refresh) and writes a `dcg` field (frame + body with original classes, links mapped to our routes) into its `content/pages/*.json`. The old `html` field stays for anything else that reads it.
+- `src/components/dcg/dcg-page.tsx` renders the frame. Lists live builds from its own data come from the DB: `<!--dcg:causes-->` in the body marks where `CauseIndex` (index) or `CategoryCauseCards` (category) goes. Stats are DB counts (D-05); category "Countries" leaves out the `global` pseudo-country, as live does. Order is live's: categories by `sort`, causes by country name then cause name. The body around the list sits in `display:contents` parts; `dcg-parts.css` (loaded before `dcg.css`) gives their children live's `.dcg-body > *` margins at the same specificity.
+- CSS ported with `port-dc-css.mjs`: `dcg.css` (verbatim) and `wp-layout.css` (WP core `.is-layout-*` rules from global-styles, used by `wp-block-group`/`details` in the bodies, loaded after `astra.css`). Also copied: block-library's `.has-fixed-layout td/th {word-break:break-word}` (sets table column widths).
+- Two live quirks copied for parity: (1) an Astra page-builder rule overrides `.dcg-wrap{max-width:900px}`, so live dcg pages run full width with 24px gutters; (2) WordPress prints admin-bar.css for every visitor, so `html` has `scroll-padding-top: 32px` (46px ≤782px), which offsets every anchor jump. Both are in `overrides.css`. (2) applies site-wide, homepage included, as on live.
+- Jump pills: live's inline `onclick` is dropped from the imported HTML; `DcgJump` handles `[data-dcg-target]` the same way (smooth `scrollIntoView`). The index filter is `CauseFilter`, which filters the server-rendered list in place like live's script.
+- Category "Donate to this cause" links go to `/donate/?cause=` (live: `/?cause=…#dcStepBrowse`, same mapping as D-06). The old `CausesExplorer` (rebrand) is removed.
+- QA: `node scripts/check-dcg-parity.mjs [prefix]` diffs our `.dcg-wrap` markup against the saved live page (QA-16).
+
+_Add new decisions as `D-15`, `D-16`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

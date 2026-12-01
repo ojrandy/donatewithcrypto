@@ -3,11 +3,16 @@
  * pixel for pixel. Writes _source/css/<page>.inline.css (inline <style> blocks) and lists the
  * external stylesheets each page loaded. Run: node scripts/extract-source-css.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { load } from "cheerio";
 
 mkdirSync("_source/css", { recursive: true });
-for (const p of ["home", "impact", "donate-by-country", "cause-sample"]) {
+// Template pages saved by scripts/import-dcg.mjs live in _source/html/pages/ → _source/css/pages/.
+mkdirSync("_source/css/pages", { recursive: true });
+const extra = existsSync("_source/html/pages")
+  ? readdirSync("_source/html/pages").filter((f) => f.endsWith(".html")).map((f) => `pages/${f.slice(0, -5)}`)
+  : [];
+for (const p of ["home", "impact", "donate-by-country", "cause-sample", ...extra]) {
   const file = `_source/html/${p}.html`;
   if (!existsSync(file)) continue;
   const $ = load(readFileSync(file, "utf8"));

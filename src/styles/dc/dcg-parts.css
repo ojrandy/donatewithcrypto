@@ -1,0 +1,22 @@
+/* Rules live has before dc-guides-css that dcg pages need. Import this file before dcg.css.
+   1) T-030 (D-14): DcgPage splits the imported .dcg-body HTML around a DB-rendered list into
+   display:contents parts, so the layout is the same as live's flat .dcg-body. Live's
+   `.dcg-body>*{margin-top:0;margin-bottom:16px}` must still reach the parts' children, at the same
+   specificity (0,1,0) and *before* dcg.css, so live's later single-class rules (.dcg-jump, .dcg-cards,
+   .dcg-cc…) keep winning. Import this file before dcg.css. */
+.dcg-part,
+.dcg-after {
+  display: contents;
+}
+.dcg-body :where(.dcg-part) > * {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* WordPress block-library (wp-block-library-css, loaded before dc-guides-css live): the only rule of
+   it that still shows through dcg.css on these pages. It sets table column widths on desktop; at
+   ≤720px dcg.css resets it to `normal` (same specificity, later), as live. */
+.wp-block-table .has-fixed-layout td,
+.wp-block-table .has-fixed-layout th {
+  word-break: break-word;
+}

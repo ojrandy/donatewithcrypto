@@ -82,8 +82,8 @@ Status values: ⬜ not started · 🟨 in progress · ✅ matches at 1440 + 390 
 |---|---|---|---|---|---|
 | P-20 | **Home** [T-020, T-021] | `/` | `/` | `_source/html/home.html` | ✅ 2026-11-30 (1280 + 390: every section y/height and 60+ probed elements identical) |
 | P-21 | Donate flow [T-022] | `/?cause=<slug>` → our `/donate/?cause=` | `/donate/` | `home.html` (`dc-flow` markup) | ✅ 2026-11-30 (browse, amount, address, confirm, success; allowed differences in D-12) |
-| P-22 | Causes index [T-030] | `/causes/` | `/causes/` | live | ⬜ |
-| P-23 | Category page ×19 [T-030] | `/causes/<category>/` | same | `content/pages/category-*.json` + live | ⬜ |
+| P-22 | Causes index [T-030] | `/causes/` | `/causes/` | `_source/html/pages/page-causes.html` | ✅ 2026-12-01 (1265 + 390: all 1,312 elements identical, doc 15,763/28,279px; filter + jump same as live) |
+| P-23 | Category page ×19 [T-030] | `/causes/<category>/` | same | `_source/html/pages/category-*.html` | ✅ 2026-12-01 (education + veterans element-identical at 1265 + 390; all 19 markup-identical, QA-16) |
 | P-24 | Cause detail ×280 [T-031] | `/cause/?id=<slug>` | `/cause/<slug>/` | `_source/html/causes/*.html`, `cause-sample.html` | ⬜ |
 | P-25 | Donate by country index [T-032] | `/donate-by-country/` | same | `donate-by-country.html` | ⬜ |
 | P-26 | Country post ×79 [T-032] | `/2026/08/20/<slug>/` | `/donate-by-country/<slug>/` | live | ⬜ |

@@ -15,5 +15,30 @@
   },
   "modified": "2026-10-08T17:11:18Z",
   "faq": [],
-  "html": "<p>Each cause below is a specific piece of work, such as rebuilding wells, funding teachers or running a shelter, carried out by a named partner organization. Open any cause to see what it funds, the partner’s registration and track record, and when our team last verified it. Our <a href=\"/how-we-vet-causes/\">vetting checks</a> explain what “verified” means.</p>\n<p>Prefer to browse by country? Our <a href=\"/donate-by-country/\">country giving guides</a> cover all 79 countries in each country’s main language. Ready to give? <a href=\"/guides/how-to-donate-crypto/\">Here’s how donating crypto works</a>.</p>\n<div id=\"dcgCauses\"><p id=\"dcgCauseCount\">280 causes</p><p id=\"dcgCauseNone\">No causes match that search. Try a country name or a broader word.</p></div>"
+  "html": "<p>Each cause below is a specific piece of work, such as rebuilding wells, funding teachers or running a shelter, carried out by a named partner organization. Open any cause to see what it funds, the partner’s registration and track record, and when our team last verified it. Our <a href=\"/how-we-vet-causes/\">vetting checks</a> explain what “verified” means.</p>\n<p>Prefer to browse by country? Our <a href=\"/donate-by-country/\">country giving guides</a> cover all 79 countries in each country’s main language. Ready to give? <a href=\"/guides/how-to-donate-crypto/\">Here’s how donating crypto works</a>.</p>\n<div id=\"dcgCauses\"><p id=\"dcgCauseCount\">280 causes</p><p id=\"dcgCauseNone\">No causes match that search. Try a country name or a broader word.</p></div>",
+  "dcg": {
+    "eyebrow": "Causes",
+    "title": "Every Cause You Can Support With Crypto",
+    "lede": "Every cause listed on DonateCrypto, grouped by category, with the country it works in and the partner organization that carries it out. Each one has been reviewed by our team before being listed.",
+    "updated": {
+      "iso": "2026-10-08",
+      "text": "October 8, 2026"
+    },
+    "stats": [
+      {
+        "num": "280",
+        "label": "Verified causes"
+      },
+      {
+        "num": "79",
+        "label": "Countries"
+      },
+      {
+        "num": "19",
+        "label": "Categories"
+      }
+    ],
+    "body": "\n<p class=\"wp-block-paragraph\">Each cause below is a specific piece of work, such as rebuilding wells, funding teachers or running a shelter, carried out by a named partner organization. Open any cause to see what it funds, the partner’s registration and track record, and when our team last verified it. Our <a href=\"/how-we-vet-causes/\">vetting checks</a> explain what “verified” means.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Prefer to browse by country? Our <a href=\"/donate-by-country/\">country giving guides</a> cover all 79 countries in each country’s main language. Ready to give? <a href=\"/guides/how-to-donate-crypto/\">Here’s how donating crypto works</a>.</p>\n\n\n<!--dcg:causes-->\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+    "after": "<div class=\"dcg-note\"><h2>Keep reading</h2><div class=\"dcg-pills\"><a href=\"/guides/how-to-donate-crypto/\">How to Donate Crypto to Charity: A Step-by-Step Guide</a><a href=\"/guides/\">All guides</a></div></div><div class=\"dcg-cta\"><a href=\"/donate/\">Browse causes to support →</a></div><div class=\"dcg-report\"><a href=\"/contact/\">Still have a question? Contact us →</a></div>"
+  }
 }

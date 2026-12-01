@@ -13,12 +13,12 @@ const src = fs.readFileSync(path.join(root, "_source/css/home.inline.css"), "utf
 const outDir = path.join(root, "src/styles/dc");
 fs.mkdirSync(outDir, { recursive: true });
 
-function block(id) {
-  const start = src.indexOf(`<style id="${id}">`);
+function block(id, from = src) {
+  const start = from.indexOf(`<style id="${id}">`);
   if (start < 0) throw new Error(`style block ${id} not found`);
-  const bodyStart = src.indexOf("\n", start) + 1;
-  const next = src.indexOf("/* ---- <style id=", bodyStart);
-  return src.slice(bodyStart, next < 0 ? undefined : next);
+  const bodyStart = from.indexOf("\n", start) + 1;
+  const next = from.indexOf("/* ---- <style id=", bodyStart);
+  return from.slice(bodyStart, next < 0 ? undefined : next);
 }
 
 const fonts = [
@@ -48,6 +48,9 @@ const files = {
   "home.css": ["10"],
   "dccc.css": ["11"],
   "footer.css": ["12"],
+  // Template pages (T-030+): { src, ids } takes the blocks from another saved page.
+  // dc-guides-css: causes index, category hubs, guides, guides index, editorial policy (one block, same on all).
+  "dcg.css": { src: "_source/css/pages/page-causes.inline.css", ids: ["dc-guides-css"] },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -115,10 +118,31 @@ function astra(css) {
   console.log("astra.css", out.length);
 }
 
-for (const [file, ids] of Object.entries(files)) {
+for (const [file, spec] of Object.entries(files)) {
   const name = file.replace(".css", "");
-  const body = ids.map((id) => transform(block(id), name)).join("\n");
-  const header = `/* Ported verbatim from the live site (_source/css/home.inline.css, <style id="${ids.join(", ")}">) by scripts/port-dc-css.mjs.\n   Don't hand-edit rules that exist live; put parity fixes in src/styles/dc/overrides.css. */\n`;
+  const { src: from = "_source/css/home.inline.css", ids } = Array.isArray(spec) ? { ids: spec } : spec;
+  const text = fs.readFileSync(path.join(root, from), "utf8");
+  const body = ids.map((id) => transform(block(id, text), name)).join("\n");
+  const header = `/* Ported verbatim from the live site (${from}, <style id="${ids.join(", ")}">) by scripts/port-dc-css.mjs.\n   Don't hand-edit rules that exist live; put parity fixes in src/styles/dc/overrides.css. */\n`;
   fs.writeFileSync(path.join(outDir, file), header + body);
   console.log(file, body.length);
+}
+
+// ---------------------------------------------------------------------------------------------
+// wp-layout.css (T-030, D-14): WordPress core block-layout rules from global-styles-inline-css
+// (.is-layout-flow / -constrained / -flex / -grid and the block-gap spacing). They're class rules, so
+// astra.css skips them, but imported page bodies (dcg template) use wp-block-group/details with these
+// classes. Copied verbatim and unscoped (nothing else uses these classes); load right after astra.css.
+{
+  const g = block("global-styles-inline-css");
+  const keep = [];
+  postcss.parse(g).walkRules((r) => {
+    if (r.parent.type !== "root") return;
+    if (/is-layout-/.test(r.selector)) keep.push(r.toString());
+  });
+  fs.writeFileSync(
+    path.join(outDir, "wp-layout.css"),
+    `/* WordPress block-layout rules from live <style id="global-styles-inline-css">, by scripts/port-dc-css.mjs. Don't hand-edit. */\n${keep.join("\n")}\n`,
+  );
+  console.log("wp-layout.css", keep.length, "rules");
 }

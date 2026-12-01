@@ -15,6 +15,21 @@ export type ContentPage = {
   modified: string;
   faq: { q: string; a: string }[];
   html: string;
+  /** Live "dcg" template frame + body with its original markup (scripts/import-dcg.mjs, D-14). */
+  dcg?: DcgContent;
+};
+export type DcgContent = {
+  eyebrow: string;
+  title: string;
+  /** HTML */
+  lede: string;
+  updated: { iso: string; text: string };
+  /** Live snapshot; pages backed by the DB pass their own numbers instead (D-05). */
+  stats: { num: string; label: string }[];
+  /** HTML of .dcg-body. `<!--dcg:causes-->` marks where a DB-rendered cause list goes. */
+  body: string;
+  /** HTML after .dcg-body: Keep reading, CTA, contact link. */
+  after: string;
 };
 export type CountryPost = Omit<ContentPage, "kind"> & {
   oldPath: string;
@@ -47,7 +62,7 @@ export async function listPages(kind: ContentPage["kind"]) {
   cacheLife("max");
   const files = (await fs.readdir(path.join(DIR, "pages"))).filter((f) => f.startsWith(`${kind}-`));
   const pages = await Promise.all(files.map((f) => readJson<ContentPage>(`pages/${f}`)));
-  return pages.filter((p): p is ContentPage => !!p).map(({ html: _html, faq: _faq, ...rest }) => rest);
+  return pages.filter((p): p is ContentPage => !!p).map(({ html: _html, faq: _faq, dcg: _dcg, ...rest }) => rest);
 }
 
 export async function getPost(slug: string) {

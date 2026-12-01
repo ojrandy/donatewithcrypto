@@ -25,3 +25,23 @@
   .dc-reach-ringfx { animation: dc-reach-breathe 2.8s ease-in-out infinite; }
 }
 .dc-reach-map[data-paused] .dc-reach-halo, .dc-reach-map[data-paused] .dc-reach-ringfx { animation-play-state: paused; }
+
+/* dcg template (T-030, D-14). Live's Astra page-builder rule
+   `.ast-page-builder-template .entry-content[data-ast-blocks-layout] > :not(.wp-block-group)… > *`
+   sets max-width:none on .dcg-wrap and beats its own `max-width:900px`, so live dcg pages run full
+   width with 24px (18px ≤480px) gutters. Reproduce that look. */
+.dc-guide-page .entry-content > .dcg-root > .dcg-wrap {
+  max-width: none;
+}
+
+/* WordPress prints admin-bar.css on every live page, logged in or not (T-030, D-14). Its
+   `html{scroll-padding-top:var(--wp-admin--admin-bar--height)}` (32px, 46px ≤782px) offsets every
+   anchor jump and scrollIntoView. Only that one effect is visible to visitors, so only it is copied. */
+html:has(.dch-root) {
+  scroll-padding-top: 32px;
+}
+@media screen and (max-width: 782px) {
+  html:has(.dch-root) {
+    scroll-padding-top: 46px;
+  }
+}
