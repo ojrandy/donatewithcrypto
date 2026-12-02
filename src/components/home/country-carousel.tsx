@@ -66,7 +66,7 @@ export function CountryCarousel({ cards }: { cards: HomeCountryCard[] }) {
                     <span className="dccc-logo">
                       {/* eslint-disable-next-line @next/next/no-img-element -- 20px brand mark, as live */}
                       <img src="/brand/dc-mini-logo.webp" alt="" width={20} height={20} />
-                      DonateCrypto
+                      DonatewithCrypto
                     </span>
                     <span className="dccc-name">
                       {c.flag && (

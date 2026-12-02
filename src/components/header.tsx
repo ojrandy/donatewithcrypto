@@ -1,7 +1,7 @@
 "use client";
 
 // Live header (P-01) + phone menu (P-02): markup and class names copied from header.dch-root on
-// donatecrypto.co; styles in src/styles/dc/header.css. Behavior mirrors the live inline script:
+// donatecrypto.co (old live site); styles in src/styles/dc/header.css. Behavior mirrors the live inline script:
 // click/tap toggles a dropdown, Escape or a click elsewhere closes it, hover opens on desktop (CSS).
 import Image from "next/image";
 import Link from "next/link";
@@ -106,7 +106,7 @@ export function Header() {
       <div className="dch-wrap">
         <Link href="/" className="dch-brand">
           <div className="dch-brand-row">
-            <Image src="/brand/dc-logo-header.webp" alt="DonateCrypto" className="dch-brand-logo" width={192} height={46} priority unoptimized />
+            <Image src="/brand/dc-logo-header.webp" alt="DonatewithCrypto" className="dch-brand-logo" width={192} height={46} priority unoptimized />
           </div>
           <span className="dch-brand-tagline">Where cryptocurrency meets compassion</span>
         </Link>

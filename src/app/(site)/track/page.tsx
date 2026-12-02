@@ -13,7 +13,7 @@ import { dateTime, money2 } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Track a Donation",
-  description: "Check the status of your crypto donation with your DonateCrypto reference or transaction ID.",
+  description: "Check the status of your crypto donation with your DonatewithCrypto reference or transaction ID.",
   alternates: { canonical: "/track/" },
   robots: { index: true, follow: true },
 };

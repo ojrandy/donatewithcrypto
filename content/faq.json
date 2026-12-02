@@ -98,7 +98,7 @@
         "a": "<p>Apply through our <a href=\"/for-nonprofits/\">For Nonprofits</a> page — it walks you through eligibility and what we need to verify your organization. Most applications are reviewed within two to three weeks.</p>"
       },
       {
-        "q": "Do causes receive crypto directly, or does DonateCrypto convert it first?",
+        "q": "Do causes receive crypto directly, or does DonatewithCrypto convert it first?",
         "a": "<p>Gifts are received in crypto into Global Relief Group's own verified wallets, managed by our team — causes don't receive crypto directly and don't need wallets of their own. Within 24 hours of a donation being confirmed, we convert it and send it by bank transfer to the registered bank account of the partner organization behind the cause you chose. Only blockchain network fees apply.</p>"
       }
     ]
@@ -127,18 +127,18 @@
   },
   {
     "id": "about",
-    "title": "About DonateCrypto",
+    "title": "About DonatewithCrypto",
     "items": [
       {
-        "q": "Is DonateCrypto a registered nonprofit?",
-        "a": "<p>DonateCrypto is a program of Global Relief Group, a registered 501(c)(3) nonprofit organization (EIN 27-3281810). Read more on our <a href=\"/about/\">About</a> page.</p>"
+        "q": "Is DonatewithCrypto a registered nonprofit?",
+        "a": "<p>DonatewithCrypto is a program of Global Relief Group, a registered 501(c)(3) nonprofit organization (EIN 27-3281810). Read more on our <a href=\"/about/\">About</a> page.</p>"
       },
       {
-        "q": "How long has DonateCrypto been around?",
-        "a": "<p>Global Relief Group was founded in 1999 by Dr. Chris Hultberg. DonateCrypto, its dedicated crypto-giving program, began fundraising in March 2021.</p>"
+        "q": "How long has DonatewithCrypto been around?",
+        "a": "<p>Global Relief Group was founded in 1999 by Dr. Chris Hultberg. DonatewithCrypto, its dedicated crypto-giving program, began fundraising in March 2021.</p>"
       },
       {
-        "q": "How much has been distributed through DonateCrypto?",
+        "q": "How much has been distributed through DonatewithCrypto?",
         "a": "<p>Global Relief Group has distributed $25M+ since 2021 across the causes and categories listed on our <a href=\"/about/\">About</a> page.</p>"
       },
       {

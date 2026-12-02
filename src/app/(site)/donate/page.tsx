@@ -39,7 +39,7 @@ export default async function DonatePage({ searchParams }: PageProps<"/donate">)
               <div className="dc-hero-stats">
                 <div>
                   <div className="dc-stat-num">{moneyShort(stats.totalDonated)}</div>
-                  <div className="dc-stat-label">Donated through DonateCrypto since {stats.sinceYear}</div>
+                  <div className="dc-stat-label">Donated through DonatewithCrypto since {stats.sinceYear}</div>
                 </div>
                 <div>
                   <div className="dc-stat-num">{stats.causes}</div>

@@ -20,7 +20,7 @@ import { JsonLd } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   return liveMetadata("/", {
-    title: { absolute: "Donate Crypto to Charity: Bitcoin, ETH & USDT - DonateCrypto" },
+    title: { absolute: "Donate Crypto to Charity: Bitcoin, ETH & USDT - DonatewithCrypto" },
     alternates: { canonical: "/" },
   });
 }
@@ -119,8 +119,8 @@ export default async function HomePage() {
             {/* 1 · banner + floating coins */}
             <div className="dc-hero-banner-wrap">
               <Image
-                src="/brand/donatecrypto-bigger-text-scaled.png"
-                alt="DonateCrypto — Where crypto meets compassion. Donate cryptocurrency directly to vetted causes worldwide."
+                src="/brand/donatewithcrypto-hero.png"
+                alt="DonatewithCrypto — Where crypto meets compassion. Donate cryptocurrency directly to vetted causes worldwide."
                 width={2650}
                 height={2170}
                 className="dc-hero-banner"
@@ -143,7 +143,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Live: "Have a DonateCrypto account?" bar. Accounts are phase 2 (D-03), so per Q-01 it points to /track/. */}
+            {/* Live: "Have a DonatewithCrypto account?" bar. Accounts are phase 2 (D-03), so per Q-01 it points to /track/. */}
             <div className="dc-welcome-bar dc-loggedout-bar" id="dcLoggedOutBar">
               <div className="dc-wrap dc-welcome-bar-inner">
                 <div className="dc-welcome-user">
@@ -178,7 +178,7 @@ export default async function HomePage() {
                 <div className="dc-hero-stats">
                   <div>
                     <div className="dc-stat-num">{moneyShort(stats.totalDonated)}</div>
-                    <div className="dc-stat-label">Donated through DonateCrypto since {stats.sinceYear}</div>
+                    <div className="dc-stat-label">Donated through DonatewithCrypto since {stats.sinceYear}</div>
                   </div>
                   <div>
                     <div className="dc-stat-num" id="dcStatCauses">
@@ -225,7 +225,7 @@ export default async function HomePage() {
                     <div className="dc-reach-eyebrow">Global reach</div>
                     <h2 id="dcReachTitle">Crypto from anywhere. Causes everywhere.</h2>
                     <p className="dc-reach-sub">
-                      Every glowing point is a country with causes on DonateCrypto — bigger points have more. Tap one to see its
+                      Every glowing point is a country with causes on DonatewithCrypto — bigger points have more. Tap one to see its
                       causes.
                     </p>
                   </div>
@@ -474,7 +474,7 @@ export default async function HomePage() {
                 <div className="dc-photo-frame dc-photo-bleed">
                   <Image
                     src="/brand/kids-community.jpg"
-                    alt="A group of diverse children laughing together outdoors, representing the communities behind DonateCrypto's causes"
+                    alt="A group of diverse children laughing together outdoors, representing the communities behind DonatewithCrypto's causes"
                     width={1000}
                     height={750}
                     sizes="(max-width: 880px) 100vw, 560px"
@@ -557,7 +557,7 @@ export default async function HomePage() {
                   <p>
                     Beyond the causes listed above, these established organizations work globally across health, crisis response,
                     and humanitarian aid — a resource if you want to explore other ways to help. These organizations are
-                    independent of DonateCrypto and are listed for information only.
+                    independent of DonatewithCrypto and are listed for information only.
                   </p>
                 </div>
                 <div className="dc-org-grid dc-reveal-stagger" id="dcOrgGrid">
@@ -575,7 +575,7 @@ export default async function HomePage() {
             {/* 14 · for nonprofits */}
             <section className="dc-section">
               <div className="dc-close dc-reveal">
-                <h2>Run a nonprofit or verified cause? Get listed on DonateCrypto.</h2>
+                <h2>Run a nonprofit or verified cause? Get listed on DonatewithCrypto.</h2>
                 <p style={{ color: "#fff", opacity: 0.9, maxWidth: "52ch", margin: "12px auto 0", fontSize: 15 }}>
                   No 501(c)(3)-only restriction — causes worldwide are welcome. 0% platform fee, no crypto experience needed on
                   your end.

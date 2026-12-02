@@ -87,7 +87,7 @@ export default async function ImpactPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Report",
-          name: "DonateCrypto Impact & Annual Report",
+          name: "DonatewithCrypto Impact & Annual Report",
           url: `${site.url}/impact/`,
           publisher: { "@id": `${site.url}/#organization` },
           dateModified: stats.updated,
@@ -100,7 +100,7 @@ export default async function ImpactPage() {
               <div className="dci-eyebrow">Impact &amp; Annual Report</div>
               <h1>Where your crypto donations went</h1>
               <p className="dci-lede">
-                Every dollar donated through DonateCrypto since crypto fundraising began in {stats.sinceYear}, by year, by cause
+                Every dollar donated through DonatewithCrypto since crypto fundraising began in {stats.sinceYear}, by year, by cause
                 category, by country and by cause. The figures update as donations are confirmed, and match the totals shown on
                 each cause page.
               </p>
@@ -132,7 +132,7 @@ export default async function ImpactPage() {
                 <div className="dci-eff" style={{ marginTop: 10 }}>
                   <div className="dci-eff-num">{stats.feePercent}%</div>
                   <div className="dci-eff-text">
-                    DonateCrypto takes no platform fee. The only cost is the blockchain network fee charged when crypto is sent,
+                    DonatewithCrypto takes no platform fee. The only cost is the blockchain network fee charged when crypto is sent,
                     which we don&apos;t control and don&apos;t profit from.
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export default async function ImpactPage() {
 
               <div className="dci-section">
                 <h2>Looking ahead</h2>
-                <p className="dci-sub">Where DonateCrypto and Global Relief Group are putting effort next.</p>
+                <p className="dci-sub">Where DonatewithCrypto and Global Relief Group are putting effort next.</p>
                 <div className="dci-ahead">
                   <div className="dci-box">
                     <h3>More causes vetted</h3>
@@ -309,7 +309,7 @@ export default async function ImpactPage() {
                 <Link href="/donate/">Browse causes</Link>
                 <Link href="/donate-by-country/">Donate by country</Link>
                 <Link href="/how-we-vet-causes/">How we vet causes</Link>
-                <Link href="/about/">About DonateCrypto</Link>
+                <Link href="/about/">About DonatewithCrypto</Link>
               </div>
             </div>
           </div>

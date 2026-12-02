@@ -7,7 +7,7 @@ const orgLd = {
   "@type": ["Organization", "NGO"],
   "@id": `${site.url}/#organization`,
   name: site.name,
-  alternateName: [site.org.legalName, "Donate Crypto"],
+  alternateName: [site.org.legalName, "Donate With Crypto", "DonateCrypto"],
   legalName: site.org.legalName,
   url: `${site.url}/`,
   logo: `${site.url}/icon.svg`,

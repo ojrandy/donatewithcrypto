@@ -34,7 +34,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/export
   return new Response("﻿" + csv(rows), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="donatecrypto-${kind}-${date}.csv"`,
+      "Content-Disposition": `attachment; filename="donatewithcrypto-${kind}-${date}.csv"`,
       "Cache-Control": "no-store",
     },
   });

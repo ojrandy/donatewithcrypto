@@ -1,7 +1,7 @@
 "use client";
 
 // The live homepage donate card (P-21, T-022): markup and class names copied from #dcDonateCard on
-// donatecrypto.co (styles in src/styles/dc/home.css + dcx.css). The logic is ours (F-01): the
+// donatecrypto.co (old live site) (styles in src/styles/dc/home.css + dcx.css). The logic is ours (F-01): the
 // submitDonation / addReceiptEmail server actions, shared TXID validation, ?cause= preselect,
 // monthly-needs-email, honeypot. Differences from live are logged in doc 09 (D-12).
 import Link from "next/link";

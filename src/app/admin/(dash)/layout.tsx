@@ -14,7 +14,7 @@ export default function DashLayout({ children }: LayoutProps<"/admin">) {
       <aside className="bg-navy px-4 py-4 text-white lg:sticky lg:top-0 lg:h-dvh lg:py-6">
         <Link href="/admin/" className="mb-4 flex items-center gap-2.5 px-2 lg:mb-8">
           <LogoMark light className="h-8 w-8" />
-          <span className="font-bold">DonateCrypto</span>
+          <span className="font-bold">DonatewithCrypto</span>
           <span className="rounded bg-white/10 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-white/70">Admin</span>
         </Link>
         <Suspense fallback={<AdminNav />}>

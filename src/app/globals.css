@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   DonateCrypto design tokens = the live site's --dc-* palette (doc 03 §Tokens, T-010).
+   DonatewithCrypto design tokens = the live site's --dc-* palette (doc 03 §Tokens, T-010).
    Token *names* are kept so the admin dashboard and Tailwind utilities keep working;
    the public site itself is styled by the ported live CSS in src/styles/dc/ (D-02).
    ========================================================================== */

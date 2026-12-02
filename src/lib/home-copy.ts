@@ -68,7 +68,7 @@ export const homeFaq = [
   },
   {
     q: "Can I get a tax receipt?",
-    a: "Yes — add your email at the confirmation step and we'll email a receipt once your gift is verified on-chain. DonateCrypto is a program of Global Relief Group, a US 501(c)(3), so gifts may be tax-deductible for US taxpayers; outside the US it depends on your country's rules. The IRS treats crypto as property — for a gift worth more than $5,000 you'll generally need a qualified appraisal and IRS Form 8283. Check with a tax advisor for your situation.",
+    a: "Yes — add your email at the confirmation step and we'll email a receipt once your gift is verified on-chain. DonatewithCrypto is a program of Global Relief Group, a US 501(c)(3), so gifts may be tax-deductible for US taxpayers; outside the US it depends on your country's rules. The IRS treats crypto as property — for a gift worth more than $5,000 you'll generally need a qualified appraisal and IRS Form 8283. Check with a tax advisor for your situation.",
   },
   {
     q: "What if I send on the wrong network?",

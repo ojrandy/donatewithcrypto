@@ -216,12 +216,12 @@ export async function submitApplication(_prev: unknown, form: FormData): Promise
     }),
     sendMail({
       to: a.email,
-      subject: "We’ve received your DonateCrypto application",
-      text: `Hi ${a.contactName},\n\nThanks for applying to list ${a.orgName} on DonateCrypto. Reviews usually take two to three weeks; we’ll email you if we need anything else.\n\n— The DonateCrypto team`,
+      subject: "We’ve received your DonatewithCrypto application",
+      text: `Hi ${a.contactName},\n\nThanks for applying to list ${a.orgName} on DonatewithCrypto. Reviews usually take two to three weeks; we’ll email you if we need anything else.\n\n— The DonatewithCrypto team`,
       html: emailHtml(
         "Application received",
         [["Organization", a.orgName], ["Country", a.country]],
-        `Hi ${a.contactName}, thanks for applying to list your cause on DonateCrypto.`,
+        `Hi ${a.contactName}, thanks for applying to list your cause on DonatewithCrypto.`,
         "Reviews usually take two to three weeks. We’ll email you if we need anything else.",
       ),
     }),

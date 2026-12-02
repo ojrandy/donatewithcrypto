@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return liveMetadata("/contact/", {
     title: "Contact Us",
     description:
-      "Questions about a donation, a cause or DonateCrypto itself? Email info@donatewithcrypto.co or send us a message — we reply within 1–2 business days.",
+      "Questions about a donation, a cause or DonatewithCrypto itself? Email info@donatewithcrypto.co or send us a message — we reply within 1–2 business days.",
     alternates: { canonical: "/contact/" },
   });
 }
@@ -28,7 +28,7 @@ export default async function ContactPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact DonateCrypto",
+          name: "Contact DonatewithCrypto",
           url: `${site.url}/contact/`,
           about: { "@id": `${site.url}/#organization` },
         }}

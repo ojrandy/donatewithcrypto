@@ -1,4 +1,4 @@
-// Live footer (P-03): markup and class names copied from footer.dcf-root on donatecrypto.co;
+// Live footer (P-03): markup and class names copied from footer.dcf-root on donatecrypto.co (old live site);
 // styles in src/styles/dc/footer.css.
 import Link from "next/link";
 import { FooterClient } from "./footer-client";
@@ -49,7 +49,7 @@ export function Footer() {
         <div className="dcf-top">
           <div>
             <div className="dcf-brand">
-              <span className="dcf-lg dcf-main-logo" role="img" aria-label="DonateCrypto" />
+              <span className="dcf-lg dcf-main-logo" role="img" aria-label="DonatewithCrypto" />
             </div>
             <p className="dcf-tagline">
               Give crypto to vetted causes worldwide — no platform fee, and every gift is recorded against the cause you chose.
@@ -147,13 +147,13 @@ export function Footer() {
             <span className="dcf-program-plus" aria-hidden="true">
               +
             </span>
-            <span className="dcf-lg dcf-dc-logo" role="img" aria-label="DonateCrypto" />
+            <span className="dcf-lg dcf-dc-logo" role="img" aria-label="DonatewithCrypto" />
           </div>
         </div>
 
         <div className="dcf-bottom">
           <span className="dcf-copy">
-            © <span id="dcfYear" /> Global Relief Group (dba DonateCrypto), a 501(c)(3) nonprofit organization. EIN {site.org.ein}. All
+            © <span id="dcfYear" /> Global Relief Group (dba DonatewithCrypto), a 501(c)(3) nonprofit organization. EIN {site.org.ein}. All
             rights reserved.
           </span>
           <nav className="dcf-legal" aria-label="Legal">
@@ -165,7 +165,7 @@ export function Footer() {
           </nav>
         </div>
         <p className="dcf-risk">
-          Cryptocurrency donations are irreversible once confirmed on the blockchain. DonateCrypto does not provide tax or legal
+          Cryptocurrency donations are irreversible once confirmed on the blockchain. DonatewithCrypto does not provide tax or legal
           advice — consult a qualified advisor to understand how a crypto donation applies to your specific situation.
         </p>
       </div>

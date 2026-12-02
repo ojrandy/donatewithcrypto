@@ -50,7 +50,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/adm
             </div>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink-2">{a.description}</p>
             <p className="mt-3 text-sm">
-              <a href={`mailto:${a.email}?subject=${encodeURIComponent(`Your DonateCrypto application — ${a.orgName}`)}`} className="link">
+              <a href={`mailto:${a.email}?subject=${encodeURIComponent(`Your DonatewithCrypto application — ${a.orgName}`)}`} className="link">
                 {a.contactName} &lt;{a.email}&gt;
               </a>
               {a.website && (

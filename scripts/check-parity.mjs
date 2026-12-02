@@ -163,6 +163,8 @@ const norm = ($, el, mask) => {
     .replace(/&#x27;|&#039;|’/g, "'")
     .replace(/&amp;/g, "&")
     .replace(/support@donatecrypto\.co/g, "info@donatewithcrypto.co") // D-24: the contact address moved with the domain
+    .replace(/DonateCrypto/g, "DonatewithCrypto") // D-25: brand name
+    .replace(/(?<![\w./@-])donatecrypto\.co/g, "donatewithcrypto.co")
     .trim();
 };
 

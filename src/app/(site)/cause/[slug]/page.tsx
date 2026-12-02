@@ -331,7 +331,7 @@ export default async function CausePage({ params }: PageProps<"/cause/[slug]">) 
                 <h2 id="dccpHowTitle">How your gift reaches this cause</h2>
                 <ul>
                   <li>
-                    You send crypto to DonateCrypto’s verified wallet for the coin you choose. No platform fee is taken;
+                    You send crypto to DonatewithCrypto’s verified wallet for the coin you choose. No platform fee is taken;
                     blockchain network fees still apply.
                   </li>
                   <li>
@@ -350,7 +350,7 @@ export default async function CausePage({ params }: PageProps<"/cause/[slug]">) 
                     <Link href="/how-we-vet-causes/">see how we vet causes</Link>.
                   </li>
                   <li>
-                    DonateCrypto is a program of Global Relief Group, a US 501(c)(3) nonprofit, so gifts may be
+                    DonatewithCrypto is a program of Global Relief Group, a US 501(c)(3) nonprofit, so gifts may be
                     tax-deductible for US donors.
                   </li>
                 </ul>
