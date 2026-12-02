@@ -123,7 +123,12 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - `app/not-found.tsx` handles URLs that match no route; it renders inside the root layout only, so the public chrome moved into `components/site-chrome.tsx` (CSS imports, header, main, footer, scroll-top), used by both it and `(site)/layout.tsx`. With cache components a `notFound()` 404 streams its UI (status 404; curl sees only the shell, a browser renders the full page).
 - Astra's `#page {min-height:100vh}` is reset inside `.d404-shell` / `.dce-shell` (our `#page` sits inside `<main>`; it padded short pages by a viewport).
 
-_Add new decisions as `D-21`, `D-22`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-21
+**CSV export covers all four kinds in F-16; dashboard QA is scripted.** (2026-12-02, T-040)
+- `/admin/export/[kind]/` only handled donations and subscribers; doc 05 F-16 lists donations, messages, applications and subscribers. Added `messages` and `applications` (same formula-injection guard) with "Export CSV" buttons on their dashboard pages.
+- `scripts/qa-admin.mjs` (QA-06…QA-09 support): headless Chrome, dev admin credentials read from `.env.local` and never printed. `FLOWS=1` writes to the dev DB but undoes every change through the dashboard itself (reopen, rename back, wallet back); the run on 2026-12-02 left causes, `site_stats` and `coins` byte-identical to a snapshot taken before it (GL-01 untouched). Side effects that stay: receipt and security mails in Mailpit, `receipt_sent_at`/`crypto_amount` on the reopened dev donations.
+
+_Add new decisions as `D-22`, `D-23`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

@@ -21,6 +21,10 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/export
   let rows: Record<string, unknown>[];
   if (kind === "donations") {
     rows = await db.select().from(schema.donations).orderBy(desc(schema.donations.createdAt));
+  } else if (kind === "messages") {
+    rows = await db.select().from(schema.messages).orderBy(desc(schema.messages.createdAt));
+  } else if (kind === "applications") {
+    rows = await db.select().from(schema.applications).orderBy(desc(schema.applications.createdAt));
   } else if (kind === "subscribers") {
     rows = await db.select().from(schema.subscribers).orderBy(desc(schema.subscribers.createdAt));
   } else {

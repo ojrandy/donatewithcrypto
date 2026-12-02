@@ -81,7 +81,7 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 
 | ID | Task | Needs | Spec | Acceptance | Status | Note |
 |---|---|---|---|---|---|---|
-| T-040 | Admin dashboard picks up the new tokens/fonts; nothing broken | T-010 | [03 §not parity](03-UI-PARITY-SPEC.md#things-that-are-not-parity-allowed-differences) | F-10 to F-16 smoke pass (QA-06…QA-09) | todo | |
+| T-040 | Admin dashboard picks up the new tokens/fonts; nothing broken | T-010 | [03 §not parity](03-UI-PARITY-SPEC.md#things-that-are-not-parity-allowed-differences) | F-10 to F-16 smoke pass (QA-06…QA-09) | done 2026-12-02 | `scripts/qa-admin.mjs`: 10 dashboard pages OK (Karla, cream bg, no JS errors); QA-06/07/08 pass with `FLOWS=1`, data restored; messages + applications CSV export added (D-21). F-03/F-04 forms verified in T-035; F-05 newsletter re-checked in T-045 |
 | T-041 | Responsive sweep at 390 / 768 / 1024 / 1440 on every P-row | T-021…T-036 | [07 §Visual QA](07-TESTING-AND-QA.md#visual-qa) | No overflow, no horizontal scroll, matches live at each width | todo | |
 | T-042 | SEO parity: title + meta description per template vs live; canonical; JSON-LD validity | T-030…T-035 | QA-20 to QA-24 | Spot-check 10 URLs, all match | todo | |
 | T-043 | Redirect test script over all legacy patterns + 34 aliases | — | QA-23 | Script exits 0 | todo | |

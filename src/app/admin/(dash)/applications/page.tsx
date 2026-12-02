@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import { count, desc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
@@ -21,7 +22,13 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/adm
 
   return (
     <>
-      <PageTitle title="Nonprofit applications" sub="Applications from the For Nonprofits page. Each one was also emailed to the inbox." />
+      <PageTitle title="Nonprofit applications" sub="Applications from the For Nonprofits page. Each one was also emailed to the inbox."
+        actions={
+          <a href="/admin/export/applications/" download className="btn btn-ghost px-4 py-2.5 text-sm">
+            <Download size={16} /> Export CSV
+          </a>
+        }
+      />
       <Tabs
         active={status}
         items={[...STATUSES.map((s) => ({ key: s, label: s[0].toUpperCase() + s.slice(1), count: c[s] ?? 0, href: `/admin/applications/?status=${s}` })), { key: "all", label: "All", href: "/admin/applications/?status=all" }]}

@@ -43,6 +43,8 @@ Run them in the browser (Claude-in-Chrome) against `http://localhost:3000`. Use 
 | QA-08 | F-12/F-13 | Edit a cause name; change a wallet (password required) then change it back | Public page updates immediately; security email sent; **wallet restored to its original value** |
 | QA-09 | F-03/F-04/F-05/F-16 | Submit contact, application, newsletter; export CSVs | Rows in the dashboard, emails in Mailpit, CSVs download with headers |
 
+Dashboard automation (D-21): `node scripts/qa-admin.mjs` logs in with the dev admin from `.env.local`, opens every dashboard page (h1, font, JS errors) and fetches the four CSV exports (read-only). `FLOWS=1 node scripts/qa-admin.mjs` also runs QA-06/07 on the first pending donation (confirm → public cause page and receipt mail → reopen → totals back) and QA-08 (cause rename and a wallet change, both restored and checked). `REOPEN=<donation id>` puts a donation left confirmed back to pending.
+
 ## Visual QA
 
 | ID | Check | How |
