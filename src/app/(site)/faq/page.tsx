@@ -2,6 +2,7 @@
 // The FAQPage JSON-LD comes from content/faq.json, the same questions the page shows.
 import "@/styles/dc/el-faq.css";
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getFaq, getPage } from "@/lib/content";
 import { ElPage } from "@/components/el/el-page";
@@ -10,11 +11,11 @@ import { JsonLd } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("page", "faq");
-  return {
+  return liveMetadata("/faq/", {
     title: page?.seo.title ?? "Frequently Asked Questions",
     description: page?.seo.description,
     alternates: { canonical: "/faq/" },
-  };
+  });
 }
 
 export default async function FaqPage() {

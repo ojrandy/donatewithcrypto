@@ -2,6 +2,7 @@
 // Styles: src/styles/dc/home.css, dcx.css, dccc.css (ported verbatim, D-09). Copy the live page
 // hard-codes lives in src/lib/home-copy.ts; numbers come from getSiteStats()/getDonateData() (D-05).
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getDonateData, getSiteStats } from "@/lib/data";
@@ -17,10 +18,12 @@ import { ReachMap } from "@/components/home/reach-map";
 import { TopCauses, type TopCauseCard } from "@/components/home/top-causes";
 import { JsonLd } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Donate Crypto to Charity: Bitcoin, ETH & USDT - DonateCrypto" },
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return liveMetadata("/", {
+    title: { absolute: "Donate Crypto to Charity: Bitcoin, ETH & USDT - DonateCrypto" },
+    alternates: { canonical: "/" },
+  });
+}
 
 /** The six floating coin bubbles over the banner (live .dc-float-1…6). */
 const floatCoins = ["btc", "eth", "sol", "bnb", "usdc", "doge"];

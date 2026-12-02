@@ -1,0 +1,2843 @@
+{
+ "/": {
+  "t": "Donate Crypto to Charity",
+  "d": "{{totalM}} donated by {{donorsK}} donors. Pick a cause, send Bitcoin, ETH or USDT, and watch the total update live. A program of US 501(c)(3) Global Relief Group.",
+  "mod": "2026-10-12T19:25:56+00:00"
+ },
+ "/about/": {
+  "t": "About Us - DonateCrypto",
+  "d": "DonateCrypto is a direct crypto donation platform founded in 2021 — no platform fee, no middleman, every gift traceable on-chain. Learn our story.",
+  "type": "article",
+  "img": "/media/2026-09-file_00000000a3ec820c90c13f15921d22e6.png",
+  "mod": "2026-10-12T16:12:32+00:00"
+ },
+ "/accessibility/": {
+  "t": "Accessibility Statement - DonateCrypto",
+  "d": "DonateCrypto's commitment to web accessibility — our WCAG 2.1 AA conformance goal, current measures, known limitations, and how to report a barrier.",
+  "type": "article",
+  "mod": "2026-09-25T08:24:41+00:00"
+ },
+ "/cause/adult-literacy-network/": {
+  "t": "Donate Crypto to Adult Literacy Network in Chad | DonateCrypto",
+  "d": "Funds basic literacy classes for adults who missed formal schooling due to conflict-related disruption. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/adult-second-chance-education-fund/": {
+  "t": "Donate Crypto to Adult Second-Chance Education Fund in Australia | DonateCrypto",
+  "d": "Funds free or low-cost local classes in literacy, numeracy and digital skills for adults who left school early, a first step toward accredited study&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/afghan-refugee-childrens-schooling-fund/": {
+  "t": "Donate Crypto to Afghan Refugee Children's Schooling Fund in Pakistan | DonateCrypto",
+  "d": "Funds school places and learning materials for Afghan refugee children living in host communities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/afghan-womens-rights-network/": {
+  "t": "Donate Crypto to Afghan Women's Rights Network in Afghanistan | DonateCrypto",
+  "d": "Funds vocational and income-generating training for Afghan women barred from most forms of public employment and higher education, delivered through local women's organizations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/after-school-access-program/": {
+  "t": "Donate Crypto to After-School Access Program in France | DonateCrypto",
+  "d": "Funds free one-to-one mentoring by university students for children in lower-income neighborhoods, whose families cannot afford private tutoring or paid after-school activities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/aging-in-place-support-fund/": {
+  "t": "Donate Crypto to Aging in Place Support Fund in Germany | DonateCrypto",
+  "d": "Funds home-care visit subsidies as Germany's elder-care workforce shortage makes formal care placements increasingly difficult to secure. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/aging-in-place-support-program/": {
+  "t": "Donate Crypto to Aging in Place Support Program in the Netherlands | DonateCrypto",
+  "d": "Funds companionship and practical support that help older people keep living independently at home, from regular volunteer phone calls to minibus trips for outings&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/alzheimers-research-fund/": {
+  "t": "Donate Crypto to Alzheimer's Research Fund in Japan | DonateCrypto",
+  "d": "Funds dementia research as Japan's rapidly aging population drives rising case numbers and caregiver strain. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/amazon-basin-protection-fund/": {
+  "t": "Donate Crypto to Amazon Basin Protection Fund in Brazil | DonateCrypto",
+  "d": "Funds ranger patrols and satellite monitoring in indigenous-managed forest reserves facing active illegal logging pressure. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/anglophone-regions-education-fund/": {
+  "t": "Donate Crypto to Anglophone Regions Education Fund in Cameroon | DonateCrypto",
+  "d": "Funds community learning centers for children in the North-West and South-West regions whose schools have closed because of the conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/anti-poaching-coalition/": {
+  "t": "Donate Crypto to Anti-Poaching Coalition in Zambia | DonateCrypto",
+  "d": "Funds ranger salaries and field equipment for anti-poaching patrols protecting elephants and other wildlife in Zambia's Luangwa Valley, where snaring and ivory poaching remain&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/anti-trafficking-legal-fund/": {
+  "t": "Donate Crypto to Anti-Trafficking Legal Fund in Thailand | DonateCrypto",
+  "d": "Funds legal representation for trafficking survivors pursuing cases against traffickers, a process survivors otherwise cannot afford. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/apprenticeship-bridge-programme/": {
+  "t": "Donate Crypto to Apprenticeship Bridge Programme in the United Kingdom | DonateCrypto",
+  "d": "Helps school leavers in areas with above-average youth unemployment start and stay in apprenticeships, through preparation, mentoring and help with early costs such as&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/apprenticeship-expansion-fund/": {
+  "t": "Donate Crypto to Apprenticeship Expansion Fund in Germany | DonateCrypto",
+  "d": "Funds additional apprenticeship placements in sectors with acute skill shortages, including elder care and skilled trades, where Germany reports hundreds of thousands of unfilled&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/arts-education-access-program/": {
+  "t": "Donate Crypto to Arts Education Access Program in the United Kingdom | DonateCrypto",
+  "d": "Funds musical instruments and music-making projects for schools and community groups where budget cuts have left pupils without instruments or regular music lessons. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/at-risk-youth-housing-fund/": {
+  "t": "Donate Crypto to At-Risk Youth Housing Fund in Italy | DonateCrypto",
+  "d": "Funds early-intervention housing support for young people at risk of homelessness after leaving unstable family situations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/ausbildung-access-grant/": {
+  "t": "Donate Crypto to Ausbildung Access Grant in Germany | DonateCrypto",
+  "d": "Helps refugee and migrant youth access Germany's vocational Ausbildung system by funding language-bridging courses required before formal enrollment. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/belarus-border-crossing-support-fund/": {
+  "t": "Donate Crypto to Belarus Border Crossing Support Fund in Poland | DonateCrypto",
+  "d": "Funds humanitarian aid for people crossing the Poland-Belarus border, an increasingly used and dangerous displacement route. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/blockaded-towns-relief-fund/": {
+  "t": "Donate Crypto to Blockaded Towns Relief Fund in Burkina Faso | DonateCrypto",
+  "d": "Funds food and essential supplies for towns cut off by armed-group blockades, where roads are closed and markets have run empty. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/bonded-labor-legal-aid-fund/": {
+  "t": "Donate Crypto to Bonded Labor Legal Aid Fund in India | DonateCrypto",
+  "d": "Funds legal representation for workers in debt bondage arrangements, pursuing release under existing but under-enforced labor law. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/buddhist-temple-disaster-relief-network/": {
+  "t": "Donate Crypto to Buddhist Temple Disaster Relief Network in Thailand | DonateCrypto",
+  "d": "Funds flood rescue, food and relief supplies during seasonal flooding, delivered by a long-established Thai-Chinese charitable foundation and its trained volunteers. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cabo-delgado-displacement-fund/": {
+  "t": "Donate Crypto to Cabo Delgado Displacement Fund in Mozambique | DonateCrypto",
+  "d": "Funds shelter kits and essential supplies for families displaced by the conflict in Cabo Delgado province. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/child-labor-recovery-fund/": {
+  "t": "Donate Crypto to Child Labor Recovery Fund in Bangladesh | DonateCrypto",
+  "d": "Funds schooling, shelter and skills training for children pulled into garment, brick-kiln and other hazardous work in and around Dhaka, helping them move from&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/child-marriage-prevention-coalition/": {
+  "t": "Donate Crypto to Child Marriage Prevention Coalition in Bangladesh | DonateCrypto",
+  "d": "Runs community outreach in districts with Bangladesh's highest recorded rates of child marriage, funding scholarships that keep girls in school as an alternative. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/child-nutrition-program/": {
+  "t": "Donate Crypto to Child Nutrition Program in Yemen | DonateCrypto",
+  "d": "Funds supplementary feeding for young children in areas where the ongoing conflict has disrupted normal food supply chains. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/child-reintegration-fund/": {
+  "t": "Donate Crypto to Child Reintegration Fund in the Central African Republic | DonateCrypto",
+  "d": "Funds family tracing and reintegration support for children separated from their families or released from armed groups. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cholera-prevention-fund/": {
+  "t": "Donate Crypto to Cholera Prevention Fund in Yemen | DonateCrypto",
+  "d": "Funds chlorination supplies and rapid response teams during active cholera outbreaks. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cholera-response-fund/": {
+  "t": "Donate Crypto to Cholera Response Fund in Haiti | DonateCrypto",
+  "d": "Funds oral rehydration points and chlorination supplies during active cholera outbreaks in displacement settlements with no reliable clean water. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/city-food-bank-restocking-fund/": {
+  "t": "Donate Crypto to City Food Bank Restocking Fund in Portugal | DonateCrypto",
+  "d": "Funds food bank restocking in cities where demand has risen among working households. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cloud-forest-trust/": {
+  "t": "Donate Crypto to Cloud Forest Trust in Costa Rica | DonateCrypto",
+  "d": "Funds land purchase and reforestation in cloud forest corridors that connect fragmented wildlife habitats. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/coastal-cleanup-trust/": {
+  "t": "Donate Crypto to Coastal Cleanup Trust in Ghana | DonateCrypto",
+  "d": "Funds community-led plastic waste cleanup along coastal fishing communities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/coastal-wetland-restoration-trust/": {
+  "t": "Donate Crypto to Coastal Wetland Restoration Trust in the Netherlands | DonateCrypto",
+  "d": "Funds wetland restoration that supports biodiversity and natural flood defense in a country where about a quarter of the land lies below sea level&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cold-climate-conservation-fund/": {
+  "t": "Donate Crypto to Cold Climate Conservation Fund in Finland | DonateCrypto",
+  "d": "Funds peatland and boreal forest conservation projects supporting carbon storage and biodiversity. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-addiction-treatment-fund/": {
+  "t": "Donate Crypto to Community Addiction Treatment Fund in Kenya | DonateCrypto",
+  "d": "Funds outpatient addiction treatment and counseling for people who cannot afford private rehabilitation. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-animal-health-fund/": {
+  "t": "Donate Crypto to Community Animal Health Fund in Guatemala | DonateCrypto",
+  "d": "Funds veterinary outreach for working animals in rural farming communities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-care-visits-program/": {
+  "t": "Donate Crypto to Community Care Visits Program in Belarus | DonateCrypto",
+  "d": "Funds home visits and practical help for older people living alone, many of them in emptying rural villages, delivered by district social service centers. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-clinic-support-fund/": {
+  "t": "Donate Crypto to Community Clinic Support Fund in South Africa | DonateCrypto",
+  "d": "Funds staffing support for public clinics in townships facing high patient-to-doctor ratios relative to private healthcare access nationally. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-college-completion-fund/": {
+  "t": "Donate Crypto to Community College Completion Fund in the United States | DonateCrypto",
+  "d": "Covers small emergency costs — a broken laptop, a missed bus pass — shown to be common reasons students drop out just short of&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-cooperative-farming-fund/": {
+  "t": "Donate Crypto to Community Cooperative Farming Fund in Malawi | DonateCrypto",
+  "d": "Funds shared irrigation equipment for smallholder farming cooperatives. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-elder-visits-network/": {
+  "t": "Donate Crypto to Community Elder Visits Network in Bulgaria | DonateCrypto",
+  "d": "Funds a volunteer visitation program for elderly residents in villages with the country's fastest-declining rural populations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-health-worker-programme/": {
+  "t": "Donate Crypto to Community Health Worker Programme in Malawi | DonateCrypto",
+  "d": "Trains and pays a stipend to local community health workers who handle basic diagnosis and referral in villages more than a day's walk from&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-learning-center/": {
+  "t": "Donate Crypto to Community Learning Center in the Netherlands | DonateCrypto",
+  "d": "Funds adult literacy and Dutch-language classes for recent immigrants and refugees. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-nutrition-program/": {
+  "t": "Donate Crypto to Community Nutrition Program in Ethiopia | DonateCrypto",
+  "d": "Funds supplementary feeding programs for young children in drought-affected regions. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-orchestra-fund/": {
+  "t": "Donate Crypto to Community Orchestra Fund in Germany | DonateCrypto",
+  "d": "Funds loans of fine string instruments, scholarships and concert opportunities for gifted young musicians whose families could never afford instruments of that quality. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-reading-rooms-project/": {
+  "t": "Donate Crypto to Community Reading Rooms Project in South Sudan | DonateCrypto",
+  "d": "Funds basic reading materials and volunteer tutors in a country with a literacy rate of about 34.5%, among the lowest in the world, worsened&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-rebuilding-trust/": {
+  "t": "Donate Crypto to Community Rebuilding Trust in Morocco | DonateCrypto",
+  "d": "Funds rebuilding grants for households still displaced since the 2023 earthquake. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-recovery-support-fund/": {
+  "t": "Donate Crypto to Community Recovery Support Fund in Colombia | DonateCrypto",
+  "d": "Funds harm reduction, peer outreach and drug-checking services for people who use drugs in Colombian cities shaped by the drug trade, reaching them where&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-recovery-support-network/": {
+  "t": "Donate Crypto to Community Recovery Support Network in Portugal | DonateCrypto",
+  "d": "Funds peer-led harm-reduction and health services for people who use drugs, building on Portugal's decades-long shift toward treatment-based rather than punitive drug policy. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-reintegration-fund/": {
+  "t": "Donate Crypto to Community Reintegration Fund in the Democratic Republic of the Congo | DonateCrypto",
+  "d": "Funds resettlement support for families able to return home as parts of the eastern provinces stabilize. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-solar-cooperative/": {
+  "t": "Donate Crypto to Community Solar Cooperative in Malawi | DonateCrypto",
+  "d": "Funds shared solar micro-grids for villages currently reliant on charcoal and kerosene, reducing both deforestation pressure and household costs. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-vocational-training-fund/": {
+  "t": "Donate Crypto to Community Vocational Training Fund in Guatemala | DonateCrypto",
+  "d": "Funds practical skills training for rural youth with limited access to secondary education. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/community-well-project/": {
+  "t": "Donate Crypto to Community Well Project in Mali | DonateCrypto",
+  "d": "Funds solar-powered borehole pumps in villages where women and girls currently walk several hours daily to collect water. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/conflict-zone-elder-outreach-fund/": {
+  "t": "Donate Crypto to Conflict-Zone Elder Outreach Fund in Myanmar | DonateCrypto",
+  "d": "Funds community check-in visits for elderly residents in areas affected by ongoing internal conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/conflict-zone-field-hospitals/": {
+  "t": "Donate Crypto to Conflict Zone Field Hospitals in Sudan | DonateCrypto",
+  "d": "Keeps mobile surgical units running in areas where the formal health system has collapsed under the ongoing civil war — funding covers fuel, medical&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/congolese-displacement-fund/": {
+  "t": "Donate Crypto to Congolese Displacement Fund in the Democratic Republic of the Congo | DonateCrypto",
+  "d": "Funds emergency registration and family tracing services for people repeatedly displaced by shifting frontlines in the eastern provinces. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/congregational-food-pantry-network/": {
+  "t": "Donate Crypto to Congregational Food Pantry Network in the United Kingdom | DonateCrypto",
+  "d": "Funds food banks in the Trussell network, many hosted and staffed by local churches, which are often a community's first point of contact for&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/congregational-support-network/": {
+  "t": "Donate Crypto to Congregational Support Network in Ukraine | DonateCrypto",
+  "d": "Funds church-run shelter and food distribution for displaced families near the front line. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/coral-reef-recovery-project/": {
+  "t": "Donate Crypto to Coral Reef Recovery Project in Indonesia | DonateCrypto",
+  "d": "Funds coral nursery and transplant programs on reefs damaged by bleaching events and dynamite fishing. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cyclone-recovery-fund/": {
+  "t": "Donate Crypto to Cyclone Recovery Fund in Mozambique | DonateCrypto",
+  "d": "Funds home repairs and livelihood recovery for coastal communities hit by cyclones. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/cyclone-resilient-housing-fund/": {
+  "t": "Donate Crypto to Cyclone-Resilient Housing Fund in Vanuatu | DonateCrypto",
+  "d": "Funds cyclone-resistant home rebuilding for island communities hit by repeated severe storms. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/deforestation-monitoring-fund/": {
+  "t": "Donate Crypto to Deforestation Monitoring Fund in Indonesia | DonateCrypto",
+  "d": "Funds satellite-based deforestation monitoring and field investigations that trace forest loss to the companies behind it, in provinces losing forest cover to palm oil&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/dementia-care-research-fund/": {
+  "t": "Donate Crypto to Dementia Care Research Fund in Sweden | DonateCrypto",
+  "d": "Funds early-intervention dementia care programs as the country's over-80 population continues to grow faster than its care workforce. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/depopulating-villages-elder-fund/": {
+  "t": "Donate Crypto to Depopulating Villages Elder Fund in Romania | DonateCrypto",
+  "d": "Funds visits, food and hygiene packages and helpline support for isolated older people, many of them left alone in villages and small towns as&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/disability-rights-legal-fund/": {
+  "t": "Donate Crypto to Disability Rights Legal Fund in the United States | DonateCrypto",
+  "d": "Funds disability civil rights litigation, policy work and legal training, as people with disabilities face unemployment roughly double the rate of people without a&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/displaced-childrens-learning-fund/": {
+  "t": "Donate Crypto to Displaced Children's Learning Fund in Burkina Faso | DonateCrypto",
+  "d": "Funds temporary learning spaces and teachers for children whose schools have closed because of insecurity. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/displaced-childrens-schooling-fund/": {
+  "t": "Donate Crypto to Displaced Children's Schooling Fund in Colombia | DonateCrypto",
+  "d": "Funds community-based learning circles for displaced children, in a country with one of the world's largest long-running internal displacement crises from land conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/displacement-camp-food-fund/": {
+  "t": "Donate Crypto to Displacement Camp Food Fund in Djibouti | DonateCrypto",
+  "d": "Funds food distribution for refugee and displaced populations hosted in camps near the Horn of Africa migration route. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/displacement-camp-water-fund/": {
+  "t": "Donate Crypto to Displacement Camp Water Fund in Somalia | DonateCrypto",
+  "d": "Funds water trucking and latrine construction in camps for families displaced by drought and conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/domestic-violence-legal-fund/": {
+  "t": "Donate Crypto to Domestic Violence Legal Fund in the United States | DonateCrypto",
+  "d": "Funds legal advocacy for domestic violence survivors, from appeals of court rulings that left them unprotected to training for lawyers and judges on abuse&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/domestic-violence-shelter-fund/": {
+  "t": "Donate Crypto to Domestic Violence Shelter Fund in the United States | DonateCrypto",
+  "d": "Funds national work to strengthen local domestic violence programs and shelter capacity; on one day in 2025, programs could not meet more than 13,000&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/drought-displaced-schooling-fund/": {
+  "t": "Donate Crypto to Drought-Displaced Schooling Fund in Ethiopia | DonateCrypto",
+  "d": "Funds temporary classrooms for children whose families have been displaced by drought-driven migration. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/drought-malnutrition-treatment-fund/": {
+  "t": "Donate Crypto to Drought Malnutrition Treatment Fund in Somalia | DonateCrypto",
+  "d": "Funds outpatient treatment for children under five with acute malnutrition in drought-affected districts. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/drought-recovery-seed-fund/": {
+  "t": "Donate Crypto to Drought Recovery Seed Fund in Zimbabwe | DonateCrypto",
+  "d": "Funds drought-tolerant seed and small-scale irrigation for farming households after failed harvests. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/drought-water-access-fund/": {
+  "t": "Donate Crypto to Drought Water Access Fund in Ethiopia | DonateCrypto",
+  "d": "Drills and repairs boreholes in regions where consecutive failed rainy seasons have dried up traditional water sources. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/drought-well-rehabilitation-fund/": {
+  "t": "Donate Crypto to Drought Well Rehabilitation Fund in Afghanistan | DonateCrypto",
+  "d": "Funds well rehabilitation in villages where drought has affected traditional water sources. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/earthquake-emergency-fund/": {
+  "t": "Donate Crypto to Earthquake Emergency Fund in Morocco | DonateCrypto",
+  "d": "Funds temporary shelter and winter support for households in mountain villages still displaced since the 2023 High Atlas earthquake. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/earthquake-housing-recovery-fund/": {
+  "t": "Donate Crypto to Earthquake Housing Recovery Fund in Turkey | DonateCrypto",
+  "d": "Funds rebuilding support for families still in temporary housing after the 2023 earthquakes in southern Turkey. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/earthquake-preparedness-fund/": {
+  "t": "Donate Crypto to Earthquake Preparedness Fund in Morocco | DonateCrypto",
+  "d": "Funds earthquake-resistant reconstruction in High Atlas mountain villages still recovering from the 2023 earthquake, through the state agency that steers the region's rebuilding program. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/economic-collapse-relief-network/": {
+  "t": "Donate Crypto to Economic Collapse Relief Network in Venezuela | DonateCrypto",
+  "d": "Provides monthly food baskets to households where hyperinflation has made a full-time minimum wage insufficient to cover basic groceries. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/elder-caregiver-training-fund/": {
+  "t": "Donate Crypto to Elder Caregiver Training Fund in Germany | DonateCrypto",
+  "d": "Funds fast-track training stipends for new elder-care workers, in a sector the German Institute of Economics identifies as one of the country's most acute&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/elder-poverty-relief-trust/": {
+  "t": "Donate Crypto to Elder Poverty Relief Trust in South Korea | DonateCrypto",
+  "d": "Funds free meals for poor and homeless seniors in Seoul, in a country where nearly 40% of people over 65 live in relative poverty&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/emergency-shelter-fund/": {
+  "t": "Donate Crypto to Emergency Shelter Fund in the United States | DonateCrypto",
+  "d": "Funds emergency and transitional shelter beds in cities where affordable housing has not kept pace with rising rents, prioritizing families with children. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/emergency-shelter-meals-fund/": {
+  "t": "Donate Crypto to Emergency Shelter & Meals Fund in France | DonateCrypto",
+  "d": "Funds emergency shelter beds and hot meals for France's homeless population, estimated at 350,000 people in the latest national estimate — more than double&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/exiled-journalists-support-network/": {
+  "t": "Donate Crypto to Exiled Journalists Support Network | DonateCrypto",
+  "d": "Funds relocation and legal support for journalists forced to flee their home countries due to threats connected to their reporting. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/family-homelessness-prevention-fund/": {
+  "t": "Donate Crypto to Family Homelessness Prevention Fund in the Netherlands | DonateCrypto",
+  "d": "Funds rent-arrears mediation shown to prevent evictions before they happen, addressing one driver of homelessness, which remains far above its 2009 level. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/family-nutrition-recovery-fund/": {
+  "t": "Donate Crypto to Family Nutrition Recovery Fund in Sri Lanka | DonateCrypto",
+  "d": "Funds food support for low-income families still recovering from the economic crisis. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/famine-response-health-fund/": {
+  "t": "Donate Crypto to Famine Response Health Fund in Yemen | DonateCrypto",
+  "d": "Stocks therapeutic feeding centers with ready-to-use therapeutic food for children under five with severe acute malnutrition. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/far-north-food-security-fund/": {
+  "t": "Donate Crypto to Far North Food Security Fund in Cameroon | DonateCrypto",
+  "d": "Funds seeds, tools and food support for families in the Far North region affected by armed-group violence and poor harvests. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/farm-animal-sanctuary-project/": {
+  "t": "Donate Crypto to Farm Animal Sanctuary Project in the United States | DonateCrypto",
+  "d": "Provides long-term care for animals rescued from neglect cases, most unable to be safely rehomed due to medical needs. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/first-generation-scholars-fund/": {
+  "t": "Donate Crypto to First Generation Scholars Fund in the United States | DonateCrypto",
+  "d": "Funds scholarships and support for Hispanic college students, many the first in their families to attend, closing funding gaps that could otherwise force a&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/flood-preparedness-fund/": {
+  "t": "Donate Crypto to Flood Preparedness Fund in Greece | DonateCrypto",
+  "d": "Supports flood preparedness in flood-prone regions, from the 112 early-warning system to stream-bed clearing, mapping of risk sites and evacuation drills. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/flood-recovery-network/": {
+  "t": "Donate Crypto to Flood Recovery Network in Germany | DonateCrypto",
+  "d": "Funds home repair grants for households affected by increasingly frequent severe flooding events in river valley regions. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/flood-recovery-shelter-fund/": {
+  "t": "Donate Crypto to Flood Recovery Shelter Fund in Pakistan | DonateCrypto",
+  "d": "Funds home rebuilding and flood-resilient shelter for families hit by recurring monsoon floods. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/flood-recovery-trust/": {
+  "t": "Donate Crypto to Flood Recovery Trust in Greece | DonateCrypto",
+  "d": "Funds home repair grants following increasingly frequent severe flooding events. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/flood-resistant-sanitation-fund/": {
+  "t": "Donate Crypto to Flood-Resistant Sanitation Fund in Bangladesh | DonateCrypto",
+  "d": "Builds raised, flood-resistant latrines in low-lying delta communities where seasonal flooding regularly contaminates ground-level sanitation. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/foster-care-support-network/": {
+  "t": "Donate Crypto to Foster Care Support Network in the United Kingdom | DonateCrypto",
+  "d": "Funds specialist training for foster carers taking in children with complex trauma histories, an area where public funding routinely falls short. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/foster-family-support-network/": {
+  "t": "Donate Crypto to Foster Family Support Network in Moldova | DonateCrypto",
+  "d": "Funds training and ongoing support for foster families as an alternative to institutional care for children without parental support. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/foster-youth-aging-out-fund/": {
+  "t": "Donate Crypto to Foster Youth Aging-Out Fund in the United States | DonateCrypto",
+  "d": "Funds peer support and practical guidance for youth aging out of foster care at 18 with no family safety net, helping them reach housing&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/frontline-village-elder-support-fund/": {
+  "t": "Donate Crypto to Frontline Village Elder Support Fund in Ukraine | DonateCrypto",
+  "d": "Funds regular supply deliveries to elderly residents who remained in villages near the front line, unable or unwilling to evacuate. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/gang-violence-legal-aid-fund/": {
+  "t": "Donate Crypto to Gang Violence Legal Aid Fund in Haiti | DonateCrypto",
+  "d": "Funds free legal help for families displaced by armed gang control of entire neighborhoods, from replacing lost civil documents to protecting property and inheritance&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/gaza-childrens-trauma-fund/": {
+  "t": "Donate Crypto to Gaza Children's Trauma Fund in Palestine | DonateCrypto",
+  "d": "Funds psychosocial support sessions for children showing acute trauma symptoms after prolonged exposure to conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/gaza-emergency-response-coalition/": {
+  "t": "Donate Crypto to Gaza Emergency Response Coalition in Palestine | DonateCrypto",
+  "d": "Provides emergency shelter materials and blankets for families whose homes have been destroyed, distributed through local partner organizations still operating on the ground. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/gaza-wash-emergency-response/": {
+  "t": "Donate Crypto to Gaza WASH Emergency Response in Palestine | DonateCrypto",
+  "d": "Funds water trucking and desalination unit fuel in areas where the piped water system has been damaged and is not being repaired due to&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/genetic-disease-research-fund/": {
+  "t": "Donate Crypto to Genetic Disease Research Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds research into rare genetic conditions that individually affect too few patients to attract major pharmaceutical investment. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-literacy-bridge-program/": {
+  "t": "Donate Crypto to Girls' Literacy Bridge Program in Chad | DonateCrypto",
+  "d": "Funds accelerated literacy classes in a country where the national adult literacy rate is roughly 27.3%, among the lowest in the world, with women&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-not-brides-coalition/": {
+  "t": "Donate Crypto to Girls Not Brides Coalition in Niger | DonateCrypto",
+  "d": "Funds community outreach in a country with one of the world's highest recorded rates of child marriage. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-secondary-education-fund/": {
+  "t": "Donate Crypto to Girls' Secondary Education Fund in Afghanistan | DonateCrypto",
+  "d": "Supports underground and community-run classrooms for girls barred from formal secondary schooling, funding teacher stipends and learning materials distributed discreetly at the household level. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-secondary-retention-fund/": {
+  "t": "Donate Crypto to Girls' Secondary Retention Fund in Chad | DonateCrypto",
+  "d": "Funds stipends that keep girls enrolled past primary school in a country where secondary enrollment for girls remains far below the regional average. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-secondary-scholarship-fund/": {
+  "t": "Donate Crypto to Girls' Secondary Scholarship Fund in Tanzania | DonateCrypto",
+  "d": "Covers uniforms, supplies, boarding and other school-going costs so girls from low-income families can stay in secondary school. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/girls-stem-access-fund/": {
+  "t": "Donate Crypto to Girls' STEM Access Fund in Nigeria | DonateCrypto",
+  "d": "Funds coding and digital-skills classes for underserved girls in Lagos, in a country where an estimated 10.2 million children remain out of school, among&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/groundwater-access-project/": {
+  "t": "Donate Crypto to Groundwater Access Project in India | DonateCrypto",
+  "d": "Funds groundwater recharge and protected drinking-water sources in regions where water tables have dropped sharply due to over-extraction for agriculture. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/harm-reduction-services-fund/": {
+  "t": "Donate Crypto to Harm Reduction Services Fund in Canada | DonateCrypto",
+  "d": "Funds supervised consumption sites shown to reduce overdose deaths, in a country where 7,146 people died of opioid toxicity in 2024, about 20 a&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/her-enterprise-fund/": {
+  "t": "Donate Crypto to Her Enterprise Fund in Nigeria | DonateCrypto",
+  "d": "Provides small business loans to women entrepreneurs in a market where women-owned businesses receive a small fraction of formal bank lending. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/heritage-site-preservation-fund/": {
+  "t": "Donate Crypto to Heritage Site Preservation Fund in Bulgaria | DonateCrypto",
+  "d": "Funds restoration of smaller archaeological and cultural sites that don't qualify for major national funding. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/highland-spring-protection-fund/": {
+  "t": "Donate Crypto to Highland Spring Protection Fund in Guatemala | DonateCrypto",
+  "d": "Funds spring protection and gravity-fed water systems for mountain villages without piped water access. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/himalayan-watershed-trust/": {
+  "t": "Donate Crypto to Himalayan Watershed Trust in Nepal | DonateCrypto",
+  "d": "Funds watershed protection in mountain regions affected by glacial melt and erosion. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/hindu-temple-community-kitchen-fund/": {
+  "t": "Donate Crypto to Hindu Temple Community Kitchen Fund in India | DonateCrypto",
+  "d": "Funds freshly cooked vegetarian meals from large central kitchens, mainly for schoolchildren, carrying forward the long-standing Hindu practice of giving free food to anyone&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/historic-preservation-trust/": {
+  "t": "Donate Crypto to Historic Preservation Trust in Italy | DonateCrypto",
+  "d": "Funds restoration work on smaller, unlisted historic sites that don't qualify for national heritage funding but hold significant local cultural value. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/homeless-health-outreach-program/": {
+  "t": "Donate Crypto to Homeless Health Outreach Program in the United Kingdom | DonateCrypto",
+  "d": "Funds peer advocates who help people experiencing homelessness reach health care, a population with substantially higher rates of untreated depression and anxiety than the&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/homeless-support-network/": {
+  "t": "Donate Crypto to Homeless Support Network in Germany | DonateCrypto",
+  "d": "Funds winter emergency shelter capacity for Germany's estimated 531,600 homeless people, most of them living in emergency accommodation. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/homeless-veterans-housing-fund/": {
+  "t": "Donate Crypto to Homeless Veterans Housing Fund in the United States | DonateCrypto",
+  "d": "Funds transitional housing for homeless veterans, a population found to face roughly three times the overdose death risk of housed veterans. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/homeless-youth-support-network/": {
+  "t": "Donate Crypto to Homeless Youth Support Network in the United Kingdom | DonateCrypto",
+  "d": "Funds supported accommodation and key-worker help for homeless 16- to 25-year-olds, including care-leavers and young people who arrived alone, a group at documented high&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/independent-film-preservation-fund/": {
+  "t": "Donate Crypto to Independent Film Preservation Fund in Italy | DonateCrypto",
+  "d": "Funds the restoration and digitization of aging film archives at risk of physical degradation before they can be preserved. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/independent-journalist-legal-defense-fund/": {
+  "t": "Donate Crypto to Independent Journalist Legal Defense Fund in Belarus | DonateCrypto",
+  "d": "Funds legal defense for journalists prosecuted for reporting critical of the government, in one of the world's most restrictive media environments. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/independent-media-support-fund/": {
+  "t": "Donate Crypto to Independent Media Support Fund in Haiti | DonateCrypto",
+  "d": "Funds security equipment and legal support for journalists reporting on gang violence and political instability. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/indigenous-cultural-heritage-fund/": {
+  "t": "Donate Crypto to Indigenous Cultural Heritage Fund in Australia | DonateCrypto",
+  "d": "Funds the preservation and digitization of Aboriginal oral history and cultural artifacts at risk of being lost. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/indigenous-language-literacy-project/": {
+  "t": "Donate Crypto to Indigenous Language Literacy Project in Guatemala | DonateCrypto",
+  "d": "Funds bilingual teaching materials in Mayan languages for rural schools where children start formal education without fluency in Spanish, the language of instruction. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/informal-settlement-upgrading-project/": {
+  "t": "Donate Crypto to Informal Settlement Upgrading Project in Kenya | DonateCrypto",
+  "d": "Funds basic infrastructure upgrades — safer walkways, lighting, drainage — in informal urban settlements rather than displacement-based clearance. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/interfaith-coexistence-youth-program/": {
+  "t": "Donate Crypto to Interfaith Coexistence Youth Program in Israel | DonateCrypto",
+  "d": "Funds ongoing interfaith encounter groups that bring Jewish and Arab youth together to meet regularly, talk about faith and identity, and build lasting relationships. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/interfaith-emergency-relief-coalition/": {
+  "t": "Donate Crypto to Interfaith Emergency Relief Coalition in the United States | DonateCrypto",
+  "d": "Funds a coalition of churches, mosques, synagogues, and temples that jointly run emergency food and shelter programs — religious giving is the single largest&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/interfaith-relief-coalition/": {
+  "t": "Donate Crypto to Political Prisoner Families Support Fund in Belarus | DonateCrypto",
+  "d": "Funds humanitarian support for the families of Belarusian political prisoners, whose households often lose income and face pressure after a relative is jailed. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/interfaith-winter-relief-coalition/": {
+  "t": "Donate Crypto to Interfaith Winter Relief Coalition in Jordan | DonateCrypto",
+  "d": "Funds winter blankets and heating fuel for refugee and host-community households of every faith, distributed through Caritas Jordan's centers and volunteers. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/investigative-journalism-fund/": {
+  "t": "Donate Crypto to Investigative Journalism Fund in the Philippines | DonateCrypto",
+  "d": "Funds investigative reporting on corruption, in a media environment where journalists have faced documented harassment for such coverage. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/island-climate-adaptation-fund/": {
+  "t": "Donate Crypto to Island Climate Adaptation Fund in Tuvalu | DonateCrypto",
+  "d": "Funds coastal protection and raised, reclaimed land for low-lying island communities in Tuvalu facing sea-level rise and storm surge. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/island-tuberculosis-access-fund/": {
+  "t": "Donate Crypto to Island Tuberculosis Access Fund in Indonesia | DonateCrypto",
+  "d": "Covers diagnostic and treatment costs in remote island communities, in a country accounting for roughly 10% of global tuberculosis cases. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/isolation-relief-program/": {
+  "t": "Donate Crypto to Isolation Relief Program in Japan | DonateCrypto",
+  "d": "Funds regular home visits for elderly residents living alone in rural areas with Japan's highest rates of unattended deaths among seniors. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/journalist-protection-fund/": {
+  "t": "Donate Crypto to Journalist Protection Fund in Mexico | DonateCrypto",
+  "d": "Funds safety training and emergency relocation for journalists facing threats because of their reporting. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/karabakh-refugee-housing-fund/": {
+  "t": "Donate Crypto to Karabakh Refugee Housing Fund in Armenia | DonateCrypto",
+  "d": "Funds rent support and housing for families who fled Nagorno-Karabakh. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/land-conflict-displacement-fund/": {
+  "t": "Donate Crypto to Land Conflict Displacement Fund in Colombia | DonateCrypto",
+  "d": "Funds legal support helping internally displaced families pursue land restitution claims tied to Colombia's decades-long internal conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/land-rights-defense-fund/": {
+  "t": "Donate Crypto to Land Rights Defense Fund in Indonesia | DonateCrypto",
+  "d": "Funds legal support for indigenous communities disputing land claims against palm oil and mining concessions. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/land-rights-legal-aid-fund/": {
+  "t": "Donate Crypto to Land Rights Legal Aid Fund in the Democratic Republic of the Congo | DonateCrypto",
+  "d": "Funds legal support for communities disputing land claims tied to mining concessions. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/landmine-clearance-fund/": {
+  "t": "Donate Crypto to Landmine Clearance Fund in Cambodia | DonateCrypto",
+  "d": "Funds clearance of landmines and unexploded ordnance from farmland and villages, plus risk education for children. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/lebanon-displaced-families-fund/": {
+  "t": "Donate Crypto to Lebanon Displaced Families Fund in Lebanon | DonateCrypto",
+  "d": "Funds rent support and essentials for Lebanese families and Syrian refugees displaced by conflict and economic collapse. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/livestock-health-support-fund/": {
+  "t": "Donate Crypto to Livestock Health Support Fund in Zambia | DonateCrypto",
+  "d": "Funds veterinary access for smallholder farmers whose livelihoods depend directly on livestock health. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/local-news-sustainability-fund/": {
+  "t": "Donate Crypto to Local News Sustainability Fund in the United States | DonateCrypto",
+  "d": "Funds regional newsrooms in areas that have become 'news deserts' after local paper closures left communities without dedicated local reporting. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/malaria-bed-net-distribution/": {
+  "t": "Donate Crypto to Malaria Bed Net Distribution in Sudan | DonateCrypto",
+  "d": "Funds insecticide-treated bed nets in a country responsible for the largest single share of malaria burden in its region, at roughly 44.6% regionally. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/malaria-prevention-program/": {
+  "t": "Donate Crypto to Malaria Prevention Program in Djibouti | DonateCrypto",
+  "d": "Funds indoor residual spraying and rapid diagnostic test kits in one of the six countries carrying the bulk of regional malaria transmission. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/malnourished-childrens-fund/": {
+  "t": "Donate Crypto to Malnourished Children's Fund in South Sudan | DonateCrypto",
+  "d": "Funds therapeutic feeding for children under five, in a country where roughly one in five children under five is currently acutely malnourished. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/malnutrition-screening-program/": {
+  "t": "Donate Crypto to Malnutrition Screening Program in Yemen | DonateCrypto",
+  "d": "Funds community-based screening for acute malnutrition in children, catching cases early enough for outpatient treatment rather than hospitalization. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/maternal-health-access-fund/": {
+  "t": "Donate Crypto to Maternal Health Access Fund in South Sudan | DonateCrypto",
+  "d": "Funds the training of certified midwives in a country where maternal mortality rates are far above the global average. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/maternal-mortality-reduction-fund/": {
+  "t": "Donate Crypto to Maternal Mortality Reduction Fund in Afghanistan | DonateCrypto",
+  "d": "Funds trained birth attendants in provinces where maternal mortality remains far above the global average of 197 deaths per 100,000 live births. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/mekong-delta-clean-water-fund/": {
+  "t": "Donate Crypto to Mekong Delta Clean Water Fund in Vietnam | DonateCrypto",
+  "d": "Funds household rainwater storage and filtration for delta communities where saltwater intrusion has spoiled wells. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/mental-health-access-network/": {
+  "t": "Donate Crypto to Mental Health Access Network in Portugal | DonateCrypto",
+  "d": "Funds psychological support, group programs and family sessions for people with mental illness, in a country where public psychological care is thin and waits&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/migrant-shelter-network/": {
+  "t": "Donate Crypto to Migrant Shelter Network in Mexico | DonateCrypto",
+  "d": "Funds beds, meals and basic medical care at shelters for migrants in transit. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/monsoon-flood-response-fund/": {
+  "t": "Donate Crypto to Monsoon Flood Response Fund in India | DonateCrypto",
+  "d": "Pre-positions emergency supplies ahead of monsoon season in flood-prone river basin states hit annually. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/mosque-based-refugee-support-fund/": {
+  "t": "Donate Crypto to Mosque-Based Refugee Support Fund in Jordan | DonateCrypto",
+  "d": "Funds food, rent support and seasonal Ramadan and Eid aid for Syrian refugee families and vulnerable Jordanian neighbors in host communities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/municipal-shelter-support-fund/": {
+  "t": "Donate Crypto to Municipal Shelter Support Fund in the United States | DonateCrypto",
+  "d": "Funds spay/neuter programs and shelter medical care in municipal shelters that operate on limited public funding and face chronic overcrowding. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/neet-re-engagement-program/": {
+  "t": "Donate Crypto to NEET Re-Engagement Program in the United Kingdom | DonateCrypto",
+  "d": "Funds re-engagement coaching for young people not in education, employment or training — a group that has passed one million people, the highest level&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/nhs-waiting-list-relief-fund/": {
+  "t": "Donate Crypto to NHS Waiting List Relief Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds independent advice and casework for patients on NHS waiting lists in England, which stood at about 7.3 million cases in 2026, including over&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/opioid-overdose-prevention-fund/": {
+  "t": "Donate Crypto to Opioid Overdose Prevention Fund in the United States | DonateCrypto",
+  "d": "Funds naloxone distribution and treatment access in a country where opioid overdoses killed more than 54,000 people in 2024, a rate of 15.9 per&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/opioid-recovery-support-fund/": {
+  "t": "Donate Crypto to Opioid Recovery Support Fund in the United States | DonateCrypto",
+  "d": "Supports the peer recovery workforce and local recovery community organizations with training, accreditation and technical help, in a country where overdose deaths remain high&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/orphan-care-alliance/": {
+  "t": "Donate Crypto to Orphan Care Alliance in Moldova | DonateCrypto",
+  "d": "Supports family-type homes and other family-based care as an alternative to residential institutions, so children leaving or at risk of entering state care can&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/pediatric-cancer-research-fund/": {
+  "t": "Donate Crypto to Pediatric Cancer Research Fund in the United States | DonateCrypto",
+  "d": "Funds early-stage clinical trials for childhood cancers, which are individually rare and attract far less drug-industry investment than adult cancers. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/pensioner-heating-assistance-fund/": {
+  "t": "Donate Crypto to Pensioner Heating Assistance Fund in France | DonateCrypto",
+  "d": "Funds heating cost assistance for low-income pensioners during winter months. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/political-prisoner-support-network/": {
+  "t": "Donate Crypto to Political Prisoner Support Network in Myanmar | DonateCrypto",
+  "d": "Funds support for people detained for peaceful political activity since the 2021 coup and their families, including food, medicine, prison-visit costs and schooling for&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/post-coup-refugee-support-fund/": {
+  "t": "Donate Crypto to Post-Coup Refugee Support Fund in Myanmar | DonateCrypto",
+  "d": "Funds cross-border humanitarian assistance for people displaced by conflict following the 2021 coup. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/primary-care-access-fund/": {
+  "t": "Donate Crypto to Primary Care Access Fund in Lebanon | DonateCrypto",
+  "d": "Subsidizes consultations and essential medicines at community health centers for households that can no longer afford care. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/public-museum-access-fund/": {
+  "t": "Donate Crypto to Public Museum Access Fund in the United States | DonateCrypto",
+  "d": "Funds a national program offering free or reduced museum admission to families receiving food assistance, now running at about 1,000 museums, science centers and&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rapid-rehousing-fund/": {
+  "t": "Donate Crypto to Rapid Rehousing Fund in the United States | DonateCrypto",
+  "d": "Funds short-term rental assistance that moves families out of shelters faster than shelter stays alone, as homelessness in national counts remains near record levels. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rare-disease-research-trust/": {
+  "t": "Donate Crypto to Rare Disease Research Trust in Germany | DonateCrypto",
+  "d": "Funds counselling and diagnostic guidance for people with rare conditions, who in Europe wait nearly five years on average for a correct diagnosis, helping&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/reforestation-trust/": {
+  "t": "Donate Crypto to Reforestation Trust in Moldova | DonateCrypto",
+  "d": "Funds native tree planting in a country with one of Europe's lowest forest cover ratios. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/refugee-health-research-fund/": {
+  "t": "Donate Crypto to Refugee Health Research Fund in Jordan | DonateCrypto",
+  "d": "Funds research into health outcomes among long-term refugee populations to improve regional health planning. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/refugee-integration-schooling-fund/": {
+  "t": "Donate Crypto to Refugee Integration Schooling Fund in Poland | DonateCrypto",
+  "d": "Funds Polish-language bridging classes for refugee children, an area a World Bank report identified as a key barrier to economic integration for displaced families. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/refugee-legal-support-fund/": {
+  "t": "Donate Crypto to Refugee Legal Support Fund in Germany | DonateCrypto",
+  "d": "Funds asylum application legal assistance, addressing long backlogs in the country's asylum court system. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/refugee-settlement-health-posts/": {
+  "t": "Donate Crypto to Refugee Settlement Health Posts in Uganda | DonateCrypto",
+  "d": "Funds medical supplies and staff at health posts in settlements hosting South Sudanese and Congolese refugees. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/refugee-youth-schooling-fund/": {
+  "t": "Donate Crypto to Refugee Youth Schooling Fund in France | DonateCrypto",
+  "d": "Funds French-language bridging classes for young refugees and asylum seekers enrolling in the school system. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/regional-museum-support-fund/": {
+  "t": "Donate Crypto to Regional Museum Support Fund in Italy | DonateCrypto",
+  "d": "Supports Italy's small local museums through their national association, which trains staff and volunteers, shares practice across its member network and organizes the National&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/regional-theatre-survival-fund/": {
+  "t": "Donate Crypto to Regional Theatre Survival Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds repairs, accessibility works and energy-saving upgrades for small regional theatres at risk of closure as council budgets tighten and building costs rise. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/remote-maternal-health-fund/": {
+  "t": "Donate Crypto to Remote Maternal Health Fund in Papua New Guinea | DonateCrypto",
+  "d": "Funds low-cost antenatal, postnatal and child health care at clinics in Port Moresby, Lae and Mount Hagen, including for women from the Highlands who&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/retired-working-dog-fund/": {
+  "t": "Donate Crypto to Retired Working Dog Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds veterinary treatment for retired police, fire, prison, Border Force and other service animals, whose care costs pass to handlers and adopting families once&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/returnee-water-repair-fund/": {
+  "t": "Donate Crypto to Returnee Water Repair Fund in Syria | DonateCrypto",
+  "d": "Funds repairs to damaged water pumping stations and pipes in areas where displaced families are returning home. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/river-pollution-filtration-fund/": {
+  "t": "Donate Crypto to River Pollution Filtration Fund in Indonesia | DonateCrypto",
+  "d": "Funds river monitoring, community water testing and pollution advocacy for East Java communities living downstream of industrial and agricultural runoff with no municipal treatment. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rohingya-refugee-camp-schools/": {
+  "t": "Donate Crypto to Rohingya Refugee Camp Schools in Bangladesh | DonateCrypto",
+  "d": "Funds informal learning centers inside Cox's Bazar camps, since Rohingya children have no legal right to Bangladesh's formal school system. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rohingya-refugee-support-fund/": {
+  "t": "Donate Crypto to Rohingya Refugee Support Fund in Bangladesh | DonateCrypto",
+  "d": "Funds shelter repair materials and camp infrastructure maintenance for one of the world's largest and most protracted refugee settlements. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rough-sleeper-winter-shelter-fund/": {
+  "t": "Donate Crypto to Rough Sleeper Winter Shelter Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds emergency winter shelter beds specifically for rough sleepers, the most visible and highest-risk segment of England's 382,000 homeless population. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rough-sleeping-outreach-fund/": {
+  "t": "Donate Crypto to Rough Sleeping Outreach Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds outreach teams supporting the roughly 4,800 people sleeping rough on a given night in England, plus emergency winter shelter beds for the wider&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-aged-care-fund/": {
+  "t": "Donate Crypto to Rural Aged Care Fund in Australia | DonateCrypto",
+  "d": "Funds mobile aged-care services for elderly residents in rural and remote areas without a local residential care facility. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-clinic-rebuilding-fund/": {
+  "t": "Donate Crypto to Rural Clinic Rebuilding Fund in the Central African Republic | DonateCrypto",
+  "d": "Funds repairs, staff and basic supplies for primary health clinics in areas recovering from conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-cooperative-farming-trust/": {
+  "t": "Donate Crypto to Rural Cooperative Farming Trust in India | DonateCrypto",
+  "d": "Funds shared irrigation equipment for smallholder farming cooperatives, reducing dependence on unpredictable monsoon rainfall. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-elder-care-cooperative/": {
+  "t": "Donate Crypto to Rural Elder Care Cooperative in Bulgaria | DonateCrypto",
+  "d": "Funds shared caregiving support in villages with some of Europe's fastest-declining rural populations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-girls-schooling-fund/": {
+  "t": "Donate Crypto to Rural Girls' Schooling Fund in Mali | DonateCrypto",
+  "d": "Covers school fees and uniforms for girls in rural districts of a country where only about 35.6% of adults can read and write. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-health-access-fund/": {
+  "t": "Donate Crypto to Rural Health Access Fund in Spain | DonateCrypto",
+  "d": "Funds mobile health units serving depopulated rural regions where local clinics have closed. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-health-post-supply-fund/": {
+  "t": "Donate Crypto to Rural Health Post Supply Fund in Mali | DonateCrypto",
+  "d": "Funds basic medical supplies for rural health posts serving communities far from district hospitals. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-housing-repair-fund/": {
+  "t": "Donate Crypto to Rural Housing Repair Fund in Kenya | DonateCrypto",
+  "d": "Funds basic home repairs for elderly residents living in structurally unsafe rural housing. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-isolation-relief-fund/": {
+  "t": "Donate Crypto to Rural Isolation Relief Fund in the United States | DonateCrypto",
+  "d": "Funds transportation and check-in visits for elderly residents in rural counties losing local services as populations shrink and age. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-mental-health-access-fund/": {
+  "t": "Donate Crypto to Rural Mental Health Access Fund in Sweden | DonateCrypto",
+  "d": "Funds telepsychiatry access for residents of sparsely populated northern regions, where the nearest mental health specialist can be hours away. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-newsroom-support-fund/": {
+  "t": "Donate Crypto to Rural Newsroom Support Fund in Zambia | DonateCrypto",
+  "d": "Supports community radio and rural journalists underserved by national media, through training, monitoring of media-freedom violations and advocacy for fairer media laws. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-scholars-fund/": {
+  "t": "Donate Crypto to Rural Scholars Fund in the Philippines | DonateCrypto",
+  "d": "Funds boats and school transport so children in remote island and coastal communities can reach the nearest functioning secondary school. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-teacher-training-trust/": {
+  "t": "Donate Crypto to Rural Teacher Training Trust in Mali | DonateCrypto",
+  "d": "Funds training stipends for teachers willing to take rural postings in under-resourced districts. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-telehealth-network/": {
+  "t": "Donate Crypto to Rural Telehealth Network in the United States | DonateCrypto",
+  "d": "Funds video-consultation equipment for rural clinics in counties that have lost their only hospital in the past decade, connecting patients to specialists hours away. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-water-access-fund/": {
+  "t": "Donate Crypto to Rural Water Access Fund in Nigeria | DonateCrypto",
+  "d": "Funds borehole construction in rural communities lacking reliable piped water infrastructure. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-water-infrastructure-trust/": {
+  "t": "Donate Crypto to Rural Water Infrastructure Trust in the United States | DonateCrypto",
+  "d": "Helps small rural towns repair aging water systems through technical help, operator training and funding applications that a small tax base cannot pay for&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-well-access-fund/": {
+  "t": "Donate Crypto to Rural Well Access Fund in Ghana | DonateCrypto",
+  "d": "Funds borehole drilling in rural communities relying on unprotected surface water sources. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-womens-cooperative-fund/": {
+  "t": "Donate Crypto to Rural Women's Cooperative Fund in Niger | DonateCrypto",
+  "d": "Funds shared processing equipment for women-run agricultural cooperatives. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/rural-youth-support-network/": {
+  "t": "Donate Crypto to Rural Youth Support Network in Malawi | DonateCrypto",
+  "d": "Funds after-school agricultural training programs keeping rural youth engaged in education rather than early labor. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/safe-migration-support-network/": {
+  "t": "Donate Crypto to Safe Migration Support Network in Nepal | DonateCrypto",
+  "d": "Funds pre-departure legal briefings for women migrating for domestic work abroad, an area with documented exploitation risk. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/sahel-food-security-coalition/": {
+  "t": "Donate Crypto to Sahel Food Security Coalition in Niger | DonateCrypto",
+  "d": "Distributes emergency food rations in regions where armed conflict has displaced farming communities mid-planting season. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/school-sanitation-block-fund/": {
+  "t": "Donate Crypto to School Sanitation Block Fund in Nigeria | DonateCrypto",
+  "d": "Builds separate sanitation facilities for girls in public schools, addressing a documented driver of girls dropping out at puberty. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/sea-turtle-conservation-trust/": {
+  "t": "Donate Crypto to Sea Turtle Conservation Trust in Costa Rica | DonateCrypto",
+  "d": "Funds nest protection programs on beaches facing pressure from coastal development. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/second-chance-animal-sanctuary/": {
+  "t": "Donate Crypto to Second Chance Animal Sanctuary in Thailand | DonateCrypto",
+  "d": "Funds veterinary care and long-term shelter for elephants retired from tourism and logging work, most arriving with untreated injuries. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/second-chance-education-fund/": {
+  "t": "Donate Crypto to Second-Chance Education Fund in Brazil | DonateCrypto",
+  "d": "Funds evening classes for adults who left school early to work, aimed at closing regional gaps in secondary completion rates. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/senior-meal-delivery-fund/": {
+  "t": "Donate Crypto to Senior Meal Delivery Fund in Sweden | DonateCrypto",
+  "d": "Funds home meal delivery for older residents in a northern Swedish municipality, where long distances to outlying homes push up the cost of each&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/senior-nutrition-program/": {
+  "t": "Donate Crypto to Senior Nutrition Program in Japan | DonateCrypto",
+  "d": "Funds subsidized meal delivery for elderly residents living alone on fixed pensions in rural areas with shrinking populations and closing local shops. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/sickle-cell-research-fund/": {
+  "t": "Donate Crypto to Sickle Cell Research Fund in Nigeria | DonateCrypto",
+  "d": "Funds research into affordable screening and treatment for sickle cell disease. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/single-parent-support-network/": {
+  "t": "Donate Crypto to Single Parent Support Network in the United Kingdom | DonateCrypto",
+  "d": "Funds advice and support for single parents returning to work, including guidance on help with childcare costs, one of the most commonly cited barriers&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/smallholder-farmer-support-fund/": {
+  "t": "Donate Crypto to Smallholder Farmer Support Fund in Zambia | DonateCrypto",
+  "d": "Trains subsistence farming households recovering from the 2024 drought in conservation farming, from planting basins and crop rotation to early land preparation that makes&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/southern-drought-hunger-relief/": {
+  "t": "Donate Crypto to Southern Drought Hunger Relief in Madagascar | DonateCrypto",
+  "d": "Funds food assistance, nutrition support and drought-resilience programs for families in Madagascar's drought-hit south, where harvests have failed repeatedly. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/specialist-care-access-fund/": {
+  "t": "Donate Crypto to Specialist Care Access Fund in Canada | DonateCrypto",
+  "d": "Subsidizes travel and accommodation for patients facing Canada's median 28.6-week wait from GP referral to specialist treatment, roughly triple the wait in 1993, when&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/stem-access-program/": {
+  "t": "Donate Crypto to STEM Access Program in Ghana | DonateCrypto",
+  "d": "Equips public secondary schools with shared laboratory equipment for physics and chemistry practicals currently taught from textbooks only. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/street-children-outreach-program/": {
+  "t": "Donate Crypto to Street Children Outreach Program in India | DonateCrypto",
+  "d": "Funds shelter and family reunification services for children living on the streets of major cities. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/street-dog-sterilization-programme/": {
+  "t": "Donate Crypto to Street Dog Sterilization Programme in Romania | DonateCrypto",
+  "d": "Funds a trap-neuter-release program for street dogs, a more humane alternative to municipal culling that can shrink populations over time when enough dogs are&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/sudan-civil-war-emergency-fund/": {
+  "t": "Donate Crypto to Sudan Civil War Emergency Fund in Sudan | DonateCrypto",
+  "d": "Funds emergency shelter and non-food item distribution for households newly displaced by fighting between the Sudanese Armed Forces and Rapid Support Forces. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/sudan-famine-response-coalition/": {
+  "t": "Donate Crypto to Sudan Famine Response Coalition in Sudan | DonateCrypto",
+  "d": "Funds emergency food deliveries into areas where famine has been formally confirmed and commercial supply routes are cut off by the conflict. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/synagogue-community-relief-fund/": {
+  "t": "Donate Crypto to Synagogue Community Relief Fund in Israel | DonateCrypto",
+  "d": "Funds soup kitchens, grocery deliveries and food cards for elderly and low-income families through a long-established Jewish charity working with local social services. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/syrian-refugee-resettlement-trust/": {
+  "t": "Donate Crypto to Syrian Refugee Resettlement Trust in Jordan | DonateCrypto",
+  "d": "Covers rent subsidies for Syrian refugee households in host communities where local housing costs have risen sharply since 2011. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tb-community-screening-program/": {
+  "t": "Donate Crypto to TB Community Screening Program in Nigeria | DonateCrypto",
+  "d": "Funds mobile X-ray screening units reaching communities without access to formal TB diagnostic clinics, in a country among the world's eight highest-burden nations for&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tb-hiv-co-infection-clinic-fund/": {
+  "t": "Donate Crypto to TB & HIV Co-Infection Clinic Fund in South Africa | DonateCrypto",
+  "d": "Funds integrated treatment for patients co-infected with TB and HIV, a combination responsible for a large share of the country's TB mortality. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tb-treatment-access-fund/": {
+  "t": "Donate Crypto to TB Treatment Access Fund in India | DonateCrypto",
+  "d": "Funds community-based TB treatment points and adherence support for patients who can't afford to miss work, in India, which accounts for roughly 25% of&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tenant-rights-legal-aid-network/": {
+  "t": "Donate Crypto to Tenant Rights Legal Aid Network in the United Kingdom | DonateCrypto",
+  "d": "Funds legal representation for tenants facing unlawful eviction, an area where legal aid funding has not kept pace with rising case volume. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/township-feeding-program/": {
+  "t": "Donate Crypto to Township Feeding Program in South Africa | DonateCrypto",
+  "d": "Funds daily meal programs for children in townships where household food insecurity remains significantly higher than the national average. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/traditional-crafts-preservation-trust/": {
+  "t": "Donate Crypto to Traditional Crafts Preservation Trust in Israel | DonateCrypto",
+  "d": "Funds apprenticeship programs preserving traditional crafts at risk of dying out as fewer young people enter the trades. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tropical-disease-research-coalition/": {
+  "t": "Donate Crypto to Tropical Disease Research Coalition in Brazil | DonateCrypto",
+  "d": "Funds research into neglected tropical diseases that predominantly affect low-income populations and attract limited global research funding. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/tropical-disease-research-fund/": {
+  "t": "Donate Crypto to Community Water Quality Fund in Palestine | DonateCrypto",
+  "d": "Funds water quality monitoring and repairs to wells, cisterns and small networks in Palestinian communities where damaged water and sanitation systems spread preventable disease. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/typhoon-resistant-water-systems-fund/": {
+  "t": "Donate Crypto to Typhoon-Resistant Water Systems Fund in the Philippines | DonateCrypto",
+  "d": "Funds elevated water storage systems that withstand repeated typhoon damage. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/typhoon-response-coalition/": {
+  "t": "Donate Crypto to Typhoon Response Coalition in the Philippines | DonateCrypto",
+  "d": "Pre-positions emergency relief supplies ahead of typhoon season in provinces hit multiple times per year, cutting response time from days to hours. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/ukrainian-refugee-support-network/": {
+  "t": "Donate Crypto to Ukrainian Refugee Support Network in Poland | DonateCrypto",
+  "d": "Funds language classes and job-placement support helping displaced Ukrainian families integrate into the Polish labor market. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/urban-food-bank-network/": {
+  "t": "Donate Crypto to Urban Food Bank Network in the United Kingdom | DonateCrypto",
+  "d": "Restocks food bank shelves in UK cities where need remains far above pre-pandemic levels, including among working households living below the poverty line. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/urban-poverty-fund/": {
+  "t": "Donate Crypto to Urban Poverty Fund in South Africa | DonateCrypto",
+  "d": "Funds surplus food recovery and delivery to community kitchens serving informal settlements, in a country where formal unemployment stands at 33.6%, the highest of&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/urban-rewilding-trust/": {
+  "t": "Donate Crypto to Urban Rewilding Trust in the Netherlands | DonateCrypto",
+  "d": "Funds native wildflower and pollinator corridor projects converting unused municipal land in cities with declining bee populations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/urban-tree-canopy-fund/": {
+  "t": "Donate Crypto to Urban Tree Canopy Fund in the United States | DonateCrypto",
+  "d": "Funds tree planting in lower-income urban neighborhoods that have measurably less tree cover — and measurably higher summer temperatures — than wealthier parts of&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/venezuelan-migrant-corridor-fund/": {
+  "t": "Donate Crypto to Venezuelan Migrant Corridor Fund in Colombia | DonateCrypto",
+  "d": "Provides transit assistance — food, basic medical care, and information — along the main overland migration route through Colombia. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/venezuelan-migrant-integration-fund/": {
+  "t": "Donate Crypto to Venezuelan Migrant Integration Fund in Peru | DonateCrypto",
+  "d": "Funds documentation help, job placement and school enrollment for Venezuelan families settling in Peru. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/veteran-ptsd-treatment-fund/": {
+  "t": "Donate Crypto to Veteran PTSD Treatment Fund in the United States | DonateCrypto",
+  "d": "Funds trauma-focused therapy access for veterans, among whom lifetime PTSD prevalence is estimated at about 14 percent according to the latest national veteran health&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/veteran-reintegration-support-network/": {
+  "t": "Donate Crypto to Veteran Reintegration Support Network in the United Kingdom | DonateCrypto",
+  "d": "Funds employment coaching and mental health support for veterans transitioning to civilian life. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/veteran-substance-use-recovery-fund/": {
+  "t": "Donate Crypto to Veteran Substance Use Recovery Fund in the United States | DonateCrypto",
+  "d": "Funds addiction treatment specifically for veterans, who die of drug overdoses at markedly higher rates than the general population and often face barriers to&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/veterans-prosthetics-rehabilitation-fund/": {
+  "t": "Donate Crypto to Veterans Prosthetics & Rehabilitation Fund in Ukraine | DonateCrypto",
+  "d": "Funds prosthetic limbs and physical rehabilitation for veterans injured in the war. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/village-classroom-initiative/": {
+  "t": "Donate Crypto to Village Classroom Initiative in Nepal | DonateCrypto",
+  "d": "Funds teaching Fellows placed in under-resourced public schools in rural districts, including areas hit by the 2015 earthquake, where qualified teachers are scarce. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/village-handpump-repair-fund/": {
+  "t": "Donate Crypto to Village Handpump Repair Fund in Chad | DonateCrypto",
+  "d": "Funds handpump repair and maintenance training for village water committees. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/vocational-training-trust/": {
+  "t": "Donate Crypto to Vocational Training Trust in Ghana | DonateCrypto",
+  "d": "Funds apprenticeship placements in skilled trades for young people who left formal schooling early. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/volcanic-displacement-fund/": {
+  "t": "Donate Crypto to Volcanic Displacement Fund in Indonesia | DonateCrypto",
+  "d": "Funds temporary shelter and relocation support for communities near active volcanoes requiring repeated evacuation. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/war-displaced-elder-care-fund/": {
+  "t": "Donate Crypto to War-Displaced Elder Care Fund in Ukraine | DonateCrypto",
+  "d": "Funds home-based care, assistive devices and health support for elderly residents who stayed behind in frontline areas, many too frail to evacuate. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/war-veterans-mental-health-fund/": {
+  "t": "Donate Crypto to War Veterans Mental Health Fund in Ukraine | DonateCrypto",
+  "d": "Funds trauma care for soldiers returning from active combat, a rapidly growing need as the ongoing conflict continues. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/war-veterans-support-network/": {
+  "t": "Donate Crypto to War Veterans Support Network in Poland | DonateCrypto",
+  "d": "Supports a nationwide association of Polish UN peacekeeping veterans whose local chapters keep former peacekeepers connected and educate the public about the missions and&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/watershed-reforestation-trust/": {
+  "t": "Donate Crypto to Watershed Reforestation Trust in India | DonateCrypto",
+  "d": "Funds native tree planting in watershed areas degraded by decades of unsustainable land use. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/watershed-restoration-trust/": {
+  "t": "Donate Crypto to Watershed Restoration Trust in Tunisia | DonateCrypto",
+  "d": "Funds terracing and erosion control in watershed areas affected by desertification pressure. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/western-wildfire-rebuilding-fund/": {
+  "t": "Donate Crypto to Western Wildfire Rebuilding Fund in the United States | DonateCrypto",
+  "d": "Funds temporary housing and rebuilding grants for households burned out during increasingly severe wildfire seasons in the western states. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/widow-property-rights-fund/": {
+  "t": "Donate Crypto to Widow Property Rights Fund in Nepal | DonateCrypto",
+  "d": "Funds legal aid helping widows secure inheritance rights often contested under customary land practices. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/wildfire-prevention-recovery-fund/": {
+  "t": "Donate Crypto to Wildfire Prevention & Recovery Fund in Greece | DonateCrypto",
+  "d": "Funds firebreak maintenance, volunteer forest protection groups and post-fire assessments as Mediterranean wildfire seasons grow longer and more severe. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/wildfire-recovery-trust/": {
+  "t": "Donate Crypto to Wildfire Recovery Trust in Greece | DonateCrypto",
+  "d": "Funds temporary shelter, relief supplies and recovery support for rural households burned out during summer wildfire seasons that have intensified over the past decade. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/wildlife-corridor-fund/": {
+  "t": "Donate Crypto to Wildlife Corridor Fund in Bolivia | DonateCrypto",
+  "d": "Funds forest monitoring, fire alerts and land-use planning that help keep fragmented habitat in Bolivia's eastern lowlands connected for wildlife. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/winter-food-security-fund/": {
+  "t": "Donate Crypto to Winter Food Security Fund in Sweden | DonateCrypto",
+  "d": "Funds food bank restocking during winter months when demand rises among low-income households. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/winter-fuel-support-trust/": {
+  "t": "Donate Crypto to Winter Fuel Support Trust in the United Kingdom | DonateCrypto",
+  "d": "Funds benefits checks, energy advice and winter warmth support that help low-income pensioners stay warm, as excess winter deaths among older people remain a&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/winter-shelter-fund/": {
+  "t": "Donate Crypto to Winter Shelter Fund in Syria | DonateCrypto",
+  "d": "Funds insulation, heating fuel and blankets for families living in damaged homes and camps through winter. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/womens-cooperative-alliance/": {
+  "t": "Donate Crypto to Women's Cooperative Alliance in Bolivia | DonateCrypto",
+  "d": "Funds shared processing equipment for women-run agricultural cooperatives, letting members sell processed goods rather than raw crops at lower margins. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/womens-health-rights-network/": {
+  "t": "Donate Crypto to Women's Health & Rights Network in South Korea | DonateCrypto",
+  "d": "Funds counseling, legal support and workplace rights advocacy for working women, including protection around pregnancy, maternity leave and health at work. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/womens-land-rights-fund/": {
+  "t": "Donate Crypto to Women's Land Rights Fund in Bolivia | DonateCrypto",
+  "d": "Funds research, training and community workshops on rural women's land rights, addressing a documented gap in land ownership between men and women. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/womens-microenterprise-fund/": {
+  "t": "Donate Crypto to Women's Microenterprise Fund in Venezuela | DonateCrypto",
+  "d": "Funds business, digital and life-skills training that helps women supporting families earn an income amid the country's prolonged economic crisis. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/working-mothers-childcare-fund/": {
+  "t": "Donate Crypto to Working Mothers' Childcare Fund in Japan | DonateCrypto",
+  "d": "Funds subsidized childcare places addressing a documented shortage of caregiver capacity, a factor contributing to isolation among stay-at-home mothers identified in national policy reviews. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/working-poor-support-network/": {
+  "t": "Donate Crypto to Working Poor Support Network in Canada | DonateCrypto",
+  "d": "Provides rent assistance for households where full-time minimum-wage work still falls short of covering local housing costs. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/working-womens-support-network/": {
+  "t": "Donate Crypto to Working Women's Support Network in South Korea | DonateCrypto",
+  "d": "Funds job counseling, retraining and placement support helping women return to the workforce after a career break for childbirth or childcare. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-digital-skills-fund/": {
+  "t": "Donate Crypto to Youth Digital Skills Fund in Portugal | DonateCrypto",
+  "d": "Funds free introductory coding and online-safety courses for young teenagers, giving students with no prior experience a first route into digital skills. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-employment-bridge-fund/": {
+  "t": "Donate Crypto to Youth Employment Bridge Fund in Spain | DonateCrypto",
+  "d": "Funds company-based training, coaching and job placement for young jobseekers in a country where youth unemployment stood at 23.4% in mid-2026, the second highest&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-employment-bridge-program/": {
+  "t": "Donate Crypto to Youth Employment Bridge Program in Tunisia | DonateCrypto",
+  "d": "Funds short vocational courses aimed at youth unemployment, which affects nearly 37% of people aged 15 to 24 — more than twice the national&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-employment-support-fund/": {
+  "t": "Donate Crypto to Youth Employment Support Fund in Finland | DonateCrypto",
+  "d": "Funds job-readiness training for young jobseekers in a country recording one of the OECD's highest unemployment rates in 2026, driven largely by rising youth&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-homelessness-prevention-fund/": {
+  "t": "Donate Crypto to Youth Homelessness Prevention Fund in Canada | DonateCrypto",
+  "d": "Funds early-intervention support for young people at risk of homelessness after leaving unstable family situations. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-housing-transition-fund/": {
+  "t": "Donate Crypto to Youth Housing Transition Fund in Kenya | DonateCrypto",
+  "d": "Funds transition support for young people aging out of institutional care with no family to return to, from peer mentoring and life skills to&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-mental-health-access-fund/": {
+  "t": "Donate Crypto to Youth Mental Health Access Fund in Australia | DonateCrypto",
+  "d": "Funds free or low-cost mental health support for young people aged 12 to 25 in regional and rural areas, where public waiting lists can&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-mental-health-fund/": {
+  "t": "Donate Crypto to Youth Mental Health Fund in Finland | DonateCrypto",
+  "d": "Funds early mental health support for young people, from anonymous chat and crisis counseling to coping-skills lessons in schools, as unemployment in Finland has&hellip; Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-mental-health-waiting-list-fund/": {
+  "t": "Donate Crypto to Youth Mental Health Waiting List Fund in the United Kingdom | DonateCrypto",
+  "d": "Funds interim counseling for young people among the more than 550,000 children and young people currently waiting for NHS mental health support in England. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/cause/youth-violence-prevention-fund/": {
+  "t": "Donate Crypto to Youth Violence Prevention Fund in Honduras | DonateCrypto",
+  "d": "Funds counseling, schooling support and vocational training that give young people at risk of violence and gang recruitment in Honduras a safer path. Give Bitcoin, Ethereum, USDT and more with 0% platform fee.",
+  "type": "article",
+  "mod": "2026-09-19T08:26:49+00:00"
+ },
+ "/causes/": {
+  "t": "All Causes You Can Support With Crypto | DonateCrypto",
+  "d": "Browse every verified cause on DonateCrypto by category, from health and education to water and disaster relief, with the country and the partner organization behind each one.",
+  "ot": "Every Cause You Can Support With Crypto",
+  "type": "article",
+  "mod": "2026-10-08T17:11:18+00:00"
+ },
+ "/causes/addiction-recovery/": {
+  "t": "Donate Crypto to Addiction & Recovery Causes | DonateCrypto",
+  "d": "Give crypto to verified addiction and recovery causes. What the evidence says about harm reduction, naloxone, medication treatment and Portugal, and how to judge a treatment programme.",
+  "ot": "Donate Crypto to Addiction and Recovery Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:46:33+00:00"
+ },
+ "/causes/animal-welfare/": {
+  "t": "Donate Crypto to Animal Welfare Causes | DonateCrypto",
+  "d": "Give crypto to verified animal welfare causes. What works for street dogs and rabies, how to spot a fake sanctuary, why working animals matter, and how welfare is judged.",
+  "ot": "Donate Crypto to Animal Welfare Causes",
+  "type": "article",
+  "mod": "2026-10-09T23:58:11+00:00"
+ },
+ "/causes/arts-culture-humanities/": {
+  "t": "Donate Crypto to Arts, Culture & Heritage | DonateCrypto",
+  "d": "Give crypto to verified arts, culture and heritage causes. The case for and against arts giving, what the arts and health evidence shows, and where a gift goes furthest.",
+  "ot": "Donate Crypto to Arts, Culture and Heritage Causes",
+  "type": "article",
+  "mod": "2026-10-10T05:25:10+00:00"
+ },
+ "/causes/children-youth/": {
+  "t": "Donate Crypto to Children & Youth Causes | DonateCrypto",
+  "d": "Give crypto to verified children and youth causes: ending child labour, foster care, children affected by war, street children and youth employment. What it funds and how to judge charities.",
+  "ot": "Donate Crypto to Children and Youth Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:45:58+00:00"
+ },
+ "/causes/disaster-crisis-relief/": {
+  "t": "Donate Crypto to Disaster & Crisis Relief | DonateCrypto",
+  "d": "Give crypto to verified disaster and crisis relief causes: earthquakes, floods, cyclones, wildfires and conflict displacement. What it funds and how to give safely after a disaster.",
+  "ot": "Donate Crypto to Disaster and Crisis Relief",
+  "type": "article",
+  "mod": "2026-10-10T07:47:23+00:00"
+ },
+ "/causes/education/": {
+  "t": "Donate Crypto to Education Causes | DonateCrypto",
+  "d": "Give crypto to verified education causes: girls' schooling, refugee and conflict-affected children, adult literacy and apprenticeships. What it funds and what improves learning.",
+  "ot": "Donate Crypto to Education Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:47:52+00:00"
+ },
+ "/causes/elderly-care/": {
+  "t": "Donate Crypto to Elderly Care Causes | DonateCrypto",
+  "d": "Give crypto to verified elderly care causes. What the evidence shows about loneliness, falls, dementia carers, emergencies and elder abuse, and how to judge a charity.",
+  "ot": "Donate Crypto to Elderly Care Causes",
+  "type": "article",
+  "mod": "2026-10-09T23:56:40+00:00"
+ },
+ "/causes/environment-conservation/": {
+  "t": "Donate Crypto to Environmental Causes | DonateCrypto",
+  "d": "Give crypto to verified conservation causes. What the evidence says about tree planting, Indigenous forests, peatlands, mangroves and reefs, and how to spot greenwashing.",
+  "ot": "Donate Crypto to Environmental and Conservation Causes",
+  "type": "article",
+  "mod": "2026-10-09T23:58:51+00:00"
+ },
+ "/causes/health-medical-aid/": {
+  "t": "Donate Crypto to Health & Medical Aid Causes | DonateCrypto",
+  "d": "Give crypto to verified health causes: midwives, malaria nets, TB treatment, malnutrition care, cholera response and mental health. What it funds and how to judge charities.",
+  "ot": "Donate Crypto to Health and Medical Aid Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:48:14+00:00"
+ },
+ "/causes/housing-homelessness/": {
+  "t": "Donate Crypto to Housing & Homelessness | DonateCrypto",
+  "d": "Give crypto to verified housing and homelessness causes. What works to prevent eviction, the evidence on Housing First, hidden homelessness, and whether to give to people begging.",
+  "ot": "Donate Crypto to Housing and Homelessness Causes",
+  "type": "article",
+  "mod": "2026-10-10T05:26:26+00:00"
+ },
+ "/causes/human-rights-legal-aid/": {
+  "t": "Donate Crypto to Human Rights & Legal Aid | DonateCrypto",
+  "d": "Give crypto to verified human rights and legal aid causes. What a lawyer changes in eviction, asylum, bail and abuse cases, three kinds of legal help, and how to give safely.",
+  "ot": "Donate Crypto to Human Rights and Legal Aid Causes",
+  "type": "article",
+  "mod": "2026-10-10T05:24:37+00:00"
+ },
+ "/causes/hunger-poverty-relief/": {
+  "t": "Donate Crypto to Hunger & Poverty Relief | DonateCrypto",
+  "d": "Give crypto to verified hunger and poverty causes: famine response in Sudan, drought-resistant farming, food banks and shelters. What it funds and how to judge charities.",
+  "ot": "Donate Crypto to Hunger and Poverty Relief",
+  "type": "article",
+  "mod": "2026-10-10T07:48:46+00:00"
+ },
+ "/causes/medical-research/": {
+  "t": "Donate Crypto to Medical Research | DonateCrypto",
+  "d": "Give crypto to verified medical research causes. How few medicines survive trials, why rare and childhood diseases are underfunded, and how to judge a research charity.",
+  "ot": "Donate Crypto to Medical Research Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:49:23+00:00"
+ },
+ "/causes/press-freedom-journalism/": {
+  "t": "Donate Crypto to Press Freedom & Journalism | DonateCrypto",
+  "d": "Give crypto to verified press freedom and journalism causes. How stories get silenced, why local news matters, and how to judge whether a journalism nonprofit is independent.",
+  "ot": "Donate Crypto to Press Freedom and Journalism Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:49:52+00:00"
+ },
+ "/causes/refugee-displacement-support/": {
+  "t": "Donate Crypto to Refugees & Displaced Families | DonateCrypto",
+  "d": "Give crypto to verified refugee and displacement causes. What helps at each stage of displacement, cash versus goods, legal status and work, and how to tell aid reaches people.",
+  "ot": "Donate Crypto to Refugees and Displaced Families",
+  "type": "article",
+  "mod": "2026-10-10T00:00:03+00:00"
+ },
+ "/causes/religion-faith-based-giving/": {
+  "t": "Donate Crypto to Faith-Based Causes | DonateCrypto",
+  "d": "Give crypto to verified faith-based causes. How zakat, tzedakah, tithing, dana and seva work, what scholars say about crypto and zakat, and how to check a faith-based charity.",
+  "ot": "Donate Crypto to Faith-Based Causes",
+  "type": "article",
+  "mod": "2026-10-10T05:25:50+00:00"
+ },
+ "/causes/veterans-support/": {
+  "t": "Donate Crypto to Veterans Causes | DonateCrypto",
+  "d": "Give crypto to verified veterans causes. What the evidence says on PTSD, effective treatment, civilian jobs and homelessness, and how to spot a fake veterans charity before you give.",
+  "ot": "Donate Crypto to Veterans Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:50:45+00:00"
+ },
+ "/causes/water-sanitation/": {
+  "t": "Donate Crypto to Clean Water & Sanitation | DonateCrypto",
+  "d": "Give crypto to verified clean water and sanitation causes: boreholes, handpump repairs, latrines, school toilets and emergency water. What it funds and how to judge water charities.",
+  "ot": "Donate Crypto to Clean Water and Sanitation Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:46:53+00:00"
+ },
+ "/causes/womens-empowerment/": {
+  "t": "Donate Crypto to Women's Empowerment Causes | DonateCrypto",
+  "d": "Give crypto to verified women's empowerment causes: ending child marriage, land rights, women's cooperatives, childcare and domestic violence support. What it funds and how to judge charities.",
+  "ot": "Donate Crypto to Women's Empowerment Causes",
+  "type": "article",
+  "mod": "2026-10-10T07:45:30+00:00"
+ },
+ "/contact/": {
+  "t": "Contact Us - DonateCrypto",
+  "d": "Contact us with Questions about a donation, a cause, or DonateCrypto itself? Reach our team by email or mail, or send us a message directly.",
+  "type": "article",
+  "mod": "2026-09-29T06:39:09+00:00"
+ },
+ "/cookie-policy/": {
+  "t": "Cookie Policy - DonateCrypto",
+  "d": "How DonateCrypto uses cookies, including Google Analytics — what each category does and how to control your preferences at any time.",
+  "type": "article",
+  "mod": "2026-09-25T08:00:52+00:00"
+ },
+ "/donate-by-country/": {
+  "t": "Donate Crypto by Country: 79 Countries | DonateCrypto",
+  "d": "Choose a country and donate Bitcoin, ETH or USDT to vetted local causes. See the partners who receive the funds, what they have achieved, and give with no platform fee.",
+  "type": "article",
+  "mod": "2026-10-03T10:23:56+00:00"
+ },
+ "/donate-by-country/crypto-doneren-nederland/": {
+  "t": "Crypto doneren in Nederland | DonateCrypto",
+  "d": "Crypto doneren in Nederland: steun 5 gecontroleerde goede doelen voor taalles, natuurherstel, ouderen en dakloosheid, zonder platformkosten.",
+  "ot": "Crypto doneren in Nederland: 5 gecontroleerde goede doelen",
+  "type": "article",
+  "img": "/media/2026-10-Netherlands.jpeg",
+  "pub": "2023-08-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/darowizny-kryptowalutach-polsce/": {
+  "t": "Darowizny w kryptowalutach w Polsce | DonateCrypto",
+  "d": "Darowizny w kryptowalutach w Polsce: nauka polskiego dla dzieci uchodźczych, pomoc na granicy i wsparcie weteranów misji ONZ. 4 sprawdzone cele.",
+  "ot": "Darowizny w kryptowalutach w Polsce: uchodźcy, granica, weterani",
+  "type": "article",
+  "img": "/media/2026-10-Poland.jpg",
+  "pub": "2026-01-12T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/doar-criptomoedas-brasil/": {
+  "t": "Doar criptomoedas para o Brasil | DonateCrypto",
+  "d": "Saiba como doar criptomoedas para o Brasil e apoiar a educação de jovens e adultos, a proteção da Amazônia e a pesquisa de doenças negligenciadas.",
+  "ot": "Doar criptomoedas para o Brasil: educação, Amazônia e saúde",
+  "type": "article",
+  "img": "/media/2026-10-Brazil-scaled.jpeg",
+  "pub": "2024-04-10T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/doar-criptomoedas-mocambique/": {
+  "t": "Doar criptomoedas para Moçambique | DonateCrypto",
+  "d": "Saiba como doar criptomoedas para Moçambique e apoiar a recuperação de comunidades costeiras após ciclones e as famílias deslocadas em Cabo Delgado.",
+  "ot": "Doar criptomoedas para Moçambique: ciclones e Cabo Delgado",
+  "type": "article",
+  "img": "/media/2026-10-Mozambique.jpg",
+  "pub": "2024-03-06T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/doar-criptomoedas-portugal/": {
+  "t": "Doar criptomoedas em Portugal | DonateCrypto",
+  "d": "Pode doar criptomoedas em Portugal a causas de saúde mental, bancos alimentares, competências digitais para jovens e redução de riscos.",
+  "ot": "Doar criptomoedas em Portugal: quatro causas verificadas",
+  "type": "article",
+  "img": "/media/2026-10-Portugal.jpg",
+  "pub": "2026-03-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/don-crypto-burkina-faso/": {
+  "t": "Don crypto au Burkina Faso : 2 causes | DonateCrypto",
+  "d": "Un don crypto au Burkina Faso soutient l'école des enfants privés de classe et l'aide alimentaire aux villes sous blocus, via des partenaires vérifiés.",
+  "ot": "Don crypto au Burkina Faso : écoles fermées et villes sous blocus",
+  "type": "article",
+  "img": "/media/2026-10-Burkinafaso.jpg",
+  "pub": "2024-04-13T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/don-crypto-cameroun/": {
+  "t": "Don crypto au Cameroun : 2 causes vérifiées | DonateCrypto",
+  "d": "Un don crypto au Cameroun soutient la scolarité des enfants du Nord-Ouest et du Sud-Ouest et les familles de l'Extrême-Nord, via des partenaires vérifiés.",
+  "ot": "Don crypto au Cameroun : éducation et sécurité alimentaire",
+  "type": "article",
+  "img": "/media/2026-10-Cameroon.jpg",
+  "pub": "2026-08-24T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/don-crypto-centrafrique/": {
+  "t": "Don crypto en Centrafrique : santé, enfance | DonateCrypto",
+  "d": "Un don crypto en Centrafrique finance des centres de santé ruraux et le retour en famille d'enfants, avec MSF et Plan International comme partenaires.",
+  "ot": "Don crypto en Centrafrique : santé rurale et enfance",
+  "type": "article",
+  "img": "/media/2026-10-Centralafricanrepublic.jpg",
+  "pub": "2023-11-25T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/don-crypto-djibouti/": {
+  "t": "Don crypto à Djibouti : 2 causes vérifiées | DonateCrypto",
+  "d": "Un don crypto à Djibouti soutient la prévention du paludisme et l'aide alimentaire aux réfugiés des camps, via des partenaires vérifiés par notre équipe.",
+  "ot": "Don crypto à Djibouti : lutte contre le paludisme et aide alimentaire",
+  "type": "article",
+  "img": "/media/2026-10-Djibouti.jpeg",
+  "pub": "2025-02-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/don-crypto-rdc/": {
+  "t": "Don crypto en RDC : 3 causes vérifiées | DonateCrypto",
+  "d": "Un don crypto en RDC soutient la recherche familiale, le retour des déplacés et l'aide juridique aux communautés minières, via des partenaires vérifiés.",
+  "ot": "Don crypto en RDC : familles déplacées et droits fonciers",
+  "type": "article",
+  "img": "/media/2026-10-Congo-scaled.jpg",
+  "pub": "2025-06-04T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/don-crypto-tchad/": {
+  "t": "Don crypto au Tchad : 4 causes vérifiées | DonateCrypto",
+  "d": "Un don crypto au Tchad soutient l'alphabétisation, la réparation des pompes à eau et la scolarité des filles, via quatre causes et des partenaires vérifiés.",
+  "ot": "Don crypto au Tchad : alphabétisation, eau et scolarité des filles",
+  "type": "article",
+  "img": "/media/2026-10-Chad.JPG.jpeg",
+  "pub": "2024-04-30T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-bolivia/": {
+  "t": "Donar criptomonedas a Bolivia | DonateCrypto",
+  "d": "Cómo donar criptomonedas a Bolivia: apoye a cooperativas de mujeres rurales, sus derechos a la tierra y los corredores de fauna con ONG verificadas.",
+  "ot": "Donar criptomonedas a Bolivia: mujeres rurales, tierra y bosques",
+  "type": "article",
+  "img": "/media/2026-10-Bolivia.webp",
+  "pub": "2025-10-16T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-colombia/": {
+  "t": "Donar criptomonedas a Colombia | DonateCrypto",
+  "d": "Puede donar criptomonedas a Colombia para la educación de niños desplazados, la atención a migrantes y la restitución de tierras, con ONG verificadas.",
+  "ot": "Donar criptomonedas a Colombia: desplazamiento, migración y tierra",
+  "type": "article",
+  "img": "/media/2026-10-Colombia-scaled.jpg",
+  "pub": "2023-09-16T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-costa-rica/": {
+  "t": "Donar criptomonedas a Costa Rica | DonateCrypto",
+  "d": "Al donar criptomonedas a Costa Rica apoya la protección del bosque nuboso de Monteverde y de los nidos de tortugas marinas, con ONG verificadas.",
+  "ot": "Donar criptomonedas a Costa Rica: bosque nuboso y tortugas marinas",
+  "type": "article",
+  "img": "/media/2026-10-Costarica.gif",
+  "pub": "2025-12-05T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-espana/": {
+  "t": "Donar criptomonedas en España | DonateCrypto",
+  "d": "Puedes donar criptomonedas en España para apoyar la sanidad móvil en la España rural y formación en empresas para jóvenes en paro. Sin comisión.",
+  "ot": "Donar criptomonedas en España: sanidad rural y empleo joven",
+  "type": "article",
+  "img": "/media/2026-10-Spain-scaled.jpg",
+  "pub": "2024-08-08T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-guatemala/": {
+  "t": "Donar criptomonedas a Guatemala | DonateCrypto",
+  "d": "Puede donar criptomonedas a Guatemala para apoyar la lectura en idiomas mayas, la formación de jóvenes, el agua en el altiplano y la salud animal.",
+  "ot": "Donar criptomonedas a Guatemala: educación, agua y comunidades rurales",
+  "type": "article",
+  "img": "/media/2026-10-Guatemala.jpg",
+  "pub": "2026-08-27T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-honduras/": {
+  "t": "Donar criptomonedas a Honduras | DonateCrypto",
+  "d": "Al donar criptomonedas a Honduras apoya la consejería, el apoyo escolar y la formación en oficios de Casa Alianza para jóvenes en riesgo de pandillas.",
+  "ot": "Donar criptomonedas a Honduras: oportunidades para la juventud",
+  "type": "article",
+  "img": "/media/2026-10-Honduras-1.jpg",
+  "pub": "2026-01-10T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-mexico/": {
+  "t": "Donar criptomonedas en México | DonateCrypto",
+  "d": "Puedes donar criptomonedas en México para apoyar un albergue para migrantes en Tenosique y la protección de periodistas amenazados. Sin comisión.",
+  "ot": "Donar criptomonedas en México: albergues para migrantes y periodistas",
+  "type": "article",
+  "img": "/media/2026-10-Mexico.jpg",
+  "pub": "2023-07-03T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-peru/": {
+  "t": "Donar criptomonedas en el Perú | DonateCrypto",
+  "d": "Puede donar criptomonedas en el Perú para apoyar la integración de familias venezolanas: documentos, empleo y matrícula escolar. Sin comisión.",
+  "ot": "Donar criptomonedas en el Perú para familias venezolanas",
+  "type": "article",
+  "img": "/media/2026-10-Peru.jpg",
+  "pub": "2023-10-23T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donar-criptomonedas-venezuela/": {
+  "t": "Donar criptomonedas a Venezuela | DonateCrypto",
+  "d": "Puede donar criptomonedas a Venezuela para financiar bolsas de alimentos para hogares y formación para mujeres emprendedoras. Sin comisión.",
+  "ot": "Donar criptomonedas a Venezuela: alimentos y emprendimiento femenino",
+  "type": "article",
+  "img": "/media/2026-10-Venezuela.jpeg",
+  "pub": "2024-11-09T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donare-criptovalute-italia/": {
+  "t": "Donare criptovalute in Italia | DonateCrypto",
+  "d": "Donare criptovalute in Italia: restauri, archivi cinematografici, piccoli musei e casa per i giovani che lasciano le comunità. 4 cause verificate.",
+  "ot": "Donare criptovalute in Italia: 4 cause verificate da sostenere",
+  "type": "article",
+  "img": "/media/2026-10-Italy.jpg",
+  "pub": "2026-09-11T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donasi-kripto-untuk-indonesia/": {
+  "t": "Donasi Kripto untuk Indonesia | DonateCrypto",
+  "d": "Dukung penanganan TBC di pulau terpencil, pengungsi gunung api, terumbu karang, dan hak tanah adat lewat donasi kripto untuk Indonesia tanpa biaya platform.",
+  "ot": "Donasi Kripto untuk Indonesia: 6 Program Lokal yang Bisa Anda Dukung",
+  "type": "article",
+  "img": "/media/2026-10-Indonesia.jpg",
+  "pub": "2026-09-10T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donate-crypto-afghanistan/": {
+  "t": "کمک با ارز دیجیتال به افغانستان | DonateCrypto",
+  "d": "کمک با ارز دیجیتال به افغانستان برای آموزش دختران، قابله‌های آموزش‌دیده، بازسازی چاه‌ها و مهارت‌آموزی زنان؛ از طریق سازمان‌های تأییدشده و بدون فیس پلتفورم.",
+  "ot": "کمک با ارز دیجیتال به افغانستان: آموزش، صحت مادران و آب",
+  "type": "article",
+  "img": "/media/2026-10-Afghanistan.jpg",
+  "pub": "2025-12-16T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-armenia/": {
+  "t": "Հայաստանում կրիպտոարժույթով նվիրատվություն | DonateCrypto",
+  "d": "Հայաստանում կրիպտոարժույթով նվիրատվություն՝ Լեռնային Ղարաբաղից տեղահանված ընտանիքների վարձավճարի և բնակարանային ապահովման համար, առանց հարթակի վճարի։",
+  "ot": "Հայաստանում կրիպտոարժույթով նվիրատվություն՝ բնակարանային աջակցություն",
+  "type": "article",
+  "img": "/media/2026-10-Armenia.jpeg",
+  "pub": "2026-01-09T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-australia/": {
+  "t": "Donate Crypto in Australia: 4 Causes | DonateCrypto",
+  "d": "Donate crypto in Australia to youth mental health, rural aged care, adult education and Aboriginal heritage, through verified partners.",
+  "ot": "Donate Crypto in Australia: 4 Verified Causes to Support",
+  "type": "article",
+  "img": "/media/2026-10-Australia-1.jpg",
+  "pub": "2025-07-27T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-bangladesh/": {
+  "t": "বাংলাদেশে ক্রিপ্টো দান: 5টি উদ্যোগ | DonateCrypto",
+  "d": "বাংলাদেশে ক্রিপ্টো দান করে রোহিঙ্গা শিবিরের শিক্ষা ও আশ্রয়, বন্যা-সহনশীল ল্যাট্রিন, শিশুশ্রম ও বাল্যবিবাহ প্রতিরোধে সহায়তা করুন। কোনো প্ল্যাটফর্ম ফি নেই।",
+  "ot": "বাংলাদেশে ক্রিপ্টো দান: রোহিঙ্গা শিশু, স্যানিটেশন ও কিশোরীদের পাশে",
+  "type": "article",
+  "img": "/media/2026-10-Bangladesh.jpg",
+  "pub": "2025-10-24T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-belarus/": {
+  "t": "Пожертвования криптовалютой для Беларуси | DonateCrypto",
+  "d": "Пожертвования криптовалютой для Беларуси: визиты к одиноким пожилым людям, помощь семьям и правовая защита журналистов. Три проверенных направления.",
+  "ot": "Пожертвования криптовалютой для Беларуси: пожилые, семьи, журналисты",
+  "type": "article",
+  "img": "/media/2026-10-Belarus.jpg",
+  "pub": "2024-11-18T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-bulgaria/": {
+  "t": "Дарение в криптовалута за България | DonateCrypto",
+  "d": "Дарение в криптовалута за България: грижа за възрастни хора в обезлюдяващите се села и опазване на малки археологически обекти. 3 проверени каузи.",
+  "ot": "Дарение в криптовалута за България: възрастни хора и наследство",
+  "type": "article",
+  "img": "/media/2026-10-Bulgaria.jpg",
+  "pub": "2026-08-22T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-cambodia/": {
+  "t": "បរិច្ចាគគ្រីបតូដល់កម្ពុជា | DonateCrypto",
+  "d": "បរិច្ចាគគ្រីបតូដល់កម្ពុជា ដើម្បីគាំទ្រការបោសសម្អាតមីន និងការអប់រំកុមារអំពីហានិភ័យនៃមីន។",
+  "ot": "បរិច្ចាគគ្រីបតូដល់កម្ពុជា៖ គាំទ្រការបោសសម្អាតមីន",
+  "type": "article",
+  "img": "/media/2026-10-Cambodia-1.jpg",
+  "pub": "2023-03-23T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-canada/": {
+  "t": "Donate Crypto in Canada: 4 Causes | DonateCrypto",
+  "d": "Donate crypto in Canada to specialist-care travel, rent help, youth homelessness prevention and harm reduction, via verified charities.",
+  "ot": "Donate Crypto in Canada: 4 Verified Causes to Support",
+  "type": "article",
+  "img": "/media/2026-10-Canada.jpg",
+  "pub": "2022-09-15T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-ethiopia/": {
+  "t": "ለኢትዮጵያ በክሪፕቶ መለገስ | DonateCrypto",
+  "d": "ለኢትዮጵያ በክሪፕቶ መለገስ ከፈለጉ በድርቅ ለተጎዱ ልጆች ጊዜያዊ የመማሪያ ክፍሎችን፣ ተጨማሪ ምግብንና የጉድጓድ ውሃን ይደግፉ። የመድረክ ክፍያ የለም፤ እያንዳንዱ ልገሳ በብሎክቼይን ላይ ይታያል፤ ደረሰኝም ይላክልዎታል።",
+  "ot": "ለኢትዮጵያ በክሪፕቶ መለገስ፦ ለትምህርት፣ ለአመጋገብና ለውሃ",
+  "type": "article",
+  "img": "/media/2026-10-Ethiopia.webp",
+  "pub": "2025-05-12T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-ghana/": {
+  "t": "Donate Crypto to Ghana: 4 Causes | DonateCrypto",
+  "d": "Donate crypto to Ghana for rural boreholes, STEM labs, trade apprenticeships and coastal clean-ups, handled by verified Ghanaian partners.",
+  "ot": "Donate Crypto to Ghana: 4 Verified Causes You Can Support",
+  "type": "article",
+  "img": "/media/2026-10-Ghana.jpg",
+  "pub": "2023-07-09T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-greece/": {
+  "t": "Δωρεά σε κρυπτονομίσματα στην Ελλάδα | DonateCrypto",
+  "d": "Δωρεά σε κρυπτονομίσματα στην Ελλάδα: στέγαση μετά τις πυρκαγιές, αντιπυρικές ζώνες, επισκευές σπιτιών και έγκαιρη προειδοποίηση για πλημμύρες.",
+  "ot": "Δωρεά σε κρυπτονομίσματα στην Ελλάδα: πυρκαγιές και πλημμύρες",
+  "type": "article",
+  "img": "/media/2026-10-Greece.jpg",
+  "pub": "2026-04-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-india/": {
+  "t": "भारत में क्रिप्टो दान: 8 सत्यापित कार्य | DonateCrypto",
+  "d": "भारत में क्रिप्टो दान से टीबी उपचार, भूजल, बाढ़ राहत, बच्चों की सुरक्षा और बंधुआ मज़दूरों की क़ानूनी मदद का सहयोग करें। कोई प्लेटफ़ॉर्म शुल्क नहीं।",
+  "ot": "भारत में क्रिप्टो दान: 8 सत्यापित कार्यों में सहयोग करें",
+  "type": "article",
+  "img": "/media/2026-10-India.jpg",
+  "pub": "2026-07-05T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-israel/": {
+  "t": "תרומת קריפטו לישראל | DonateCrypto",
+  "d": "תרומת קריפטו לישראל לסיוע במזון לקשישים ולמשפחות, למפגשי נוער יהודים וערבים ולשימור האריגה הבדואית בנגב – דרך ארגונים מאומתים וללא עמלת פלטפורמה.",
+  "ot": "תרומת קריפטו לישראל: שלושה מיזמים קהילתיים שאפשר לתמוך בהם",
+  "type": "article",
+  "img": "/media/2026-10-Israel.jpg",
+  "pub": "2026-05-06T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-japan/": {
+  "t": "日本へ暗号資産で寄付する方法 | DonateCrypto",
+  "d": "日本へ暗号資産で寄付し、一人暮らしの高齢者への食事宅配や見守り訪問、働く母親のための保育、認知症研究を支える4つの活動を応援できます。",
+  "ot": "日本へ暗号資産で寄付：高齢者と子育て家庭を支える4つの活動",
+  "type": "article",
+  "img": "/media/2026-10-Japan.jpeg",
+  "pub": "2026-02-26T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-jordan/": {
+  "t": "التبرع بالعملات المشفرة للأردن | DonateCrypto",
+  "d": "التبرع بالعملات المشفرة للأردن لدعم اللاجئين والمجتمعات المضيفة: إيجار، وغذاء، ومساعدات شتوية، وأبحاث صحية عبر منظمات تحقق منها فريقنا.",
+  "ot": "التبرع بالعملات المشفرة للأردن: دعم اللاجئين والمجتمعات المضيفة",
+  "type": "article",
+  "img": "/media/2026-10-Jordan.jpg",
+  "pub": "2023-09-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-lebanon/": {
+  "t": "التبرع بالعملات المشفرة للبنان | DonateCrypto",
+  "d": "التبرع بالعملات المشفرة للبنان لدعم الرعاية الصحية الأولية ومساندة الأسر النازحة، عبر جمعية عامل الدولية التي تحقق منها فريقنا، ومن دون رسوم منصة.",
+  "ot": "التبرع بالعملات المشفرة للبنان: الرعاية الصحية ودعم الأسر النازحة",
+  "type": "article",
+  "img": "/media/2026-10-Lebanon.jpg",
+  "pub": "2024-05-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-malawi/": {
+  "t": "Donate Crypto to Malawi: 4 Causes | DonateCrypto",
+  "d": "Donate crypto to Malawi for community health workers, farm irrigation, rural youth training and village solar, through verified partners.",
+  "ot": "Donate Crypto to Malawi: 4 Verified Causes You Can Support",
+  "type": "article",
+  "img": "/media/2026-10-Malawi.jpg",
+  "pub": "2025-07-06T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-morocco/": {
+  "t": "التبرع بالعملات المشفرة للمغرب | DonateCrypto",
+  "d": "التبرع بالعملات المشفرة للمغرب لدعم أسر الحوز المتضررة من زلزال 2023: مأوى مؤقت، وإعادة إعمار مقاوم للزلازل، ومنح إعادة البناء، عبر منظمات موثّقة.",
+  "ot": "التبرع بالعملات المشفرة للمغرب: دعم قرى الحوز بعد الزلزال",
+  "type": "article",
+  "img": "/media/2026-10-Morocco.jpeg",
+  "pub": "2024-05-30T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-myanmar/": {
+  "t": "မြန်မာနိုင်ငံအတွက် Crypto ဖြင့် လှူဒါန်းခြင်း | DonateCrypto",
+  "d": "မြန်မာနိုင်ငံအတွက် Crypto ဖြင့် လှူဒါန်း၍ နေရပ်စွန့်ခွာသူ၊ အကျဉ်းသားမိသားစုနှင့် သက်ကြီးရွယ်အိုများကို ကူညီပါ။",
+  "ot": "မြန်မာနိုင်ငံအတွက် Crypto ဖြင့် လှူဒါန်းခြင်း - ပံ့ပိုးနိုင်သော လုပ်ငန်း 3 ခု",
+  "type": "article",
+  "img": "/media/2026-10-Myanmar.jpg",
+  "pub": "2026-04-13T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-nepal/": {
+  "t": "नेपालमा क्रिप्टो दान: 4 प्रमाणित कार्यक्रम | DonateCrypto",
+  "d": "नेपालमा क्रिप्टो दान गरी भूकम्प प्रभावित विद्यालय, विदेश जाने महिलाको सुरक्षा, एकल महिलाको सम्पत्ति अधिकार र हिमाली जलाधारमा सहयोग गर्नुहोस्।",
+  "ot": "नेपालमा क्रिप्टो दान: विद्यालय, महिला अधिकार र हिमाली जलाधार",
+  "type": "article",
+  "img": "/media/2026-10-Nepal.jpg",
+  "pub": "2026-08-12T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-nigeria/": {
+  "t": "Donate Crypto to Nigeria: 6 Causes | DonateCrypto",
+  "d": "Donate crypto to Nigeria for TB screening, girls' STEM, school toilets, boreholes, women's loans and sickle cell research via verified partners.",
+  "ot": "Donate Crypto to Nigeria: 6 Verified Causes You Can Support",
+  "type": "article",
+  "img": "/media/2026-10-Nigeria.webp",
+  "pub": "2026-05-24T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-pakistan/": {
+  "t": "پاکستان کے لیے کرپٹو عطیہ | DonateCrypto",
+  "d": "پاکستان کے لیے کرپٹو عطیہ: افغان مہاجر بچوں کی تعلیم اور سیلاب سے متاثرہ خاندانوں کے گھروں کی تعمیرِ نو۔ تصدیق شدہ تنظیمیں، کوئی پلیٹ فارم فیس نہیں۔",
+  "ot": "پاکستان کے لیے کرپٹو عطیہ: افغان بچوں کی تعلیم اور سیلاب متاثرین",
+  "type": "article",
+  "img": "/media/2026-10-Pakistan.jpg",
+  "pub": "2025-09-13T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-palestine/": {
+  "t": "التبرع بالعملات المشفرة لفلسطين | DonateCrypto",
+  "d": "التبرع بالعملات المشفرة لفلسطين لأربع قضايا: المياه والصرف الصحي في غزة، والمأوى، والدعم النفسي للأطفال، والصحة العامة، عبر منظمات موثّقة.",
+  "ot": "التبرع بالعملات المشفرة لفلسطين: المياه والمأوى ودعم الأطفال في غزة",
+  "type": "article",
+  "img": "/media/2026-10-Palestine-scaled.jpg",
+  "pub": "2025-09-30T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donate-crypto-png/": {
+  "t": "Donate Crypto to PNG: Remote Mothers | DonateCrypto",
+  "d": "Donate crypto to PNG to fund low-cost antenatal, postnatal and child health care for mothers in Papua New Guinea, via a verified local NGO.",
+  "ot": "Donate Crypto to PNG: Support Mothers in Papua New Guinea",
+  "type": "article",
+  "img": "/media/2026-10-PapuaNewGuinea.webp",
+  "pub": "2023-07-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-south-africa/": {
+  "t": "Donate Crypto to South Africa: 4 Causes | DonateCrypto",
+  "d": "Donate crypto to South Africa for TB and HIV care, township clinics, surplus food relief and school meals, handled by verified South African partners.",
+  "ot": "Donate Crypto to South Africa: 4 Verified Causes to Support",
+  "type": "article",
+  "img": "/media/2026-10-Southafrica-1-scaled.jpg",
+  "pub": "2026-04-14T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-south-korea/": {
+  "t": "대한민국에 암호화폐 기부하는 방법 | DonateCrypto",
+  "d": "대한민국에 암호화폐 기부로 노인 빈곤, 일하는 여성의 권리, 육아로 인한 경력 단절 문제에 대응하는 3가지 활동을 지원할 수 있습니다.",
+  "ot": "대한민국에 암호화폐 기부하기: 노인과 일하는 여성을 돕는 3가지 방법",
+  "type": "article",
+  "img": "/media/2026-10-Southkorea.jpg",
+  "pub": "2025-05-03T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-south-sudan/": {
+  "t": "Donate Crypto to South Sudan: 3 Causes | DonateCrypto",
+  "d": "Donate crypto to South Sudan for child nutrition, trained midwives and community reading rooms, handled by verified partners with offices in Juba.",
+  "ot": "Donate Crypto to South Sudan: 3 Verified Causes to Support",
+  "type": "article",
+  "img": "/media/2026-10-Southsudan.jpg",
+  "pub": "2022-03-07T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:38+00:00"
+ },
+ "/donate-by-country/donate-crypto-sri-lanka/": {
+  "t": "ශ්‍රී ලංකාවට ක්‍රිප්ටෝ පරිත්‍යාග | DonateCrypto",
+  "d": "ශ්‍රී ලංකාවට ක්‍රිප්ටෝ පරිත්‍යාග කර, ආර්ථික අර්බුදයෙන් තවමත් ගොඩ එමින් සිටින අඩු ආදායම්ලාභී පවුල්වල ආහාර සහායට දායක වන්න. වේදිකා ගාස්තුවක් නැත.",
+  "ot": "ශ්‍රී ලංකාවට ක්‍රිප්ටෝ පරිත්‍යාග: පවුල්වල ආහාර සුරක්ෂිතතාවට සහාය",
+  "type": "article",
+  "img": "/media/2026-10-SriLanka.jpg",
+  "pub": "2025-02-25T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-sudan/": {
+  "t": "التبرع بالعملات الرقمية للسودان | DonateCrypto",
+  "d": "التبرع بالعملات الرقمية للسودان لدعم الرعاية الجراحية ومكافحة الملاريا والإغاثة الغذائية والمأوى، عبر منظمات شريكة تحقّق منها فريقنا ودون رسوم منصة.",
+  "ot": "التبرع بالعملات الرقمية للسودان: أربع قضايا موثّقة يمكنك دعمها",
+  "type": "article",
+  "img": "/media/2026-10-Sudan.webp",
+  "pub": "2026-09-18T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donate-crypto-syria/": {
+  "t": "التبرع بالعملات الرقمية لسوريا | DonateCrypto",
+  "d": "التبرع بالعملات الرقمية لسوريا لإصلاح شبكات المياه في مناطق العودة وتوفير مستلزمات الشتاء للأسر في المخيمات، دون رسوم منصة وعبر شركاء تحقّقنا منهم.",
+  "ot": "التبرع بالعملات الرقمية لسوريا: المياه للعائدين والدفء في الشتاء",
+  "type": "article",
+  "img": "/media/2026-10-Syria.webp",
+  "pub": "2021-10-04T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:38+00:00"
+ },
+ "/donate-by-country/donate-crypto-thailand/": {
+  "t": "บริจาคคริปโตเพื่อประเทศไทย | DonateCrypto",
+  "d": "บริจาคคริปโตเพื่อประเทศไทย ช่วยดูแลช้างที่ปลดระวาง ผู้เสียหายจากการค้ามนุษย์ และผู้ประสบภัยน้ำท่วม",
+  "ot": "บริจาคคริปโตเพื่อประเทศไทย: ช่วยช้าง ผู้เสียหาย และผู้ประสบภัยน้ำท่วม",
+  "type": "article",
+  "img": "/media/2026-10-Thailand.jpg",
+  "pub": "2024-08-20T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-tunisia/": {
+  "t": "التبرع بالعملات الرقمية لتونس | DonateCrypto",
+  "d": "التبرع بالعملات الرقمية لتونس لدعم تكوين الشباب العاطلين عن العمل وصيانة مستجمعات المياه ومكافحة الانجراف، دون رسوم منصة وعبر شركاء تحقّقنا منهم.",
+  "ot": "التبرع بالعملات الرقمية لتونس: تشغيل الشباب وحماية الأراضي",
+  "type": "article",
+  "img": "/media/2026-10-Tunisia.jpeg",
+  "pub": "2025-12-12T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-tuvalu/": {
+  "t": "Donate Crypto to Tuvalu: Climate Adaptation | DonateCrypto",
+  "d": "Donate crypto to Tuvalu's coastal protection and raised-land work, where land sits barely above the sea. No platform fee.",
+  "ot": "Donate Crypto to Tuvalu: Supporting Climate Adaptation",
+  "type": "article",
+  "img": "/media/2026-10-Tuvalu.jpg",
+  "pub": "2023-06-03T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donate-crypto-uganda/": {
+  "t": "Donate Crypto to Uganda: Refugee Health | DonateCrypto",
+  "d": "Uganda hosts close to two million refugees and asylum-seekers. Donate crypto to Uganda for health posts in its settlements, with no platform fee.",
+  "ot": "Donate Crypto to Uganda: Health Care in Refugee Settlements",
+  "type": "article",
+  "img": "/media/2026-10-Uganda.jpg",
+  "pub": "2026-07-11T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-uk-charities/": {
+  "t": "Donate Crypto to UK Charities: 19 Causes | DonateCrypto",
+  "d": "Donate crypto to UK charities tackling NHS waits, food bank demand, homelessness and more. 19 verified causes, no platform fee.",
+  "ot": "Donate Crypto to UK Charities: 19 Verified Causes",
+  "type": "article",
+  "img": "/media/2026-10-UnitedKingdom.webp",
+  "pub": "2026-06-05T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-ukraine/": {
+  "t": "Пожертви криптовалютою для України | DonateCrypto",
+  "d": "Пожертви криптовалютою для України: допомога літнім людям у прифронтових громадах, прихисток для переміщених родин, реабілітація ветеранів.",
+  "ot": "Пожертви криптовалютою для України: 5 перевірених напрямів",
+  "type": "article",
+  "img": "/media/2026-10-Ukraine-scaled.jpg",
+  "pub": "2026-09-27T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donate-crypto-us-charities/": {
+  "t": "Donate Crypto to US Charities: 24 Causes | DonateCrypto",
+  "d": "Donate crypto to US charities working on homelessness, overdose prevention, veterans, education and more. 24 verified causes, no platform fee.",
+  "ot": "Donate Crypto to US Charities: 24 Verified Causes",
+  "type": "article",
+  "img": "/media/2026-10-UnitedStates.jpg",
+  "pub": "2026-08-20T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donate-crypto-vanuatu/": {
+  "t": "Donate Crypto to Vanuatu: Safer Homes | DonateCrypto",
+  "d": "Three severe cyclones hit Vanuatu in 2023 alone. Donate crypto to Vanuatu to help island families rebuild homes that can withstand the next storm.",
+  "ot": "Donate Crypto to Vanuatu: Cyclone-Resilient Homes",
+  "type": "article",
+  "img": "/media/2026-10-Vanuatu.jpg",
+  "pub": "2024-07-14T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donate-crypto-yemen/": {
+  "t": "التبرع بالعملات الرقمية لليمن | DonateCrypto",
+  "d": "التبرع بالعملات الرقمية لليمن لدعم علاج سوء التغذية لدى الأطفال والكشف المبكر عنه والوقاية من الكوليرا، دون رسوم منصة وعبر شركاء تحقّقنا منهم.",
+  "ot": "التبرع بالعملات الرقمية لليمن: تغذية الأطفال والوقاية من الكوليرا",
+  "type": "article",
+  "img": "/media/2026-10-Yemen.jpg",
+  "pub": "2026-05-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/donate-crypto-zambia/": {
+  "t": "Donate Crypto to Zambia: 4 Causes | DonateCrypto",
+  "d": "Donate crypto to Zambia: conservation farming training, rangers protecting elephants, veterinary care and rural journalists. No platform fee.",
+  "ot": "Donate Crypto to Zambia: Farmers, Wildlife and Local News",
+  "type": "article",
+  "img": "/media/2026-10-Zambia.jpg",
+  "pub": "2026-09-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:32+00:00"
+ },
+ "/donate-by-country/donate-crypto-zimbabwe/": {
+  "t": "Donate Crypto to Zimbabwe: Drought Recovery | DonateCrypto",
+  "d": "The 2024 drought destroyed more than half of Zimbabwe's harvest. Donate crypto to Zimbabwe for drought-tolerant seed and small-scale irrigation.",
+  "ot": "Donate Crypto to Zimbabwe: Seeds for Drought Recovery",
+  "type": "article",
+  "img": "/media/2026-10-Zimbabwe-scaled.jpg",
+  "pub": "2026-07-13T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/donatii-criptomonede-moldova/": {
+  "t": "Donații în criptomonede pentru Moldova | DonateCrypto",
+  "d": "Donații în criptomonede pentru Moldova: sprijiniți îngrijirea copiilor în familie și plantarea de păduri într-o țară cu o suprafață împădurită redusă.",
+  "ot": "Donații în criptomonede pentru Moldova: copii și păduri",
+  "type": "article",
+  "img": "/media/2026-10-Moldova.jpg",
+  "pub": "2025-07-08T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donatii-criptomonede-romania/": {
+  "t": "Donații în criptomonede pentru România | DonateCrypto",
+  "d": "Donații în criptomonede pentru România: sprijiniți sterilizarea câinilor fără stăpân și vizitele la domiciliu pentru vârstnicii din satele care se golesc.",
+  "ot": "Donații în criptomonede pentru România: animale și vârstnici",
+  "type": "article",
+  "img": "/media/2026-10-Romania.jpg",
+  "pub": "2025-04-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donera-kryptovaluta-sverige/": {
+  "t": "Donera kryptovaluta i Sverige | DonateCrypto",
+  "d": "Donera kryptovaluta i Sverige: stöd 4 granskade ändamål inom demensvård, psykiatri i glesbygd och mat till hushåll med små marginaler.",
+  "ot": "Donera kryptovaluta i Sverige: 4 granskade ändamål",
+  "type": "article",
+  "img": "/media/2026-10-Sweden.jpg",
+  "pub": "2025-07-04T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donner-cryptomonnaies-france/": {
+  "t": "Donner en cryptomonnaies en France | DonateCrypto",
+  "d": "Donner en cryptomonnaies en France aide l'hébergement d'urgence, les cours de français pour jeunes réfugiés, le mentorat et le chauffage des aînés.",
+  "ot": "Donner en cryptomonnaies en France : 4 causes solidaires vérifiées",
+  "type": "article",
+  "img": "/media/2026-10-France.jpg",
+  "pub": "2025-05-14T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donner-cryptomonnaies-haiti/": {
+  "t": "Donner en cryptomonnaies en Haïti | DonateCrypto",
+  "d": "Donner en cryptomonnaies en Haïti, c'est soutenir la riposte au choléra, l'aide juridique aux familles déplacées et la sécurité des journalistes.",
+  "ot": "Donner en cryptomonnaies en Haïti : choléra, droits et presse libre",
+  "type": "article",
+  "img": "/media/2026-10-Haiti.jpeg",
+  "pub": "2025-03-20T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:36+00:00"
+ },
+ "/donate-by-country/donner-cryptomonnaies-madagascar/": {
+  "t": "Donner en cryptomonnaies à Madagascar | DonateCrypto",
+  "d": "Donner en cryptomonnaies à Madagascar finance l'aide alimentaire, la nutrition et la résilience face à la sécheresse pour les familles du Grand Sud.",
+  "ot": "Donner en cryptomonnaies à Madagascar contre la faim dans le Grand Sud",
+  "type": "article",
+  "img": "/media/2026-10-Madagascar.jpg",
+  "pub": "2024-02-01T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/donner-cryptomonnaies-mali/": {
+  "t": "Donner en cryptomonnaies au Mali | DonateCrypto",
+  "d": "Donner en cryptomonnaies au Mali : scolarité des filles, enseignants ruraux, postes de santé et forages solaires, à travers 4 causes vérifiées.",
+  "ot": "Donner en cryptomonnaies au Mali : éducation, santé et eau potable",
+  "type": "article",
+  "img": "/media/2026-10-Mali.jpeg",
+  "pub": "2025-10-31T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/donner-cryptomonnaies-niger/": {
+  "t": "Donner en cryptomonnaies au Niger | DonateCrypto",
+  "d": "Donner en cryptomonnaies au Niger : rations d'urgence pour les déplacés, lutte contre le mariage d'enfants et coopératives de femmes, 3 causes vérifiées.",
+  "ot": "Donner en cryptomonnaies au Niger : alimentation et droits des filles",
+  "type": "article",
+  "img": "/media/2026-10-Niger.jpeg",
+  "pub": "2026-06-15T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/krypto-spenden-deutschland/": {
+  "t": "In Deutschland Krypto spenden | DonateCrypto",
+  "d": "In Deutschland Krypto spenden: 9 geprüfte Projekte zu Wohnungslosigkeit, Pflege und Ausbildung – mit Bitcoin, Ethereum oder USDT, ohne Plattformgebühr.",
+  "ot": "In Deutschland Krypto spenden: 9 geprüfte Projekte im Überblick",
+  "type": "article",
+  "img": "/media/2026-10-Germany.jpeg",
+  "pub": "2026-07-19T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:33+00:00"
+ },
+ "/donate-by-country/ku-deeq-crypto-soomaaliya/": {
+  "t": "Ku deeq crypto Soomaaliya | DonateCrypto",
+  "d": "Ku deeq crypto Soomaaliya oo taageer daaweynta carruurta nafaqo-darrada qabta iyo biyaha xeryaha barakacayaasha. Khidmad madal ma jirto.",
+  "ot": "Ku deeq crypto Soomaaliya: daaweynta nafaqo-darrada iyo biyaha",
+  "type": "article",
+  "img": "/media/2026-10-Somalia.jpg",
+  "pub": "2025-05-13T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/kuchangia-kwa-crypto-kenya/": {
+  "t": "Kuchangia kwa crypto nchini Kenya | DonateCrypto",
+  "d": "Kuchangia kwa crypto nchini Kenya: saidia makazi yasiyo rasmi, vijana waliotoka malezi ya kitaasisi, wazee vijijini na tiba ya uraibu, bila ada ya jukwaa.",
+  "ot": "Kuchangia kwa crypto nchini Kenya: makazi salama na matibabu ya uraibu",
+  "type": "article",
+  "img": "/media/2026-10-Kenya.jpg",
+  "pub": "2025-05-04T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/donate-by-country/kuchangia-kwa-crypto-tanzania/": {
+  "t": "Kuchangia kwa crypto nchini Tanzania | DonateCrypto",
+  "d": "Kuchangia kwa crypto nchini Tanzania husaidia kulipia sare, vifaa vya shule na bweni kwa wasichana kupitia CAMFED. Hakuna ada ya jukwaa.",
+  "ot": "Kuchangia kwa crypto nchini Tanzania: elimu ya sekondari kwa wasichana",
+  "type": "article",
+  "img": "/media/2026-10-Tanzania.jpg",
+  "pub": "2022-08-18T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:37+00:00"
+ },
+ "/donate-by-country/lahjoita-kryptovaluuttaa-suomessa/": {
+  "t": "Lahjoita kryptovaluuttaa Suomessa | DonateCrypto",
+  "d": "Lahjoita kryptovaluuttaa Suomessa: tue nuorten työllistymistä, mielenterveystyötä ja suoluontoa Bitcoinilla, Ethereumilla tai USDT:llä ilman palvelumaksua.",
+  "ot": "Lahjoita kryptovaluuttaa Suomessa: 3 tarkastettua kohdetta",
+  "type": "article",
+  "img": "/media/2026-10-Finland.jpeg",
+  "pub": "2026-02-21T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/mag-donate-ng-crypto-sa-pilipinas/": {
+  "t": "Mag-donate ng Crypto sa Pilipinas | DonateCrypto",
+  "d": "Mag-donate ng crypto sa Pilipinas para sa mga bangkang pampaaralan sa liblib na isla, paghahanda sa bagyo, at malayang pamamahayag. Walang platform fee.",
+  "ot": "Mag-donate ng Crypto sa Pilipinas: 4 na Layuning Puwedeng Suportahan",
+  "type": "article",
+  "img": "/media/2026-10-Phillipines.jpg",
+  "pub": "2026-01-05T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:34+00:00"
+ },
+ "/donate-by-country/quyen-gop-tien-dien-tu-viet-nam/": {
+  "t": "Quyên góp tiền điện tử cho Việt Nam | DonateCrypto",
+  "d": "Quyên góp tiền điện tử cho Việt Nam để hỗ trợ bể chứa và lọc nước mưa cho các hộ gia đình ở Đồng bằng sông Cửu Long, nơi hạn mặn làm hỏng nước giếng.",
+  "ot": "Quyên góp tiền điện tử cho Việt Nam: nước sạch cho miền Tây",
+  "type": "article",
+  "img": "/media/2026-10-Vietnam.jpg",
+  "pub": "2022-01-20T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:38+00:00"
+ },
+ "/donate-by-country/turkiyeye-kripto-bagis/": {
+  "t": "Türkiye'ye Kripto Bağış | DonateCrypto",
+  "d": "Türkiye'ye kripto bağış: 2023 depremlerinden sonra hâlâ geçici barınmada yaşayan ailelerin kalıcı konuta geçişini platform ücreti olmadan destekleyin.",
+  "ot": "Türkiye'ye Kripto Bağış: Depremzedelerin Kalıcı Konutuna Destek",
+  "type": "article",
+  "img": "/media/2026-10-Turkey.jpg",
+  "pub": "2025-07-22T10:00:00+00:00",
+  "mod": "2026-10-12T16:00:35+00:00"
+ },
+ "/editorial-policy/": {
+  "t": "Editorial Policy | DonateCrypto",
+  "d": "How DonateCrypto researches, fact-checks, reviews and corrects its crypto donation guides, and the sources we rely on.",
+  "ot": "Editorial Policy: How We Write and Update Our Guides",
+  "type": "article",
+  "mod": "2026-10-08T12:51:57+00:00"
+ },
+ "/faq/": {
+  "t": "Frequently Asked Questions - DonateCrypto",
+  "d": "Answers on donating crypto, taxes and receipts, how causes are vetted, and how DonateCrypto works — search or browse by topic.",
+  "type": "article",
+  "mod": "2026-10-12T16:16:05+00:00"
+ },
+ "/for-nonprofits/": {
+  "t": "Apply to Accept Crypto Donations | DonateCrypto for Nonprofits - DonateCrypto",
+  "d": "Get your registered nonprofit or verified cause listed on DonateCrypto — 0% platform fee, no crypto experience needed, worldwide eligibility. Apply free.",
+  "type": "article",
+  "mod": "2026-10-12T16:20:16+00:00"
+ },
+ "/guides/": {
+  "t": "Crypto Donation Guides | DonateCrypto",
+  "d": "Step-by-step guides to donating crypto to charity: sending each coin, choosing the right network, finding your transaction ID, receipts and avoiding scams.",
+  "ot": "Crypto Donation Guides",
+  "type": "article",
+  "mod": "2026-10-08T12:45:31+00:00"
+ },
+ "/guides/convert-altcoins-before-donating/": {
+  "t": "Convert Litecoin, Cardano, TON & Other Coins to Donate | DonateCrypto",
+  "d": "Hold LTC, ADA, TON, DOT, AVAX, XLM or BCH? How to convert them to a coin we accept before donating, which coins need a deposit memo, and the address mix-ups to avoid.",
+  "ot": "Litecoin, Cardano, TON and Other Coins: Converting Before You Donate",
+  "type": "article",
+  "mod": "2026-10-12T10:49:05+00:00"
+ },
+ "/guides/convert-stablecoins-network/": {
+  "t": "Convert USDT or USDC to Another Network (TRC-20, ERC-20) | DonateCrypto",
+  "d": "Move USDT to TRON (TRC-20) or USDC to Ethereum before donating: via an exchange or Circle's CCTP, plus USDC.e, Binance-Peg USDT and USDT0 explained.",
+  "ot": "USDT or USDC on the Wrong Network? How to Convert It",
+  "type": "article",
+  "mod": "2026-10-12T10:47:21+00:00"
+ },
+ "/guides/crypto-charity-scams/": {
+  "t": "Crypto Charity Scams: How to Spot Them and Give Safely",
+  "d": "How to spot crypto charity scams: fake disaster appeals, impersonated charities, doubling giveaways, address poisoning and recovery scams. Check a charity and report fraud.",
+  "type": "article",
+  "mod": "2026-10-08T16:21:38+00:00"
+ },
+ "/guides/crypto-donation-receipt/": {
+  "t": "Crypto Donation Receipt: What It Shows & IRS Rules | DonateCrypto",
+  "d": "What your crypto donation receipt shows, why it lists coins not dollars, the IRS rules it meets ($250 acknowledgment, Form 8283, appraisals) and how to get a lost receipt.",
+  "ot": "Your Crypto Donation Receipt: What It Shows and How to Use It",
+  "type": "article",
+  "mod": "2026-10-10T12:09:23+00:00"
+ },
+ "/guides/crypto-donation-tax-us/": {
+  "t": "Crypto Donations and US Taxes: Deductions, Form 8283",
+  "d": "How US tax deductions work for crypto donations: fair market value vs basis, giving vs selling first, Form 8283, the $5,000 appraisal rule and 2026 changes.",
+  "ot": "Crypto Donations and US Taxes: A Donor's Guide",
+  "type": "article",
+  "mod": "2026-10-08T16:19:03+00:00"
+ },
+ "/guides/donate-crypto-anonymously/": {
+  "t": "Can You Donate Crypto Anonymously? Privacy & Tax | DonateCrypto",
+  "d": "How anonymous a crypto donation really is: what we ask for, what blockchains and exchanges can see, the tax trade-off of giving without a receipt, and legal privacy steps.",
+  "ot": "Can You Donate Crypto Anonymously?",
+  "type": "article",
+  "mod": "2026-10-10T12:10:12+00:00"
+ },
+ "/guides/donate-crypto-from-binance/": {
+  "t": "How to Donate Crypto from Binance to Charity | DonateCrypto",
+  "d": "Donate crypto from Binance step by step: the right network for each coin (TRC20, ERC20, BEP20), fees, the XRP memo, security checks and where to find your TxID.",
+  "ot": "How to Donate Crypto from Binance",
+  "type": "article",
+  "mod": "2026-10-10T11:32:49+00:00"
+ },
+ "/guides/donate-crypto-from-coinbase/": {
+  "t": "How to Donate Crypto from Coinbase to Charity | DonateCrypto",
+  "d": "Donate crypto from Coinbase step by step: which coins and networks work, avoiding Base and Lightning by mistake, purchase holds, fees and finding your transaction ID.",
+  "ot": "How to Donate Crypto from Coinbase",
+  "type": "article",
+  "mod": "2026-10-10T11:32:22+00:00"
+ },
+ "/guides/donate-crypto-from-hardware-wallet/": {
+  "t": "Donate Crypto from Ledger, Trezor or Exodus | DonateCrypto",
+  "d": "How to donate from a Ledger, Trezor or Exodus wallet: which coins each supports, checking the address on your device, fees, finding the transaction ID and avoiding phishing.",
+  "ot": "How to Donate Crypto from Ledger, Trezor or Exodus",
+  "type": "article",
+  "mod": "2026-10-12T10:45:26+00:00"
+ },
+ "/guides/donate-crypto-from-metamask/": {
+  "t": "How to Donate Crypto from MetaMask to Charity | DonateCrypto",
+  "d": "Donate from MetaMask: ETH, USDC, BNB, SOL, BTC, TRX and USDT on the right network, gas and Gas Station, speed up a stuck send, and find your transaction ID.",
+  "ot": "How to Donate Crypto from MetaMask",
+  "type": "article",
+  "mod": "2026-10-10T11:32:01+00:00"
+ },
+ "/guides/donate-crypto-from-trust-wallet/": {
+  "t": "How to Donate Crypto from Trust Wallet to Charity | DonateCrypto",
+  "d": "Donate from Trust Wallet: pick USDT on TRON and the right network for each coin, fees and FlexGas, XRP and Bitcoin tips, find your transaction hash, avoid fake support.",
+  "ot": "How to Donate Crypto from Trust Wallet",
+  "type": "article",
+  "mod": "2026-10-10T11:31:35+00:00"
+ },
+ "/guides/donating-from-outside-the-us/": {
+  "t": "Donating Crypto to a US Charity from the UK, Canada or Australia | DonateCrypto",
+  "d": "Giving crypto to a US charity from abroad: Gift Aid, UK capital gains, Canada's 75% US-income rule, Australia's DGR rules, the EU, and US citizens living overseas.",
+  "ot": "Donating Crypto from Outside the US: Tax in the UK, Canada, Australia and Elsewhere",
+  "type": "article",
+  "mod": "2026-10-12T10:51:30+00:00"
+ },
+ "/guides/find-transaction-id/": {
+  "t": "How to Find Your Transaction ID (TXID) | DonateCrypto",
+  "d": "Find your crypto transaction ID (TXID or hash) in Coinbase, Binance, Kraken, OKX, Bybit, MetaMask, Phantom, Trust Wallet, Exodus and Ledger.",
+  "ot": "How to Find Your Transaction ID (TXID) After Donating Crypto",
+  "type": "article",
+  "mod": "2026-10-08T16:17:22+00:00"
+ },
+ "/guides/hold-a-coin-we-dont-accept/": {
+  "t": "Donating a Crypto We Don't Accept? Your Options | DonateCrypto",
+  "d": "Hold crypto that isn't on our list? How to convert it to a coin we accept, what swapping costs in fees and tax, and the safest route for stablecoins, tokens and other coins.",
+  "ot": "Hold a Coin We Don't Accept? Your Options",
+  "type": "article",
+  "mod": "2026-10-12T10:46:43+00:00"
+ },
+ "/guides/how-to-donate-bitcoin/": {
+  "t": "How to Donate Bitcoin (BTC) to Charity | DonateCrypto",
+  "d": "How to donate bitcoin: send on the Bitcoin network (not Lightning or BEP-20), choose the right fee, fix a stuck transaction and get your tax receipt.",
+  "ot": "How to Donate Bitcoin (BTC) to Charity",
+  "type": "article",
+  "mod": "2026-10-08T15:33:27+00:00"
+ },
+ "/guides/how-to-donate-bnb/": {
+  "t": "How to Donate BNB to Charity (BNB Smart Chain) | DonateCrypto",
+  "d": "How to donate BNB: choose BNB Smart Chain (BEP-20), not opBNB, Ethereum or BEP-2. Step-by-step for exchanges and MetaMask, fees and address safety.",
+  "ot": "How to Donate BNB to Charity",
+  "type": "article",
+  "mod": "2026-10-10T11:05:34+00:00"
+ },
+ "/guides/how-to-donate-crypto/": {
+  "t": "How to Donate Crypto to Charity: Step-by-Step Guide",
+  "d": "How to donate crypto to charity: pick a cause, send on the right network, confirm with your transaction ID and get a tax receipt. No platform fee.",
+  "ot": "How to Donate Crypto to Charity: A Step-by-Step Guide",
+  "type": "article",
+  "mod": "2026-10-12T16:00:38+00:00"
+ },
+ "/guides/how-to-donate-dogecoin/": {
+  "t": "How to Donate Dogecoin (DOGE) to Charity | DonateCrypto",
+  "d": "How to donate Dogecoin: send DOGE on the Dogecoin network, why fees depend on your coins not the amount, exchange tips, and tax rules for mined or tipped DOGE.",
+  "ot": "How to Donate Dogecoin (DOGE) to Charity",
+  "type": "article",
+  "mod": "2026-10-10T11:06:00+00:00"
+ },
+ "/guides/how-to-donate-ethereum/": {
+  "t": "How to Donate Ethereum (ETH) to Charity | DonateCrypto",
+  "d": "How to donate ETH: send on Ethereum mainnet, not Base, Arbitrum or BEP-20. Gas fees explained, pending transactions fixed, and your tax receipt.",
+  "ot": "How to Donate Ethereum (ETH) to Charity",
+  "type": "article",
+  "mod": "2026-10-08T15:35:18+00:00"
+ },
+ "/guides/how-to-donate-solana/": {
+  "t": "How to Donate Solana (SOL) to Charity | DonateCrypto",
+  "d": "How to donate SOL: send native SOL on Solana, understand fees and expired transactions, why wallets keep a little SOL, and how to avoid airdropped-token scams.",
+  "ot": "How to Donate Solana (SOL) to Charity",
+  "type": "article",
+  "mod": "2026-10-10T11:04:42+00:00"
+ },
+ "/guides/how-to-donate-tron/": {
+  "t": "How to Donate TRON (TRX) to Charity | DonateCrypto",
+  "d": "How to donate TRX: send on the TRON network, how bandwidth makes transfers cheap or free, why staked TRX can't be sent, and how to avoid address poisoning.",
+  "ot": "How to Donate TRON (TRX) to Charity",
+  "type": "article",
+  "mod": "2026-10-10T11:05:09+00:00"
+ },
+ "/guides/how-to-donate-usdc/": {
+  "t": "How to Donate USDC to Charity on Ethereum | DonateCrypto",
+  "d": "How to donate USDC on Ethereum (ERC-20): why Base, Polygon and BEP-20 USDC won't arrive, how to pick Ethereum on Coinbase and other exchanges, and gas fees.",
+  "ot": "How to Donate USDC to Charity on Ethereum",
+  "type": "article",
+  "mod": "2026-10-08T15:38:51+00:00"
+ },
+ "/guides/how-to-donate-usdt/": {
+  "t": "How to Donate USDT on TRON (TRC-20) | DonateCrypto",
+  "d": "How to donate USDT on TRON (TRC-20): which exchanges support it, why you need TRX for fees, how to check it's real USDT and avoid address poisoning.",
+  "ot": "How to Donate USDT (Tether) on TRON (TRC-20)",
+  "type": "article",
+  "mod": "2026-10-08T15:37:40+00:00"
+ },
+ "/guides/how-to-donate-xrp/": {
+  "t": "How to Donate XRP to Charity (No Destination Tag) | DonateCrypto",
+  "d": "How to donate XRP: send on the XRP Ledger with no destination tag, understand the 1 XRP wallet reserve, and check your payment succeeded. Step by step.",
+  "ot": "How to Donate XRP to Charity",
+  "type": "article",
+  "mod": "2026-10-10T11:04:22+00:00"
+ },
+ "/guides/monthly-crypto-donations/": {
+  "t": "How to Give Crypto Monthly to Charity | DonateCrypto",
+  "d": "How to give crypto every month: reminder-based monthly giving, fixed coin or dollar amounts, keeping network fees low on small gifts, and tax points for regular donors.",
+  "ot": "How to Give Crypto Every Month",
+  "type": "article",
+  "mod": "2026-10-10T12:09:52+00:00"
+ },
+ "/guides/sent-crypto-wrong-network/": {
+  "t": "Sent Crypto on the Wrong Network? What to Do | DonateCrypto",
+  "d": "Sent crypto on the wrong network or to the wrong address? What to do first, which mistakes can be recovered, why transactions can't be reversed, and how to avoid recovery scams.",
+  "ot": "Sent Crypto on the Wrong Network? What to Do Next",
+  "type": "article",
+  "mod": "2026-10-10T12:09:00+00:00"
+ },
+ "/guides/swap-ethereum-tokens/": {
+  "t": "Swap ERC-20 Tokens to ETH or USDC Before Donating | DonateCrypto",
+  "d": "How to convert Ethereum tokens like LINK, SHIB or PEPE to ETH or USDC before donating: exchanges, wallet swaps, decentralized exchanges, layer 2 withdrawals and swap scams.",
+  "ot": "How to Convert Ethereum Tokens Before Donating",
+  "type": "article",
+  "mod": "2026-10-12T10:48:26+00:00"
+ },
+ "/guides/swap-or-donate-tax/": {
+  "t": "Swap Crypto First or Donate Directly? Tax Examples | DonateCrypto",
+  "d": "US tax examples: donating appreciated crypto directly vs swapping it first, and why selling a coin that has lost value can be better. Holding periods, losses and 2026 rules.",
+  "ot": "Swap First or Donate Directly? The Tax Maths",
+  "type": "article",
+  "mod": "2026-10-12T10:49:53+00:00"
+ },
+ "/guides/verify-crypto-donation/": {
+  "t": "How to Verify a Crypto Donation on a Block Explorer",
+  "d": "Check your crypto donation yourself on mempool.space, Etherscan, BscScan, TRONSCAN, Solscan and XRP Ledger explorers: status, recipient, amount and token contract.",
+  "ot": "How to Verify Your Crypto Donation on a Block Explorer",
+  "type": "article",
+  "mod": "2026-10-12T16:00:38+00:00"
+ },
+ "/guides/what-happens-to-your-donation/": {
+  "t": "What Happens to Your Crypto Donation? | DonateCrypto",
+  "d": "Follow a crypto donation from your wallet to the cause: on-chain verification, conversion and transfer to the partner organization within 24 hours, fees, and your receipt.",
+  "ot": "What Happens to Your Crypto After You Donate",
+  "type": "article",
+  "mod": "2026-10-12T10:46:15+00:00"
+ },
+ "/guides/which-crypto-network/": {
+  "t": "Which Crypto Network Should I Use? TRC-20, ERC-20, BEP-20",
+  "d": "Which network to choose when you donate crypto: USDT on TRON (TRC-20), USDC on Ethereum (ERC-20), BNB on BEP-20, and what happens if you pick the wrong one.",
+  "ot": "Which Network Should I Use to Donate Crypto?",
+  "type": "article",
+  "mod": "2026-10-08T12:49:41+00:00"
+ },
+ "/guides/year-end-crypto-giving/": {
+  "t": "Year-End Crypto Donations 2026: Deadline & Tax Tips | DonateCrypto",
+  "d": "Make your crypto donation count for 2026: the December 31 deadline, exchange and network delays, valuation date, appraisals, Giving Tuesday and bunching under the 2026 tax rules.",
+  "ot": "Year-End Crypto Giving 2026: Deadlines and Tax Tips",
+  "type": "article",
+  "mod": "2026-10-12T10:50:29+00:00"
+ },
+ "/how-we-vet-causes/": {
+  "t": "How We Vet Every Cause Before Listing - DonateCrypto",
+  "d": "See the exact checks every cause passes before listing — identity verification, claim review, wallet checks, and ongoing re-review.",
+  "type": "article",
+  "mod": "2026-10-12T16:35:19+00:00"
+ },
+ "/impact/": {
+  "t": "Impact & Annual Report - DonateCrypto",
+  "d": "See every dollar donated through DonateCrypto since 2021: {{total}} from {{donors}} donors, by year, cause category, country and cause. Updated as donations are confirmed.",
+  "od": "See where crypto donations go — giving by year, cause category, currency, and country since 2021. 0% platform fees, full breakdown, updated regularly.",
+  "type": "article",
+  "mod": "2026-09-29T06:28:14+00:00"
+ },
+ "/privacy-policy/": {
+  "t": "Privacy Policy - DonateCrypto",
+  "d": "How DonateCrypto and Global Relief Group collect, use, and protect your information — including GDPR and California privacy rights.",
+  "type": "article",
+  "mod": "2026-09-25T07:49:14+00:00"
+ },
+ "/terms-of-use/": {
+  "t": "Terms of Use - DonateCrypto",
+  "d": "Terms of Use for DonateCrypto, a platform operated by Global Relief Group. Covers crypto donation irreversibility, cause vetting limits, and your rights as a donor.",
+  "type": "article",
+  "mod": "2026-10-12T16:26:23+00:00"
+ }
+}

@@ -4,6 +4,7 @@
 // Numbers come from the DB (D-05).
 import "@/styles/dc/dbc.css";
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getCountries, getDonateData, getSiteStats } from "@/lib/data";
 import { getCountryMeta } from "@/lib/content";
@@ -12,12 +13,14 @@ import { JsonLd } from "@/components/ui";
 import { money, num } from "@/lib/format";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Donate Crypto by Country: 79 Countries",
-  description:
-    "Choose a country and donate Bitcoin, ETH or USDT to vetted local causes. See the partners who receive the funds, what they have achieved, and give with no platform fee.",
-  alternates: { canonical: "/donate-by-country/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return liveMetadata("/donate-by-country/", {
+    title: "Donate Crypto by Country: 79 Countries",
+    description:
+      "Choose a country and donate Bitcoin, ETH or USDT to vetted local causes. See the partners who receive the funds, what they have achieved, and give with no platform fee.",
+    alternates: { canonical: "/donate-by-country/" },
+  });
+}
 
 /** Live's partner line: "(Reg. No. 38-3288402, founded 1995, Dearborn)" from the stored registrations. */
 function partnerFacts(registrations: string[]) {

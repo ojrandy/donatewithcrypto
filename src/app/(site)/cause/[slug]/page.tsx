@@ -4,6 +4,7 @@
 // and the "Source:" line is content/cause-sources.json, both copied from live (D-15).
 import "@/styles/dc/dccp.css"; // live <style id="10"> on the cause page
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps<"/cause/[slug]">): 
   if (!cause) return {};
   const country = countries.find((c) => c.slug === cause.countrySlug);
   const cat = cats.find((c) => c.slug === cause.categorySlug);
-  return {
+  return liveMetadata(`/cause/${slug}/`, {
     title: `${cause.name} — Donate Crypto${country && country.slug !== "global" ? ` in ${country.name}` : ""}`,
     description:
       `Donate crypto to ${cause.name}${cause.partner ? `, run with ${cause.partner.name}` : ""}. ${cause.shortDesc}`.slice(
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: PageProps<"/cause/[slug]">): 
       images: country?.image ? [country.image] : undefined,
     },
     other: { "article:section": cat?.name ?? "" },
-  };
+  });
 }
 
 export default async function CausePage({ params }: PageProps<"/cause/[slug]">) {

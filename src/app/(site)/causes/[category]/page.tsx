@@ -2,6 +2,7 @@
 // content/pages/category-<slug>.json (`dcg`, scripts/import-dcg.mjs); the cause cards and the
 // numbers come from the DB (D-05, D-14).
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCategories, getCauseSummaries, getCountries } from "@/lib/data";
 import { getPage } from "@/lib/content";
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/causes/[category]
   const [page, cats] = await Promise.all([getPage("category", category), getCategories()]);
   const cat = cats.find((c) => c.slug === category);
   if (!cat) return {};
-  return {
+  return liveMetadata(`/causes/${category}/`, {
     title: page?.seo.title ?? `${cat.name} causes`,
     description: page?.seo.description ?? cat.shortDesc,
     alternates: { canonical: `/causes/${category}/` },
-  };
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/causes/[category]">) {

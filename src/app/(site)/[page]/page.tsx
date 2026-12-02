@@ -7,6 +7,7 @@ import "@/styles/dc/el-terms-of-use.css";
 import "@/styles/dc/el-cookie-policy.css";
 import "@/styles/dc/el-accessibility.css";
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getPage } from "@/lib/content";
 import { ElPage } from "@/components/el/el-page";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[page]">): Promis
   const { page: slug } = await params;
   const page = await getPage("page", slug);
   if (!page) return {};
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: page.path } };
+  return liveMetadata(page.path, { title: page.seo.title, description: page.seo.description });
 }
 
 export default async function ContentPage({ params }: PageProps<"/[page]">) {

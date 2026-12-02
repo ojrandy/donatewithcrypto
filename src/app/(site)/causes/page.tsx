@@ -1,6 +1,7 @@
 // Causes index (P-22, T-030): live's dcg template. Frame and copy from content/pages/page-causes.json
 // (`dcg`, scripts/import-dcg.mjs); the grouped list and the numbers come from the DB (D-05, D-14).
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCategories, getCauseSummaries, getCountries, getSiteStats } from "@/lib/data";
 import { getPage } from "@/lib/content";
@@ -11,11 +12,11 @@ import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("page", "causes");
-  return {
+  return liveMetadata("/causes/", {
     title: page?.seo.title ?? "All causes",
     description: page?.seo.description,
     alternates: { canonical: "/causes/" },
-  };
+  });
 }
 
 export default async function CausesPage() {

@@ -67,6 +67,16 @@ async function readJson<T>(rel: string): Promise<T | null> {
   }
 }
 
+/** Live Yoast head values per local path (scripts/import-seo.mjs, D-22). */
+export type LiveSeo = { t: string; d?: string; ot?: string; od?: string; type?: string; img?: string; pub?: string; mod?: string };
+
+export async function getLiveSeo(pathname: string) {
+  "use cache";
+  cacheLife("max");
+  const all = await readJson<Record<string, LiveSeo>>("seo.json");
+  return all?.[pathname] ?? null;
+}
+
 export async function getPage(kind: ContentPage["kind"], slug: string) {
   "use cache";
   cacheLife("max");

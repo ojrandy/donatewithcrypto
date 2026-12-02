@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { SiteChrome } from "@/components/site-chrome";
 import { NotFound404 } from "@/components/not-found-404";
 
-export const metadata: Metadata = { title: "Page not found" };
+// Live's 404 <title> (Yoast), absolute because live uses " - " here (T-042).
+export const metadata: Metadata = { title: { absolute: "Page not found - DonateCrypto" } };
 
 export default function NotFound() {
   return (

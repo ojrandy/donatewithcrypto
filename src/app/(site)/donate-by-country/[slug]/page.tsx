@@ -6,6 +6,7 @@
 import "@/styles/dc/post-astra.css";
 import "@/styles/dc/post.css";
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCauseSummaries, getSiteStats } from "@/lib/data";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/donate-by-country
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
-  return {
+  return liveMetadata(post.path, {
     title: post.seo.title,
     description: post.seo.description || post.excerpt,
     alternates: { canonical: post.path },
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/donate-by-country
       publishedTime: post.date,
       modifiedTime: post.modified,
     },
-  };
+  });
 }
 
 /** Live's <body> classes on a single country post (the post id is left out). */

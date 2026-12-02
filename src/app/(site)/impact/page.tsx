@@ -3,6 +3,7 @@
 // the DB and the yearly history (content/impact.json + donations confirmed since its snapshot, D-05).
 import "@/styles/dc/dci.css";
 import type { Metadata } from "next";
+import { liveMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   getCategories,
@@ -20,11 +21,11 @@ import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("page", "impact");
-  return {
+  return liveMetadata("/impact/", {
     title: page?.seo.title ?? "Impact & Annual Report",
     description: page?.seo.description,
     alternates: { canonical: "/impact/" },
-  };
+  });
 }
 
 // Live's bar widths: years, categories and each cause's "this year vs goal" bar keep one decimal; top cards
