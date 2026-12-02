@@ -9,6 +9,10 @@ const causeAliasRedirects = Object.entries(aliases as Record<string, string>).fl
   { source: `/cause/${from}/`, destination: `/cause/${to}/`, permanent: true },
 ]);
 
+// Production domain: donatewithcrypto.co (D-24). www is redirected to the apex; the site URL itself comes from
+// NEXT_PUBLIC_SITE_URL (src/lib/site.ts), so canonical links, sitemap, robots and JSON-LD follow it.
+const siteHost = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://donatewithcrypto.co").hostname;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -35,6 +39,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...(siteHost === "localhost" || /^\d/.test(siteHost) || siteHost.startsWith("www.")
+        ? []
+        : [
+            { source: "/", has: [{ type: "host" as const, value: `www.${siteHost}` }], destination: `https://${siteHost}/`, permanent: true },
+            // Keep the trailing slash so the redirect is one hop, not two.
+            { source: "/:path+", has: [{ type: "host" as const, value: `www.${siteHost}` }], destination: `https://${siteHost}/:path+/`, permanent: true },
+          ]),
       // /cause/?id=slug  →  /cause/slug/
       {
         source: "/cause/",

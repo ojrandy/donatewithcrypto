@@ -141,7 +141,14 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Site-wide figures in the home and impact descriptions are tokens filled from `getSiteStats()` (D-05).
 - Check: `node scripts/check-seo.mjs` (vs live), `ALL=1 node scripts/check-seo.mjs` (all paths, local only).
 
-_Add new decisions as `D-24`, `D-25`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-24
+**The production domain is `donatewithcrypto.co`.** (2026-12-02, user request)
+- Set `NEXT_PUBLIC_SITE_URL=https://donatewithcrypto.co` on the host. `src/lib/site.ts` now defaults to it too, so canonical links, `metadataBase`, sitemap, robots (`Host:`), JSON-LD and email links all follow it. No other code carries the domain.
+- `next.config.ts` 301-redirects `www.<domain>` to the apex (skipped on localhost).
+- **Not changed:** the contact and sender mailbox stays `support@donatecrypto.co` (`site.email`, SMTP settings, footer): that is the org's real inbox, and changing it needs the client's say-so. The saved live pages under `_source/` still name donatecrypto.co; they are reference copies only.
+- If the old `donatecrypto.co` should also point at this site, add it in the host's domain list and 301 it to the new apex (GL-05).
+
+_Add new decisions as `D-25`, `D-26`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
