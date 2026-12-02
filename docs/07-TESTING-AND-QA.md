@@ -51,7 +51,7 @@ Dashboard automation (D-21): `node scripts/qa-admin.mjs` logs in with the dev ad
 |---|---|---|
 | QA-10 | Every P-row in [03](03-UI-PARITY-SPEC.md#page-parity-checklist) at 1440×900 | Side-by-side screenshots + style probe |
 | QA-11 | Every P-row at 390×844 | Same |
-| QA-12 | 768 and 1024 widths (tablet; Astra switches at 921/922px) | Screenshots of header, home and cause |
+| QA-12 | 768 and 1024 widths (tablet; Astra switches at 921/922px) | `node scripts/sweep.mjs [labels] [widths]`: one URL per template, live vs local at 390/768/1024/1440, document height (±1%) and horizontal overflow; exit 0. Then `probe.mjs … .dch-root 768 1024 901 899` for the header |
 | QA-13 | Interactive states | Nav hover, dropdowns, mobile menu, FAQ open, buttons hover/focus, donate steps, form errors |
 | QA-14 | Home document height within 5% of live (~15,150px @1440) | `document.body.scrollHeight` in both tabs |
 | QA-15 | Fonts load with no FOUT or layout shift; no Fraunces left | DevTools / probe `fontFamily` |
