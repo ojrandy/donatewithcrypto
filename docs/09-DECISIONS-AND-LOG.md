@@ -148,7 +148,14 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - **Contact address:** `info@donatewithcrypto.co` replaces `support@donatecrypto.co` everywhere (`site.email`, page copy and `mailto:` links in `content/`, contact and nonprofit forms, `.env.example`, dashboard text). The saved live pages in `_source/` still carry the old address; `check-parity.mjs` maps it so parity stays green. SMTP credentials for the new mailbox are still a client item (GL-02).
 - If the old `donatecrypto.co` should also point at this site, add it in the host's domain list and 301 it to the new apex (GL-05).
 
-_Add new decisions as `D-25`, `D-26`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-25
+**The brand name is "DonatewithCrypto" (user request, 2026-12-02).** This deliberately departs from pixel parity in the name and the logo only.
+- Text: every "DonateCrypto" in `src/` and `content/` (titles, SEO tags, copy, emails, JSON-LD, footer legal line, dashboard) is now "DonatewithCrypto", as is the bare domain in running text. `site.name` drives most of it. Phrases that are not the brand ("Donate Crypto to Charity", "Donate Crypto for …") are unchanged. JSON-LD `alternateName` lists "Donate With Crypto" and the old "DonateCrypto" so searches for either find the site.
+- Logos redrawn from the originals (originals are not kept in the repo; they are the live site's files): `public/brand/dc-logo-header.webp` and `dc-footer-1.webp` (icon kept, wordmark redrawn in Segoe UI Black, same navy `#001E44` and blue `#017BFD`, same 601×144 canvas so the header layout is unchanged) and the hero image, now `public/brand/donatewithcrypto-hero.png` (new name busts the image cache; its lockup is redrawn in Georgia Bold). `dc-mini-logo.webp` and `icon.svg` carry no text. The client's designer should supply final artwork; swap the files, no code change needed.
+- Not changed: `public/media/2026-10-donatecrypto-impact-report-2026-1.pdf` (its contents say "DonateCrypto"), the "Global Relief Group" legal name, internal names (package, Docker containers, DB, `dc-*` CSS classes).
+- `scripts/rebrand.mjs` re-applies the rename; **run it after any `import-*.mjs`**, which read the old name from `_source/`. `check-parity.mjs` maps the old name so markup parity stays green.
+
+_Add new decisions as `D-26`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
