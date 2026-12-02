@@ -128,7 +128,14 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - `/admin/export/[kind]/` only handled donations and subscribers; doc 05 F-16 lists donations, messages, applications and subscribers. Added `messages` and `applications` (same formula-injection guard) with "Export CSV" buttons on their dashboard pages.
 - `scripts/qa-admin.mjs` (QA-06…QA-09 support): headless Chrome, dev admin credentials read from `.env.local` and never printed. `FLOWS=1` writes to the dev DB but undoes every change through the dashboard itself (reopen, rename back, wallet back); the run on 2026-12-02 left causes, `site_stats` and `coins` byte-identical to a snapshot taken before it (GL-01 untouched). Side effects that stay: receipt and security mails in Mailpit, `receipt_sent_at`/`crypto_amount` on the reopened dev donations.
 
-_Add new decisions as `D-22`, `D-23`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-22
+**A separate e-commerce app lives in `store/`, fenced off from DonateCrypto.** (2026-12-02, user request)
+- The user asked for a store (manual-payment order flow, spec approved in their "Store Architecture & Order Flow" doc) to live in this repo "as long as it does not affect our original logic".
+- `store/` is self-contained: its own `package.json`, `node_modules`, `tsconfig.json`, SQLite file (`store/.data/`) and proofs folder (`store/private/`), all gitignored except source. It imports nothing from `src/` and `src/` imports nothing from it.
+- The only change on the DonateCrypto side: the root `tsconfig.json` excludes `store` and `eslint.config.mjs` ignores `store/**`, so `npm run typecheck`, `lint` and `build` never see it. Run the store's own checks with `cd store && npm test && npm run typecheck`.
+- Not part of the tracker or go-live (doc 06, doc 08). Don't move it into `src/`.
+
+_Add new decisions as `D-23`, `D-24`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

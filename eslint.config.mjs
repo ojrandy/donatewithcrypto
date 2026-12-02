@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "_source/**",
     ".data/**",
+    // Separate e-commerce app with its own package.json and checks (D-22).
+    "store/**",
   ]),
 ]);
 
