@@ -6,7 +6,7 @@
 import { useEffect } from "react";
 import { submitApplication, submitContact } from "@/app/actions";
 
-const SUPPORT = "support@donatecrypto.co";
+const SUPPORT = "info@donatewithcrypto.co";
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
 /** /faq/: accordion (each item toggles on its own) + search that opens matches. */

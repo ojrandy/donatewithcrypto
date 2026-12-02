@@ -15,8 +15,8 @@ Agents prepare everything up to the go-live switch. **Agents don't deploy, creat
 | `NEXT_PUBLIC_SITE_URL` | yes | `http://localhost:3000` | `https://donatewithcrypto.co` (D-24) |
 | `SMTP_HOST` / `SMTP_PORT` | yes (prod) | `localhost` / `1026` (Mailpit) | client webmail, e.g. `mail.donatecrypto.co` / `465` |
 | `SMTP_USER` / `SMTP_PASS` | prod | — | client provides (GL-02) |
-| `MAIL_FROM` | prod | — | `"DonateCrypto <support@donatecrypto.co>"` |
-| `NOTIFY_EMAIL` | prod | — | `support@donatecrypto.co` (or the address the client names) |
+| `MAIL_FROM` | prod | — | `"DonateCrypto <info@donatewithcrypto.co>"` |
+| `NOTIFY_EMAIL` | prod | — | `info@donatewithcrypto.co` (or the address the client names) |
 
 Template: `.env.example`. Never commit real values.
 

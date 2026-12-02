@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import * as cheerio from "cheerio";
 
-const BASE = "http://localhost:3000";
+const BASE = process.env.LOCAL ?? "http://localhost:3000";
 const map = (h) => {
   if (!h) return h;
   let u;
@@ -162,6 +162,7 @@ const norm = ($, el, mask) => {
     .replace(/ (readonly|readOnly)(="")?/g, " readonly")
     .replace(/&#x27;|&#039;|’/g, "'")
     .replace(/&amp;/g, "&")
+    .replace(/support@donatecrypto\.co/g, "info@donatewithcrypto.co") // D-24: the contact address moved with the domain
     .trim();
 };
 

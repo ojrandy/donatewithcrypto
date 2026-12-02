@@ -57,7 +57,7 @@ export default async function SettingsPage() {
               )}
             </p>
             <p className="mt-2 text-sm text-muted">
-              Notifications go to <strong>{process.env.NOTIFY_EMAIL ?? "support@donatecrypto.co"}</strong>. Configure with the
+              Notifications go to <strong>{process.env.NOTIFY_EMAIL ?? "info@donatewithcrypto.co"}</strong>. Configure with the
               SMTP_* environment variables (see README).
             </p>
           </Panel>

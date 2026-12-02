@@ -145,7 +145,7 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 **The production domain is `donatewithcrypto.co`.** (2026-12-02, user request)
 - Set `NEXT_PUBLIC_SITE_URL=https://donatewithcrypto.co` on the host. `src/lib/site.ts` now defaults to it too, so canonical links, `metadataBase`, sitemap, robots (`Host:`), JSON-LD and email links all follow it. No other code carries the domain.
 - `next.config.ts` 301-redirects `www.<domain>` to the apex (skipped on localhost).
-- **Not changed:** the contact and sender mailbox stays `support@donatecrypto.co` (`site.email`, SMTP settings, footer): that is the org's real inbox, and changing it needs the client's say-so. The saved live pages under `_source/` still name donatecrypto.co; they are reference copies only.
+- **Contact address:** `info@donatewithcrypto.co` replaces `support@donatecrypto.co` everywhere (`site.email`, page copy and `mailto:` links in `content/`, contact and nonprofit forms, `.env.example`, dashboard text). The saved live pages in `_source/` still carry the old address; `check-parity.mjs` maps it so parity stays green. SMTP credentials for the new mailbox are still a client item (GL-02).
 - If the old `donatecrypto.co` should also point at this site, add it in the host's domain list and 301 it to the new apex (GL-05).
 
 _Add new decisions as `D-25`, `D-26`…: date, the decision, why, and what it affects (doc/task IDs)._
@@ -159,7 +159,7 @@ _Add new decisions as `D-25`, `D-26`…: date, the decision, why, and what it af
 | Q-03 | Should stats show the live site's exact figures or live DB figures? | DB figures (D-05), seeded from `content/site-stats.json` ($27,977,913 · 108,339 donors) | P-07 | answered by D-05 |
 | Q-04 | The live site has a floating "$" bubble bottom-left. What is it? | Identify it during T-020. If it's a third-party widget, omit it (D-04); if it's a native control, replicate it | P-10, T-020 | **answered 2026-11-30:** it's the USDC coin bubble (`.dc-float-5`) of the hero banner; replicated |
 | Q-05 | Wallet addresses: are the 9 seeded addresses still the client's? | Keep them; launch stays blocked until the client confirms (GL-01) | GL-01 | **blocked on client** |
-| Q-06 | Which inbox gets notifications, and the SMTP credentials? | `support@donatecrypto.co`; creds at deploy time | GL-02 | **blocked on client** |
+| Q-06 | Which inbox gets notifications, and the SMTP credentials? | `info@donatewithcrypto.co` (user, 2026-12-02); creds at deploy time | GL-02 | **blocked on client** |
 
 ## Session log
 

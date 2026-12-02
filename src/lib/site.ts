@@ -3,7 +3,7 @@ export const site = {
   tagline: "Give crypto directly to causes worldwide.",
   slogan: "Where crypto meets compassion",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://donatewithcrypto.co").replace(/\/$/, ""),
-  email: "support@donatecrypto.co",
+  email: "info@donatewithcrypto.co",
   org: {
     legalName: "Global Relief Group",
     ein: "27-3281810",

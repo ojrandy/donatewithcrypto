@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return liveMetadata("/contact/", {
     title: "Contact Us",
     description:
-      "Questions about a donation, a cause or DonateCrypto itself? Email support@donatecrypto.co or send us a message — we reply within 1–2 business days.",
+      "Questions about a donation, a cause or DonateCrypto itself? Email info@donatewithcrypto.co or send us a message — we reply within 1–2 business days.",
     alternates: { canonical: "/contact/" },
   });
 }
