@@ -135,6 +135,12 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - The only change on the DonateCrypto side: the root `tsconfig.json` excludes `store` and `eslint.config.mjs` ignores `store/**`, so `npm run typecheck`, `lint` and `build` never see it. Run the store's own checks with `cd store && npm test && npm run typecheck`.
 - Not part of the tracker or go-live (doc 06, doc 08). Don't move it into `src/`.
 
+### D-22
+**Page titles, descriptions and social tags are live's own Yoast values.** (2026-12-02, T-042)
+- `scripts/import-seo.mjs` reads them from the saved live pages into `content/seo.json`; `liveMetadata()` in `src/lib/seo.ts` renders them (absolute titles, because live's separator varies). Pages live doesn't have use the route's fallback.
+- Site-wide figures in the home and impact descriptions are tokens filled from `getSiteStats()` (D-05).
+- Check: `node scripts/check-seo.mjs` (vs live), `ALL=1 node scripts/check-seo.mjs` (all paths, local only).
+
 _Add new decisions as `D-23`, `D-24`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
@@ -151,6 +157,13 @@ _Add new decisions as `D-23`, `D-24`…: date, the decision, why, and what it af
 ## Session log
 
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
+
+### 2026-12-02 · Session 3 (paused by the user to host the site)
+- **Done:** T-040, T-041, T-042. Production build green and smoke-tested with `npm start`.
+- **Half-done:** nothing in the working tree.
+- **BUG-03 (open, ours):** in the production build `/no-such-page/` answers HTTP **200** instead of 404 (soft 404), probably because the `[page]` route streams its shell before `notFound()`. Fix before search engines crawl the new site; check `/cause/<bad>/`, `/guides/<bad>/` and `/donate-by-country/<bad>/` too.
+- **Watch out:** `npm run build` ran out of memory while `npm run dev` was running (dev held 4.5 GB); stop dev first. The dev server was stopped at the end of this session.
+- **Next:** BUG-03, then T-043 (redirect script), T-044, T-045, T-046, T-050, T-051. GL-01 (wallet confirmation) still blocks taking real donations.
 
 ### 2026-12-01 · Session 2 (Day 2, part 1: T-030 to T-032)
 - **Done:** T-030 (causes index + 19 categories, D-14), T-031 (cause ×280, D-15), T-032 (country index + 79 posts, D-16). Commits `8d5f93a`, `76541bf`, `41531a9`, `c150115`. typecheck + lint green.
