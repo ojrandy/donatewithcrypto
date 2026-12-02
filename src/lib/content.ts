@@ -67,7 +67,7 @@ async function readJson<T>(rel: string): Promise<T | null> {
   }
 }
 
-/** Live Yoast head values per local path (scripts/import-seo.mjs, D-22). */
+/** Live Yoast head values per local path (scripts/import-seo.mjs, D-23). */
 export type LiveSeo = { t: string; d?: string; ot?: string; od?: string; type?: string; img?: string; pub?: string; mod?: string };
 
 export async function getLiveSeo(pathname: string) {

@@ -135,13 +135,13 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - The only change on the DonateCrypto side: the root `tsconfig.json` excludes `store` and `eslint.config.mjs` ignores `store/**`, so `npm run typecheck`, `lint` and `build` never see it. Run the store's own checks with `cd store && npm test && npm run typecheck`.
 - Not part of the tracker or go-live (doc 06, doc 08). Don't move it into `src/`.
 
-### D-22
+### D-23
 **Page titles, descriptions and social tags are live's own Yoast values.** (2026-12-02, T-042)
 - `scripts/import-seo.mjs` reads them from the saved live pages into `content/seo.json`; `liveMetadata()` in `src/lib/seo.ts` renders them (absolute titles, because live's separator varies). Pages live doesn't have use the route's fallback.
 - Site-wide figures in the home and impact descriptions are tokens filled from `getSiteStats()` (D-05).
 - Check: `node scripts/check-seo.mjs` (vs live), `ALL=1 node scripts/check-seo.mjs` (all paths, local only).
 
-_Add new decisions as `D-23`, `D-24`…: date, the decision, why, and what it affects (doc/task IDs)._
+_Add new decisions as `D-24`, `D-25`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

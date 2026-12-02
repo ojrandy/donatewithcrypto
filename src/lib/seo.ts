@@ -5,7 +5,7 @@ import { getSiteStats } from "@/lib/data";
 import { money, num } from "@/lib/format";
 import { site } from "@/lib/site";
 
-// Page <head> = live's Yoast values (T-042, QA-22, D-22): title (absolute — live's separator varies by
+// Page <head> = live's Yoast values (T-042, QA-22, D-23): title (absolute — live's separator varies by
 // template), description, og/twitter title + description, og:type, image and article times, all from
 // content/seo.json. Site-wide figures in that copy are tokens filled from the DB (D-05).
 const DEFAULT_IMAGE = { url: "/brand/donatecrypto-bigger-text-scaled.png", alt: site.name };
