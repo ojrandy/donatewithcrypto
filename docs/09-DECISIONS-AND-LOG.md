@@ -181,7 +181,7 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Check: `node scripts/qa-wallets.mjs` (12 checks; snapshots the coins table and restores it byte-for-byte).
 - Not built: adding a brand-new coin (needs a network type, explorer URL and icon). Ask if wanted.
 
-_Add new decisions as `D-29`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
+_Add new decisions as `D-29`, `D-30`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
