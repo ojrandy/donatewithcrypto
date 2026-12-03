@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { asc, eq, and, gt, sql } from "drizzle-orm";
+import { asc, eq, and, gt, ne, sql } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { getCountryMeta, getHomeOrder, listPosts } from "./content";
 import { longDate, monthYear } from "./format";
@@ -96,7 +96,7 @@ export async function getCoins(): Promise<Coin[]> {
   cacheLife("hours");
   cacheTag(TAGS.coins);
   const db = await getDb();
-  return db.select().from(schema.coins).where(eq(schema.coins.enabled, true)).orderBy(asc(schema.coins.sort));
+  return db.select().from(schema.coins).where(and(eq(schema.coins.enabled, true), ne(schema.coins.address, ""))).orderBy(asc(schema.coins.sort));
 }
 
 export async function getSiteStats(): Promise<SiteStats> {

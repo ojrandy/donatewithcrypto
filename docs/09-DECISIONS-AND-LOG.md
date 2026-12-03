@@ -171,7 +171,17 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Check: `node scripts/qa-proof.mjs` (16 checks; makes and deletes its own test donations).
 - **D-22 note:** the `store/` app was built earlier in this session from a misreading of "payment architecture". It is not part of this feature and not used by it. It stays fenced off; delete the folder if it isn't wanted.
 
-_Add new decisions as `D-28`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-28
+**A coin can only be on once it has a valid wallet address (2026-12-03, T-111, user request).** The dashboard already had an on/off switch per coin on `/admin/wallets/`; the rule was missing.
+- Turning a coin on with an empty address is refused ("Enter the … wallet address to turn it on"). A coin that is off may keep or clear its address. The address field is no longer always required.
+- The address is checked for the coin's own network (`src/lib/wallet.ts`): Bitcoin, Dogecoin, XRP, Solana, EVM (`0x` + 40 hex: ETH, BNB, USDC) and TRON (USDT, TRX), generic for any coin added later. It checks shape only, so it catches typos and the wrong network but cannot prove we control the wallet; the page still asks for a small test transfer. All 9 stored addresses pass.
+- At least one coin must stay on; turning off the last one is refused.
+- Defence in depth: the donor-facing coin list and `submitDonation` also require a non-empty address, so a coin without one can never be shown or accepted.
+- Unchanged: password re-entry, the security email on every change, `updateTag(TAGS.coins)` so donors see the change at once. No wallet address was changed by this work (GL-01).
+- Check: `node scripts/qa-wallets.mjs` (12 checks; snapshots the coins table and restores it byte-for-byte).
+- Not built: adding a brand-new coin (needs a network type, explorer URL and icon). Ask if wanted.
+
+_Add new decisions as `D-29`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

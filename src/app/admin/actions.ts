@@ -2,7 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { and, eq, sql } from "drizzle-orm";
+import { and, count, eq, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getDb, schema } from "@/lib/db";
@@ -10,6 +10,7 @@ import { createSession, destroySession, requireAdmin } from "@/lib/session";
 import { rateLimit } from "@/lib/rate-limit";
 import { emailHtml, notifyAddress, sendMail } from "@/lib/mail";
 import { TAGS } from "@/lib/data";
+import { addressProblem } from "@/lib/wallet";
 import { longDate, money2 } from "@/lib/format";
 import { site } from "@/lib/site";
 import type { CauseStorySection } from "@/lib/db/schema";
@@ -298,9 +299,10 @@ export async function saveCause(_prev: FormState, form: FormData): Promise<FormS
 
 /* ============================================================================ wallets */
 
+// An address is only required while a coin is on (D-28). A coin that is off may keep or clear its address.
 const coinSchema = z.object({
   key: z.string().min(1),
-  address: z.string().trim().min(20, "That address looks too short.").max(120).regex(/^[A-Za-z0-9]+$/, "Addresses contain only letters and numbers."),
+  address: z.string().trim().max(120),
   enabled: z.string().optional(),
   password: z.string().min(1, "Re-enter your password to change a wallet."),
 });
@@ -313,20 +315,33 @@ export async function saveCoin(_prev: FormState, form: FormData): Promise<FormSt
   const db = await getDb();
   const [before] = await db.select().from(schema.coins).where(eq(schema.coins.key, p.data.key));
   if (!before) return fail("Unknown coin.");
+  const turnOn = p.data.enabled === "on";
+  if (turnOn && !p.data.address) return fail(`Enter the ${before.label} wallet address to turn it on.`);
+  if (p.data.address) {
+    const problem = addressProblem(before, p.data.address);
+    if (problem) return fail(problem);
+  }
+  if (!turnOn && before.enabled) {
+    const [{ n }] = await db.select({ n: count() }).from(schema.coins).where(eq(schema.coins.enabled, true));
+    if (n <= 1) return fail("At least one coin must stay on, or donors have nothing to give with.");
+  }
   await db
     .update(schema.coins)
-    .set({ address: p.data.address, enabled: p.data.enabled === "on", updatedAt: new Date() })
+    .set({ address: p.data.address, enabled: turnOn, updatedAt: new Date() })
     .where(eq(schema.coins.key, p.data.key));
   updateTag(TAGS.coins);
-  if (before.address !== p.data.address || before.enabled !== (p.data.enabled === "on")) {
+  if (before.address !== p.data.address || before.enabled !== turnOn) {
     // Tamper alert: any wallet change is announced to the org inbox.
     await sendMail({
       to: notifyAddress(),
       subject: `[Security] ${before.label} wallet changed by ${admin.email}`,
-      text: `The ${before.label} receiving wallet was changed in the dashboard.\n\nBy: ${admin.name} <${admin.email}>\nOld: ${before.address} (${before.enabled ? "enabled" : "disabled"})\nNew: ${p.data.address} (${p.data.enabled === "on" ? "enabled" : "disabled"})\n\nIf you did not expect this, sign in and revert it immediately.`,
+      text: `The ${before.label} receiving wallet was changed in the dashboard.\n\nBy: ${admin.name} <${admin.email}>\nOld: ${before.address || "(none)"} (${before.enabled ? "enabled" : "disabled"})\nNew: ${p.data.address || "(none)"} (${turnOn ? "enabled" : "disabled"})\n\nIf you did not expect this, sign in and revert it immediately.`,
     });
   }
-  return { ok: true, message: `${before.label} wallet saved. A security notice was sent to ${notifyAddress()}.` };
+  return {
+    ok: true,
+    message: `${before.label} is now ${turnOn ? "on. Send a small test transfer to the address before announcing it" : "off. Donors can no longer pick it"}. A security notice was sent to ${notifyAddress()}.`,
+  };
 }
 
 /* ============================================================================ inbox */

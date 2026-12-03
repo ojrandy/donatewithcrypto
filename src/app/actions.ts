@@ -2,7 +2,7 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
-import { and, count, eq, isNull } from "drizzle-orm";
+import { and, count, eq, isNull, ne } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { emailHtml, notifyAddress, sendMail } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
@@ -54,7 +54,7 @@ export async function submitDonation(input: z.input<typeof donationSchema>): Pro
   const db = await getDb();
   const [[cause], [coin]] = await Promise.all([
     db.select({ name: schema.causes.name }).from(schema.causes).where(and(eq(schema.causes.slug, d.causeSlug), eq(schema.causes.published, true))),
-    db.select().from(schema.coins).where(and(eq(schema.coins.key, d.coinKey), eq(schema.coins.enabled, true))),
+    db.select().from(schema.coins).where(and(eq(schema.coins.key, d.coinKey), eq(schema.coins.enabled, true), ne(schema.coins.address, ""))),
   ]);
   if (!cause) return { ok: false, error: "That cause is no longer available. Please choose another." };
   if (!coin) return { ok: false, error: "That cryptocurrency is not currently accepted." };
