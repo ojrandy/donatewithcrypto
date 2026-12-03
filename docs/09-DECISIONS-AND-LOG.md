@@ -161,7 +161,17 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 **BUG-03 (unknown URLs answer 200) is accepted, not fixed (2026-12-03, T-046).** With Cache Components Next streams the prerendered shell first, so a later `notFound()` cannot change the status (documented: `node_modules/next/dist/docs/01-app/02-guides/streaming.md`). Next injects `<meta name="robots" content="noindex">`, which we verified on `/no-such-page/`, `/cause/<bad>/`, `/guides/<bad>/` and `/donate-by-country/<bad>/`. Real URLs are all prerendered or redirected, so crawlers only meet this on dead links. Revisit only if Search Console reports soft 404s.
 **Lighthouse performance is below target** (T-044): mobile 58 (cause) and 45 (donate) vs ≥85. Cause: client JS blocking time and a 437 KB footer logo, both inherited from the live markup. Open until after the payment work.
 
-_Add new decisions as `D-27`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-27
+**Donors can send a screenshot of their transfer; staff review it inside the existing donation page (2026-12-03, T-110, user request).** The client wants this so staff can check a donation faster. It is a feature of the main dashboard, not a separate app.
+- Donor side: an optional box on the donate confirmation screen and on `/track/` when the donor looks up by **reference** (a TXID is public on-chain, so a TXID lookup shows no upload box). Max 3 screenshots per donation, JPEG/PNG/WebP, 5 MB, type read from the file's bytes, not its name. Not offered once a donation is confirmed. Rate limit 10 uploads per hour per connection.
+- Storage: table `donation_proofs` (migration `0001`), image bytes in a `bytea` column with a sha256, so it works on any host and nothing sits in a public folder. Server Action body limit raised to 6 MB in `next.config.ts` (counts multipart overhead).
+- Staff side: "Donor screenshots" panel on `/admin/donations/<id>/`, an image icon in the list, an email per upload to the notify address. Images are served by `/admin/donations/<id>/proof/<proofId>/`, admin session only (signed out = 404), `no-store`, `nosniff`, sandboxed CSP. A warning shows when the same image was sent for another donation.
+- **A screenshot never confirms a donation.** Staff still verify amount and recipient in the block explorer and enter the figures. The panel says so (screenshots can be edited).
+- Parity: the box is not on the live site. It reuses the live `dc-conf-box` and `dcg-panel` classes so it matches each page. Logged as an intentional difference.
+- Check: `node scripts/qa-proof.mjs` (16 checks; makes and deletes its own test donations).
+- **D-22 note:** the `store/` app was built earlier in this session from a misreading of "payment architecture". It is not part of this feature and not used by it. It stays fenced off; delete the folder if it isn't wanted.
+
+_Add new decisions as `D-28`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 

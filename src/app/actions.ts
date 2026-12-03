@@ -1,11 +1,12 @@
 "use server";
 
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, count, eq, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { emailHtml, notifyAddress, sendMail } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
+import { MAX_PROOFS_PER_DONATION, MAX_PROOF_BYTES, sniffImage } from "@/lib/proofs";
 import { normalizeTxid, txidProblem, explorerUrl } from "@/lib/txid";
 import { money2 } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -142,6 +143,52 @@ export async function addReceiptEmail(input: { reference: string; email: string 
     .returning({ ref: schema.donations.reference });
   if (!updated.length) return { ok: false, error: "We couldn’t add an email to that donation." };
   return { ok: true };
+}
+
+/**
+ * A donor sends a screenshot of their transfer so staff can check it against the chain (D-27).
+ * Called with FormData { reference, proof }. The reference is the secret that identifies the donation,
+ * exactly as on the track page. Staff still verify on-chain; the image never confirms anything by itself.
+ */
+export async function uploadDonationProof(form: FormData): Promise<ActionResult<{ count: number }>> {
+  const ref = String(form.get("reference") ?? "").trim().toUpperCase();
+  const file = form.get("proof");
+  if (!/^DC-[A-Z0-9]{8}$/.test(ref)) return { ok: false, error: "We couldn’t match that to a donation." };
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Choose a screenshot to upload.", field: "proof" };
+  if (file.size > MAX_PROOF_BYTES) return { ok: false, error: "That file is over 5 MB. Please send a smaller screenshot.", field: "proof" };
+  if (!(await rateLimit("donation-proof", 10, 3600))) return { ok: false, error: "Too many uploads from your connection. Please try again in a while." };
+
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const kind = sniffImage(bytes);
+  if (!kind) return { ok: false, error: "Upload a screenshot as a JPEG, PNG or WebP image.", field: "proof" };
+
+  const db = await getDb();
+  const [d] = await db
+    .select({ id: schema.donations.id, status: schema.donations.status, causeName: schema.donations.causeName, amountUsd: schema.donations.amountUsd, coinKey: schema.donations.coinKey })
+    .from(schema.donations)
+    .where(eq(schema.donations.reference, ref));
+  if (!d) return { ok: false, error: "We couldn’t match that to a donation." };
+  if (d.status === "confirmed") return { ok: false, error: "This donation is already verified, so there’s nothing more to send." };
+
+  const [{ n }] = await db.select({ n: count() }).from(schema.donationProofs).where(eq(schema.donationProofs.donationId, d.id));
+  if (n >= MAX_PROOFS_PER_DONATION) return { ok: false, error: `You’ve already sent ${MAX_PROOFS_PER_DONATION} screenshots for this donation. Contact us if you need to send more.` };
+
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  await db.insert(schema.donationProofs).values({ donationId: d.id, mime: kind.mime, size: bytes.byteLength, sha256, data: bytes });
+
+  await sendMail({
+    to: notifyAddress(),
+    subject: `Screenshot received for ${ref}`,
+    text: `A donor sent a screenshot for ${ref} (${money2(d.amountUsd)} in ${d.coinKey.toUpperCase()} → ${d.causeName}).
+
+Review it on the donation page: ${site.url}/admin/donations/`,
+    html: emailHtml(
+      "Screenshot received",
+      [["Reference", ref], ["Cause", d.causeName], ["Amount entered", `${money2(d.amountUsd)} in ${d.coinKey.toUpperCase()}`], ["Screenshots", String(n + 1)]],
+      "A donor sent a screenshot of their transfer. Open the donation in the dashboard to compare it with the transaction.",
+    ),
+  });
+  return { ok: true, count: n + 1 };
 }
 
 /* ----------------------------------------------------------------------------- contact */

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { and, count, desc, eq, ilike, or, type SQL } from "drizzle-orm";
-import { Download, Search } from "lucide-react";
+import { and, count, desc, eq, ilike, inArray, or, type SQL } from "drizzle-orm";
+import { Download, Image as ImageIcon, Search } from "lucide-react";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { PageTitle, Pager, StatusPill, Table, Tabs, sp } from "@/components/admin/ui";
@@ -30,6 +30,9 @@ export default async function DonationsPage({ searchParams }: PageProps<"/admin/
     db.select({ n: count() }).from(D).where(cond),
     db.select({ status: D.status, n: count() }).from(D).groupBy(D.status),
   ]);
+  const withProof = rows.length
+    ? new Set((await db.selectDistinct({ id: schema.donationProofs.donationId }).from(schema.donationProofs).where(inArray(schema.donationProofs.donationId, rows.map((r) => r.id)))).map((r) => r.id))
+    : new Set<string>();
   const c = Object.fromEntries(counts.map((r) => [r.status, r.n]));
   const total = counts.reduce((s, r) => s + r.n, 0);
   const qs = (o: Record<string, string | number>) => {
@@ -77,6 +80,11 @@ export default async function DonationsPage({ searchParams }: PageProps<"/admin/
               <Link href={`/admin/donations/${d.id}/`} className="link">
                 {d.reference}
               </Link>
+              {withProof.has(d.id) && (
+                <span className="ml-2 inline-flex align-middle text-muted" title="Donor sent a screenshot">
+                  <ImageIcon size={14} aria-label="Has a screenshot" />
+                </span>
+              )}
             </td>
             <td className="max-w-[240px] truncate px-4 py-3" title={d.causeName}>
               {d.causeName}

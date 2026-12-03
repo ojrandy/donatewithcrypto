@@ -10,6 +10,7 @@ import {
   uniqueIndex,
   index,
   date,
+  customType,
 } from "drizzle-orm/pg-core";
 
 /* ---------------------------------------------------------------- content */
@@ -119,6 +120,28 @@ export const donations = pgTable(
     index("donations_status_idx").on(t.status),
     index("donations_created_idx").on(t.createdAt),
   ],
+);
+
+/**
+ * Screenshots donors send after donating, for staff to check against the chain (D-27). Stored in the
+ * database so they work on any host and never sit in a public folder; only the admin route serves them.
+ */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+export const donationProofs = pgTable(
+  "donation_proofs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    donationId: uuid("donation_id")
+      .notNull()
+      .references(() => donations.id, { onDelete: "cascade" }),
+    mime: text("mime").notNull(), // from the file's first bytes, never the browser's claim
+    size: integer("size").notNull(),
+    sha256: text("sha256").notNull(), // lets staff spot one image sent for two donations
+    data: bytea("data").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("donation_proofs_donation_idx").on(t.donationId), index("donation_proofs_sha_idx").on(t.sha256)],
 );
 
 /* ---------------------------------------------------------------- inbox */

@@ -22,7 +22,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   serverExternalPackages: ["@electric-sql/pglite"],
   // The embedded dev database (PGlite) allows one process at a time; real Postgres builds in parallel.
-  ...(process.env.DATABASE_URL ? {} : { experimental: { cpus: 1 } }),
+  // Screenshots are up to 5 MB (src/lib/proofs.ts); Server Actions default to 1 MB and the limit counts multipart overhead.
+  experimental: { serverActions: { bodySizeLimit: "6mb" }, ...(process.env.DATABASE_URL ? {} : { cpus: 1 }) },
   outputFileTracingIncludes: {
     "/**": ["./content/**/*.json"],
   },

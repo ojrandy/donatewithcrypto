@@ -11,6 +11,7 @@ import type { DonateData } from "@/lib/data";
 import { normalizeTxid, txidProblem, explorerUrl } from "@/lib/txid";
 import { partnerFundsLine } from "@/lib/home-copy";
 import { addReceiptEmail, submitDonation } from "@/app/actions";
+import { ProofUpload } from "./proof-upload";
 import { CauseFund } from "./cause-fund";
 
 type Coin = DonateData["coins"][number];
@@ -846,6 +847,16 @@ export function DonateWidget({
                 </div>
               </div>
             )}
+
+            {/* Not on the live site: donors can send a screenshot of the transfer for staff to check (D-27). */}
+            <ProofUpload
+              reference={result.reference}
+              boxClass="dc-conf-box"
+              buttonClass="dc-conf-btn"
+              inputClass="dc-txid-input"
+              errorClass="dc-field-error"
+              errorShownClass="dc-show"
+            />
 
             {/* Live offers a donor account here; accounts are phase 2 (D-03), so the same box links to /track/. */}
             <div className="dc-conf-box" id="dcConfGuest" style={{ display: "block" }}>

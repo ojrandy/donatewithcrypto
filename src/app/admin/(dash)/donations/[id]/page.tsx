@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { asc, eq, ne, and, inArray } from "drizzle-orm";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
@@ -18,6 +18,22 @@ export default async function DonationDetail({ params }: PageProps<"/admin/donat
   const [d] = await db.select().from(schema.donations).where(eq(schema.donations.id, id));
   if (!d) notFound();
   const [coin] = await db.select().from(schema.coins).where(eq(schema.coins.key, d.coinKey));
+  const proofs = await db
+    .select({ id: schema.donationProofs.id, mime: schema.donationProofs.mime, size: schema.donationProofs.size, sha256: schema.donationProofs.sha256, createdAt: schema.donationProofs.createdAt })
+    .from(schema.donationProofs)
+    .where(eq(schema.donationProofs.donationId, d.id))
+    .orderBy(asc(schema.donationProofs.createdAt));
+  // The same image sent for a different donation deserves a second look.
+  const reused = proofs.length
+    ? new Set(
+        (
+          await db
+            .selectDistinct({ sha: schema.donationProofs.sha256 })
+            .from(schema.donationProofs)
+            .where(and(inArray(schema.donationProofs.sha256, proofs.map((p) => p.sha256)), ne(schema.donationProofs.donationId, d.id)))
+        ).map((r) => r.sha),
+      )
+    : new Set<string>();
   const total = Number(d.amountUsd) * (d.amplify ? 1.05 : 1);
   const walletChanged = coin && coin.address !== d.address;
 
@@ -68,9 +84,33 @@ export default async function DonationDetail({ params }: PageProps<"/admin/donat
             )}
           </Panel>
 
+          <Panel title={`Donor screenshots${proofs.length ? ` (${proofs.length})` : ""}`}>
+            {proofs.length === 0 ? (
+              <p className="text-sm text-muted">The donor hasn’t sent a screenshot. Verify with the transaction ID above.</p>
+            ) : (
+              <div className="space-y-4">
+                {proofs.map((p) => (
+                  <figure key={p.id} className="rounded-xl border border-line bg-paper p-3">
+                    <a href={`/admin/donations/${d.id}/proof/${p.id}/`} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- admin-only image served from the database */}
+                      <img src={`/admin/donations/${d.id}/proof/${p.id}/`} alt="Screenshot sent by the donor" className="max-h-[480px] w-full rounded-lg object-contain" />
+                    </a>
+                    <figcaption className="mt-2 text-xs text-muted">
+                      Sent {dateTime(p.createdAt)} · {(p.size / 1024).toFixed(0)} KB · click to open full size
+                    </figcaption>
+                    {reused.has(p.sha256) && (
+                      <p className="mt-2 rounded-lg bg-warn-bg p-2 text-sm text-warn">This exact image was also sent for a different donation. Check it carefully.</p>
+                    )}
+                  </figure>
+                ))}
+                <p className="text-xs text-muted">A screenshot can be edited. Always confirm amount and recipient in the block explorer before confirming.</p>
+              </div>
+            )}
+          </Panel>
+
           <Panel title="Verification checklist">
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-ink-2">
-              <li>Open the transaction in the block explorer.</li>
+              <li>Open the transaction in the block explorer (compare it with the donor’s screenshot, if one was sent).</li>
               <li>
                 Check the recipient is our {coin?.label ?? ""} address (<span className="font-mono">{d.address.slice(0, 10)}…</span>) on {coin?.network ?? "the right network"}.
               </li>

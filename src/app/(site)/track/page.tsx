@@ -7,9 +7,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { eq, or } from "drizzle-orm";
+import { count, eq, or } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { dateTime, money2 } from "@/lib/format";
+import { ProofUpload } from "@/components/donate/proof-upload";
 
 export const metadata: Metadata = {
   title: "Track a Donation",
@@ -111,6 +112,7 @@ async function TrackResult({ searchParams }: { searchParams: PageProps<"/track">
   const tx = raw.toLowerCase().startsWith("0x") ? raw.toLowerCase() : raw;
   const [d] = await db
     .select({
+      id: schema.donations.id,
       reference: schema.donations.reference,
       causeName: schema.donations.causeName,
       causeSlug: schema.donations.causeSlug,
@@ -140,6 +142,11 @@ async function TrackResult({ searchParams }: { searchParams: PageProps<"/track">
   }
 
   const status = STATUS[d.status];
+  // The reference is the donor's secret; a transaction ID is public on-chain, so uploads only when they looked it up by reference.
+  const canSendProof = d.status !== "confirmed" && d.reference === ref;
+  const [{ n: proofCount }] = canSendProof
+    ? await db.select({ n: count() }).from(schema.donationProofs).where(eq(schema.donationProofs.donationId, d.id))
+    : [{ n: 0 }];
   const rows: [string, string][] = [
     ["Status", status.label],
     ["Reference", d.reference],
@@ -168,6 +175,15 @@ async function TrackResult({ searchParams }: { searchParams: PageProps<"/track">
           </tbody>
         </table>
       </figure>
+      {canSendProof && (
+        <ProofUpload
+          reference={d.reference}
+          initialCount={proofCount}
+          boxClass="dcg-panel"
+          buttonClass="dcg-track-go"
+          errorClass="dcg-warn"
+        />
+      )}
       <p>
         <Link href={`/cause/${d.causeSlug}/`}>View the cause &rarr;</Link>
       </p>
