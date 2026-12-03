@@ -40,6 +40,17 @@ SMTP_PORT=1026
 > PGlite allows only one process at a time, so stop `next dev` before running `db:*` scripts against it.
 > Use Docker Postgres for anything beyond a quick look.
 
+### QA scripts
+
+```bash
+npm run build && npx next start -p 3010        # production check (stop `next dev` first: memory)
+node scripts/check-redirects.mjs http://localhost:3010     # QA-23: legacy patterns + 34 aliases
+BASE=http://localhost:3010 FLOWS=1 node scripts/qa-admin.mjs   # dashboard + QA-06…08
+node scripts/check-seo.mjs · check-parity.mjs · sweep.mjs · probe.mjs   # SEO / markup / responsive parity
+```
+
+Unknown URLs answer HTTP 200 with `noindex` (a Cache Components limit, D-26).
+
 ## How the site works
 
 ```

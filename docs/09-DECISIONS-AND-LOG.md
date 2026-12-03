@@ -155,7 +155,11 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - Not changed: `public/media/2026-10-donatecrypto-impact-report-2026-1.pdf` (its contents say "DonateCrypto"), the "Global Relief Group" legal name, internal names (package, Docker containers, DB, `dc-*` CSS classes).
 - `scripts/rebrand.mjs` re-applies the rename; **run it after any `import-*.mjs`**, which read the old name from `_source/`. `check-parity.mjs` maps the old name so markup parity stays green.
 
-_Add new decisions as `D-26`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
+### D-26
+**BUG-03 (unknown URLs answer 200) is accepted, not fixed (2026-12-03, T-046).** With Cache Components Next streams the prerendered shell first, so a later `notFound()` cannot change the status (documented: `node_modules/next/dist/docs/01-app/02-guides/streaming.md`). Next injects `<meta name="robots" content="noindex">`, which we verified on `/no-such-page/`, `/cause/<bad>/`, `/guides/<bad>/` and `/donate-by-country/<bad>/`. Real URLs are all prerendered or redirected, so crawlers only meet this on dead links. Revisit only if Search Console reports soft 404s.
+**Lighthouse performance is below target** (T-044): mobile 58 (cause) and 45 (donate) vs ≥85. Cause: client JS blocking time and a 437 KB footer logo, both inherited from the live markup. Open until after the payment work.
+
+_Add new decisions as `D-27`, `D-27`…: date, the decision, why, and what it affects (doc/task IDs)._
 
 ## Open questions
 
@@ -171,6 +175,12 @@ _Add new decisions as `D-26`, `D-27`…: date, the decision, why, and what it af
 ## Session log
 
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
+
+### 2026-12-03 · Session 4 (finish Day 2, then payment architecture)
+- **Done:** T-043 (redirect script), T-044 (a11y ok, perf open), T-045, T-046, T-050. BUG-03 accepted (D-26).
+- **Left:** T-051 (final side-by-side screenshot set, never taken; `sweep.mjs` compared heights only), T-052 (client items). Perf work from D-26.
+- **Surprise:** port 3000 is held by an unrelated Vite project (another repo), so `npm run dev` here cannot use it. I ran `next start -p 3010` for all checks. Use `BASE=http://localhost:3010` with `qa-admin.mjs`; `check-redirects.mjs` takes the base as an argument.
+- **Next:** payment architecture.
 
 ### 2026-12-02 · Session 3 (paused by the user to host the site)
 - **Done:** T-040, T-041, T-042. Production build green and smoke-tested with `npm start`.

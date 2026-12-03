@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const BASE = "http://localhost:3000";
+const BASE = process.env.BASE ?? "http://localhost:3000";
 const env = fs.readFileSync(path.resolve(import.meta.dirname, "../.env.local"), "utf8");
 const cred = env.match(/Dev dashboard login[^:]*:\s*(\S+@\S+)\s*\/\s*(\S+)/);
 if (!cred) throw new Error("dev admin login not found in .env.local (T-001 comment)");

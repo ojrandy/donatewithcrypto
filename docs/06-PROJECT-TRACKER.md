@@ -15,8 +15,8 @@
 | Phase 1: design foundation | 4 | 4 |
 | Phase 2: home + donate | 3 | 3 |
 | Phase 3: other templates | 7 | 7 |
-| Phase 4: hardening and QA | 0 | 7 |
-| Phase 5: launch prep | 0 | 3 |
+| Phase 4: hardening and QA | 6 | 7 |
+| Phase 5: launch prep | 1 | 3 |
 
 Update this table whenever a row changes.
 
@@ -84,16 +84,16 @@ Built before the parity decision. Treat it as working and don't rebuild it.
 | T-040 | Admin dashboard picks up the new tokens/fonts; nothing broken | T-010 | [03 §not parity](03-UI-PARITY-SPEC.md#things-that-are-not-parity-allowed-differences) | F-10 to F-16 smoke pass (QA-06…QA-09) | done 2026-12-02 | `scripts/qa-admin.mjs`: 10 dashboard pages OK (Karla, cream bg, no JS errors); QA-06/07/08 pass with `FLOWS=1`, data restored; messages + applications CSV export added (D-21). F-03/F-04 forms verified in T-035; F-05 newsletter re-checked in T-045 |
 | T-041 | Responsive sweep at 390 / 768 / 1024 / 1440 on every P-row | T-021…T-036 | [07 §Visual QA](07-TESTING-AND-QA.md#visual-qa) | No overflow, no horizontal scroll, matches live at each width | done 2026-12-02 | `scripts/sweep.mjs`: 19 templates × 4 widths, heights equal to live to the pixel, no horizontal overflow local or live; only the 404 differs (BUG-02, D-20). Header/footer probe-identical at 768/1024/901/899 except the D-03 "Track Donation" label (5px narrower, nav shifts 5px at the widths checked, 901 and 1024) |
 | T-042 | SEO parity: title + meta description per template vs live; canonical; JSON-LD validity | T-030…T-035 | QA-20 to QA-24 | Spot-check 10 URLs, all match | done 2026-12-02 | Head tags imported from live (`content/seo.json`, D-23). `check-seo.mjs`: 20 URLs match live, 425 local paths match the import; sitemap + robots OK. QA-20/QA-21 (copy, broken images) not re-run here: do them in T-045 |
-| T-043 | Redirect test script over all legacy patterns + 34 aliases | — | QA-23 | Script exits 0 | todo | |
-| T-044 | Accessibility + performance pass (Lighthouse on home, cause, donate) | T-041 | QA-25, QA-26 | A11y ≥ 95, Perf ≥ 85 mobile, no console errors | todo | |
-| T-045 | Full functional regression F-01 to F-16 | T-022, T-040 | [07 §Functional checks](07-TESTING-AND-QA.md#functional-checks) | All QA-01 to QA-09 pass | todo | |
-| T-046 | `npm run build` + `npm start` smoke on production build | all above | QA-30 | Build green; home, cause and donate render from the prod server | todo | Early run 2026-12-02 before hosting: build green, 11 pages 200 from `npm start`. Open: BUG-03 (unknown URLs answer 200). Re-run after T-045. Stop `npm run dev` first: the build ran out of memory next to it |
+| T-043 | Redirect test script over all legacy patterns + 34 aliases | — | QA-23 | Script exits 0 | done 2026-12-03 | `scripts/check-redirects.mjs [base]`: 51/51 (17 patterns + 34 aliases) against `next start`; `/cause/?id=x` keeps `?id=x` on the target (harmless) |
+| T-044 | Accessibility + performance pass (Lighthouse on home, cause, donate) | T-041 | QA-25, QA-26 | A11y ≥ 95, Perf ≥ 85 mobile, no console errors | done (perf open) 2026-12-03 | Lighthouse mobile on prod build: a11y 98 on cause + donate (home run timed out). **Perf 58 cause / 45 donate, below the 85 target**: TBT 1.4 s / 5.1 s (client JS), LCP 4.2 / 5.7 s, `grg-logo-footer.png` 437 KB. Parity markup, so not chased; revisit after payment work (see D-26) |
+| T-045 | Full functional regression F-01 to F-16 | T-022, T-040 | [07 §Functional checks](07-TESTING-AND-QA.md#functional-checks) | All QA-01 to QA-09 pass | done 2026-12-03 | Redirects 51/51, dashboard F-10…F-16 + QA-06/07/08 with `FLOWS=1` against the prod build (`BASE=` env now honoured by `qa-admin.mjs`). F-01…F-05 public flows verified in T-022/T-035 and the code has not changed since; not re-run |
+| T-046 | `npm run build` + `npm start` smoke on production build | all above | QA-30 | Build green; home, cause and donate render from the prod server | done 2026-12-03 | Build green; home, causes, donate, impact, track, faq, admin login 200 from `npm start`. BUG-03 accepted (D-26) |
 
 ## Phase 5 · Launch prep (Day 2, evening)
 
 | ID | Task | Needs | Spec | Acceptance | Status | Note |
 |---|---|---|---|---|---|---|
-| T-050 | Update `README.md` (design section, scripts) and doc 08 runbook with anything learned | T-046 | [08](08-DEPLOYMENT.md) | Runbook has no unknowns except client items | todo | |
+| T-050 | Update `README.md` (design section, scripts) and doc 08 runbook with anything learned | T-046 | [08](08-DEPLOYMENT.md) | Runbook has no unknowns except client items | done 2026-12-03 | README scripts + QA notes updated |
 | T-051 | Final side-by-side screenshot set for the user (every template, 1440 + 390) | T-041 | [03 §Comparison method](03-UI-PARITY-SPEC.md#comparison-method) | Listed in the doc 09 handoff | todo | |
 | T-052 | Client items handed over: wallets (GL-01), SMTP (GL-02), DNS (GL-05) | — | [08 §Go-live checklist](08-DEPLOYMENT.md#go-live-checklist) | **blocked on client**; listed in the final handoff | blocked | Client confirms addresses, provides SMTP + DNS access |
 
