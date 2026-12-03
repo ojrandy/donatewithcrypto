@@ -134,6 +134,7 @@ Header, phone menu and footer show **"Track Donation" → `/track/`** in the liv
 - `store/` is self-contained: its own `package.json`, `node_modules`, `tsconfig.json`, SQLite file (`store/.data/`) and proofs folder (`store/private/`), all gitignored except source. It imports nothing from `src/` and `src/` imports nothing from it.
 - The only change on the DonateCrypto side: the root `tsconfig.json` excludes `store` and `eslint.config.mjs` ignores `store/**`, so `npm run typecheck`, `lint` and `build` never see it. Run the store's own checks with `cd store && npm test && npm run typecheck`.
 - Not part of the tracker or go-live (doc 06, doc 08). Don't move it into `src/`.
+- 2026-12-03: payment-method management added to the store core (`store/src/core/payment-methods.ts`): edits need the admin password (injected `verifyPassword`), write `payment_method_changes`, and email the store inbox; the coin price is a separate logged path with a >50% jump guard; a method can't be enabled half-configured. Not built yet: the app layer (`store/src/app`: order page, upload route, admin screens) and the mail sender for `mail_outbox`.
 
 ### D-23
 **Page titles, descriptions and social tags are live's own Yoast values.** (2026-12-02, T-042)
