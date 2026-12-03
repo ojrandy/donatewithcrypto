@@ -1,0 +1,14 @@
+# DonatewithCrypto
+
+> The cryptocurrency giving program of Global Relief Group, a US 501(c)(3) nonprofit (EIN 27-3281810). Donors send crypto directly to a chosen cause; gifts are verified on-chain, receipted, and passed to the named partner organization within 24 hours.
+
+## Key pages
+
+- [Causes](https://donatewithcrypto.co/causes/): every listed cause, by category
+- [Donate by country](https://donatewithcrypto.co/donate-by-country/): giving guides for each country
+- [Donate](https://donatewithcrypto.co/donate/): choose a cause, a coin and an amount
+- [Impact](https://donatewithcrypto.co/impact/): totals by year, category, country and cause
+- [How we vet causes](https://donatewithcrypto.co/how-we-vet-causes/): the checks every cause passes
+- [FAQ](https://donatewithcrypto.co/faq/): common questions about giving crypto
+- [About](https://donatewithcrypto.co/about/): who runs the program
+- [Contact](https://donatewithcrypto.co/contact/)

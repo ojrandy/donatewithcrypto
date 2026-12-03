@@ -33,7 +33,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
     padding: 24px 0; border-top: 1px solid var(--dc-line); margin-top: 8px;
   }
-  .dcf-newsletter h4 { color: #fff; font-size: 15px; margin: 0 0 4px; }
+  .dcf-newsletter h3 { color: #fff; font-size: 15px; margin: 0 0 4px; }
   .dcf-newsletter p { color: #9FA6C4; font-size: 13px; margin: 0; }
   .dcf-newsletter-form { display: flex; gap: 8px; flex-wrap: wrap; }
   .dcf-newsletter-form input {

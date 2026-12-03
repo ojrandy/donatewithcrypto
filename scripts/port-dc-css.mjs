@@ -63,13 +63,13 @@ const files = {
 // astra.css: the theme's element-level rules (normalize, body/heading/button/input defaults) that
 // the dc-* markup sits on. Only selectors made of elements/attributes/pseudos are kept (no theme
 // classes or ids), in live source order (main.min.css, then the inline theme CSS). Every selector
-// is scoped with :where(html:has(.dch-root)) — zero added specificity, so the cascade between
+// is scoped with :where(html:has(> body > .dch-root)) — zero added specificity, so the cascade between
 // Astra and dc-* rules is the same as live, but nothing leaks into the admin dashboard.
 // _source/css/astra-main.min.css = https://donatecrypto.co/wp-content/themes/astra/assets/css/minified/main.min.css?ver=4.14.0
 import postcss from "postcss";
 import * as cheerio from "cheerio";
 
-const SCOPE = ":where(html:has(.dch-root))";
+const SCOPE = ":where(html:has(> body > .dch-root))";
 // Element-only selectors, optionally under the two content wrappers the live page has around the
 // homepage markup (.entry-content > .elementor). Those wrappers outrank single-class dc-* rules
 // (e.g. `.entry-content p {margin-bottom:1.6em}` beats `.dcx-meta {margin:0}`), so they must come too.
@@ -84,7 +84,7 @@ const keepSel = (sel) =>
 const scopeSel = (sel) => {
   sel = sel.trim();
   if (sel === ":root") return sel;
-  if (/^html\b/.test(sel)) return sel.replace(/^html/, "html:has(.dch-root)");
+  if (/^html\b/.test(sel)) return sel.replace(/^html/, "html:has(> body > .dch-root)");
   if (sel === "*" || /^\*[,:]/.test(sel)) return `${SCOPE} ${sel}`;
   return `${SCOPE} ${sel}`;
 };

@@ -1,5 +1,3 @@
-import { cx } from "@/lib/format";
-
 /** Heart-and-coin mark: compassion (heart) holding crypto (coin). */
 export function LogoMark({ className, light = false }: { className?: string; light?: boolean }) {
   return (
@@ -14,16 +12,5 @@ export function LogoMark({ className, light = false }: { className?: string; lig
         fill="#0E1A3A"
       />
     </svg>
-  );
-}
-
-export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
-  return (
-    <span className={cx("inline-flex items-center gap-2.5", className)}>
-      <LogoMark light={light} className="h-9 w-9 shrink-0" />
-      <span className={cx("display text-[1.35rem] leading-none", light ? "text-white" : "text-ink")}>
-        Donate<span className="text-amber-deep">Crypto</span>
-      </span>
-    </span>
   );
 }

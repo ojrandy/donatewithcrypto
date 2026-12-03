@@ -196,6 +196,13 @@ _Add new decisions as `D-29`, `D-30`…: date, the decision, why, and what it af
 
 ## Session log
 
+### 2026-12-03 · Session 5 (repo clean-up + Lighthouse pass)
+- **Done:** removed dead code (unused `Logo`, `PageHero`, `SectionHeading`, `CauseCard`, `ArrowLink`, `ContentHtml`, `mainNav`, `featuredCountries`), the unused deps `clsx` and `lucide-react`, and the unreferenced `public/brand/grg-logo.png`; `grg-logo-footer.png` 437 KB → 4.5 KB (displayed at 46px). Reachability check: every file in `src/` is imported. Lighthouse (mobile, prod build, this machine): a11y 100 on home, donate, causes, cause, faq; best-practices 100, SEO 100. Fixes: AA contrast on the closing CTA (`#B5573A` instead of live clay `#C4623F`, 4.07:1 → 4.78:1), underlined links in `.dc-trust-panel`, footer newsletter heading h4 → h3, footer logo width/height, `public/llms.txt`.
+- **Perf:** `html:has(.dch-root)` scope in astra.css/base.css/overrides.css/port script → `html:has(> body > .dch-root)` (a descendant `:has()` re-scans the whole DOM; same elements match). `content-visibility: auto` on `.dc-cause-row-wrap` and `.dc-acc-body`. Home 28–39 → ~35–40 mobile, donate 45 → 67, causes 77, cause 74–84, faq 93. **Home is still far from 100**: ~11k elements in the hero donate widget (280 cause rows, 359 year rows) and its hydration. Fixing it means changing parity markup (lazy-render rows), which needs the user's call.
+- **Watch out:** `content-visibility` on whole homepage sections made axe misread backgrounds (false contrast failures); don't add it there. Lighthouse numbers on this machine swing ±10 between runs.
+- **Next:** decide whether to lazy-render the donate widget rows (breaks parity) or accept home perf.
+
+
 Newest at the top. Each entry: date/time, tasks finished, half-done work (file + next step), surprises, and what to do next.
 
 ### 2026-12-03 · Session 4 (finish Day 2, then payment architecture)

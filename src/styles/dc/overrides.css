@@ -37,11 +37,11 @@
 /* WordPress prints admin-bar.css on every live page, logged in or not (T-030, D-14). Its
    `html{scroll-padding-top:var(--wp-admin--admin-bar--height)}` (32px, 46px ≤782px) offsets every
    anchor jump and scrollIntoView. Only that one effect is visible to visitors, so only it is copied. */
-html:has(.dch-root) {
+html:has(> body > .dch-root) {
   scroll-padding-top: 32px;
 }
 @media screen and (max-width: 782px) {
-  html:has(.dch-root) {
+  html:has(> body > .dch-root) {
     scroll-padding-top: 46px;
   }
 }
@@ -65,7 +65,7 @@ html:has(.dch-root) {
    Amharic, arrows…), 6–7% wider than live, which falls straight through to the generic serif/sans-serif.
    Turbopack ignores `adjustFontFallback: false`, so public pages drop the fallback face here
    (specificity 0,1,1 beats next/font's class on <html>). The admin keeps next/font's defaults. */
-html:has(.dch-root) {
+html:has(> body > .dch-root) {
   --font-petrona: "Petrona";
   --font-karla: "Karla";
   --font-inter: "Inter";
@@ -110,4 +110,22 @@ html:has(.dch-root) {
 .d404-shell #page,
 .dce-shell #page {
   min-height: 0;
+}
+
+/* Accessibility (Lighthouse): white on the live clay (#C4623F) is 4.07:1, under AA's 4.5. A slightly deeper clay
+   (4.78:1) for the closing CTA block only; inline links inside body copy get an underline. */
+.dc-root .dc-close { background: #B5573A; }
+.dc-root .dc-close a { color: #B5573A; }
+.dc-root .dc-close p { opacity: 1 !important; }
+.dc-trust-panel p a { text-decoration: underline; }
+
+/* Performance: the donate and home cause lists render 280 rows; off-screen rows skip layout and paint. */
+.dc-cause-row-wrap {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+/* Performance: collapsed country accordions hold most of the 280 cause rows; skip their layout until opened. */
+.dc-acc-body {
+  content-visibility: auto;
 }

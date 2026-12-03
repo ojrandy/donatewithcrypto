@@ -7,19 +7,19 @@
    layer; `revert-layer` then rolls back past preflight to the UA styles. Unlayered dc and Astra rules
    and Tailwind utilities (a later layer) still apply on top. */
 @layer base {
-  html:has(.dch-root),
-  html:has(.dch-root) *,
-  html:has(.dch-root) ::before,
-  html:has(.dch-root) ::after,
-  html:has(.dch-root) ::placeholder,
-  html:has(.dch-root) ::file-selector-button {
+  html:has(> body > .dch-root),
+  html:has(> body > .dch-root) *,
+  html:has(> body > .dch-root) ::before,
+  html:has(> body > .dch-root) ::after,
+  html:has(> body > .dch-root) ::placeholder,
+  html:has(> body > .dch-root) ::file-selector-button {
     all: revert-layer;
   }
 }
 
 /* Live <body> carries Astra's `ast-separate-container` class; its desktop background rule is
    class-scoped, so the port filter drops it. Same value Astra uses at every width. */
-:where(html:has(.dch-root)) body {
+:where(html:has(> body > .dch-root)) body {
   background-color: #f5f0e8;
   background-image: none;
 }

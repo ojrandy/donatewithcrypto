@@ -17,15 +17,6 @@ export const site = {
   },
 } as const;
 
-export const mainNav = [
-  { href: "/causes/", label: "Causes" },
-  { href: "/donate-by-country/", label: "Countries" },
-  { href: "/guides/", label: "Guides" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/about/", label: "About" },
-  { href: "/faq/", label: "FAQ" },
-] as const;
-
 export const footerNav = [
   {
     title: "Give",

@@ -75,7 +75,6 @@ const waitFor = async (expr, what, ms = 20000) => {
   }
   throw new Error(`timed out waiting for: ${what}\npage says: ${(await evaluate("(document.querySelector('#dcProofBox') ?? document.body).innerText")).slice(0, 500)}`);
 };
-const text = () => evaluate("document.body.innerText");
 let failed = 0;
 const check = (ok, what) => {
   console.log(`${ok ? "OK  " : "FAIL"} ${what}`);

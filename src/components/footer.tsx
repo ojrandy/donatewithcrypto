@@ -109,7 +109,7 @@ export function Footer() {
 
         <div className="dcf-newsletter">
           <div>
-            <h4>Get updates on causes and impact</h4>
+            <h3>Get updates on causes and impact</h3>
             <p>Occasional emails about new causes and where donations have gone. No spam.</p>
           </div>
           <NewsletterForm />
@@ -143,7 +143,7 @@ export function Footer() {
           <span>A program of Global Relief Group</span>
           <div className="dcf-program-logos">
             {/* eslint-disable-next-line @next/next/no-img-element -- sized by the live .dcf-grg-logo rule (max-height 46px, auto width) */}
-            <img src="/brand/grg-logo-footer.png" alt="Global Relief Group" className="dcf-grg-logo" />
+            <img src="/brand/grg-logo-footer.png" alt="Global Relief Group" width={92} height={92} className="dcf-grg-logo" />
             <span className="dcf-program-plus" aria-hidden="true">
               +
             </span>

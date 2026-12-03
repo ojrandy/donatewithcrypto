@@ -80,18 +80,6 @@ export const homeFaq = [
   },
 ];
 
-export const featuredCountries = [
-  "united-states",
-  "united-kingdom",
-  "germany",
-  "indonesia",
-  "bangladesh",
-  "canada",
-  "romania",
-  "india",
-  "tunisia",
-  "nigeria",
-];
 
 /** "How they receive funds" line in the donate card's partner box (live: DC_PARTNER_FUNDS_LINE). */
 export const partnerFundsLine =
