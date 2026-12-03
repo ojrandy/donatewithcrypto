@@ -138,6 +138,36 @@ try {
   await waitFor(`/DELIVERED/.test(document.querySelector('h1').innerText)`, "DELIVERED");
   check(true, "shipped -> delivered");
 
+  // 5b. Product admin: add -> visible in the shop -> edit price -> hide
+  const sku = `E2E-${Date.now().toString(36).toUpperCase()}`;
+  const inForm = (formExpr, fn) => `(()=>{const f=${formExpr};const set=(n,v)=>{const el=f.querySelector('[name="'+n+'"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}))};${fn}})()`;
+  const addForm = `document.querySelector('input[name=sku]').form`;
+  const editForm = `[...document.querySelectorAll('section.card')].find(s=>s.querySelector('h2')?.innerText.includes(${JSON.stringify(sku)})).querySelector('form')`;
+  const submitIn = (formExpr) => evaluate(`${formExpr}.querySelector('button[type=submit]').click()`);
+  const openAll = () => evaluate(`document.querySelectorAll('details').forEach((d) => (d.open = true))`);
+  await goto(`${BASE}/admin/products/`);
+  await openAll();
+  check(/Products/.test(await text()) && /Ceramic mug|Mug/i.test(await text()), "product admin lists the catalogue");
+  await evaluate(inForm(addForm, `set('name','E2E Hoodie'); set('sku',${JSON.stringify(sku)}); set('weight','600'); set('price_us','40.00'); set('stock_us','7'); set('low_us','2');`));
+  await submitIn(addForm);
+  await waitFor(`/Added E2E Hoodie/.test(document.body.innerText)`, "product added message");
+  await goto(`${BASE}/`);
+  check(/E2E Hoodie/.test(await text()) && /\$40\.00/.test(await text()), "the new product appears in the shop at its price");
+  await goto(`${BASE}/admin/products/`);
+  await openAll();
+  await evaluate(inForm(editForm, `set('price_us','45.50');`));
+  await submitIn(editForm);
+  await waitFor(`/Saved\\./.test(document.body.innerText)`, "product saved message");
+  await goto(`${BASE}/`);
+  check(/\$45\.50/.test(await text()), "a price edit shows in the shop");
+  await goto(`${BASE}/admin/products/`);
+  await openAll();
+  await evaluate(`${editForm}.querySelector('input[name=active]').click()`);
+  await submitIn(editForm);
+  await waitFor(`/Saved\\./.test(document.body.innerText)`, "hide saved message");
+  await goto(`${BASE}/`);
+  check(!/E2E Hoodie/.test(await text()), "a hidden product leaves the shop");
+
   // 6. Payment methods screen
   await goto(`${BASE}/admin/payments/`);
   t = await text();
@@ -157,7 +187,7 @@ try {
 } finally {
   chrome.kill();
   await settle(300);
-  fs.rmSync(tmp, { recursive: true, force: true });
+  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* Chrome may still hold its profile; the OS temp cleaner gets it */ }
 }
 console.log(failed ? `${failed} check(s) failed` : "all checks passed");
 process.exit(failed ? 1 : 0);

@@ -192,4 +192,15 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count        INTEGER NOT NULL,
   window_start INTEGER NOT NULL
 );
+-- Audit trail for catalogue edits (products, prices, stock). Order snapshots never read it.
+CREATE TABLE IF NOT EXISTS catalog_changes (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_id TEXT NOT NULL,
+  admin_id   TEXT NOT NULL,
+  action     TEXT NOT NULL,   -- 'create' | 'update'
+  before     TEXT,
+  after      TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS catalog_product ON catalog_changes(product_id, id);
 `;

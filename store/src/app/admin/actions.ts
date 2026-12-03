@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { createProduct, setStockCounting, updateProduct, type WarehouseCell } from "../../core/catalog.ts";
 import { OrderError } from "../../core/context.ts";
 import { acceptPayment, cancelOrder, markDelivered, markShipped, rejectPayment, startProcessing } from "../../core/orders.ts";
 import { methodPatch, setCoinPrice, updatePaymentMethod } from "../../core/payment-methods.ts";
@@ -101,5 +102,61 @@ export async function setPriceAction(methodId: string, _p: ActionState, fd: Form
     const dollars = z.coerce.number().positive().max(100_000_000).parse(str(fd, "price"));
     setCoinPrice(getCtx(), { methodId, adminId, priceCents: Math.round(dollars * 100), ip: await clientIp() });
     return "Price updated for new orders.";
+  });
+}
+
+/* --------------------------------------------------------------------------- catalogue */
+
+/** Reads one price/stock cell per warehouse from the form. Blank price = not sold there; blank stock = leave as is. */
+function cellsFromForm(fd: FormData): (WarehouseCell & { expectedOnHand: number | null })[] {
+  const warehouses = getCtx().db.prepare("SELECT id FROM warehouses ORDER BY id").all() as { id: string }[];
+  const whole = (v: string) => (v.trim() === "" ? null : Number(v));
+  return warehouses.map((w) => {
+    const dollars = str(fd, `price_${w.id}`).trim();
+    return {
+      warehouseId: w.id,
+      priceCents: dollars === "" ? null : Math.round(Number(dollars) * 100),
+      onHand: whole(str(fd, `stock_${w.id}`)),
+      lowStockAt: whole(str(fd, `low_${w.id}`)),
+      expectedOnHand: whole(str(fd, `expected_${w.id}`)),
+    };
+  });
+}
+
+export async function createProductAction(_p: ActionState, fd: FormData): Promise<ActionState> {
+  const adminId = await requireAdmin();
+  return run(async () => {
+    await rateLimit("catalog-edit", 60, 10 * MIN);
+    const p = createProduct(getCtx(), adminId, {
+      sku: str(fd, "sku"),
+      name: str(fd, "name"),
+      weightG: Number(str(fd, "weight")),
+      active: fd.get("active") === "on",
+      cells: cellsFromForm(fd),
+    });
+    return `Added ${p.name}.`;
+  });
+}
+
+export async function updateProductAction(productId: string, _p: ActionState, fd: FormData): Promise<ActionState> {
+  const adminId = await requireAdmin();
+  return run(async () => {
+    await rateLimit("catalog-edit", 60, 10 * MIN);
+    updateProduct(getCtx(), adminId, productId, {
+      name: str(fd, "name"),
+      weightG: Number(str(fd, "weight")),
+      active: fd.get("active") === "on",
+      cells: cellsFromForm(fd),
+    });
+    return "Saved.";
+  });
+}
+
+export async function stockCountingAction(_p: ActionState, fd: FormData): Promise<ActionState> {
+  const adminId = await requireAdmin();
+  return run(async () => {
+    await rateLimit("catalog-edit", 60, 10 * MIN);
+    setStockCounting(getCtx(), adminId, fd.get("on") === "on");
+    return "Saved.";
   });
 }
