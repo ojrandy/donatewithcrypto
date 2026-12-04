@@ -1,11 +1,16 @@
 import type { NextConfig } from "next";
-import aliases from "./content/aliases.json";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Read as a file, not `import ... .json`: Node 22+ refuses extensionless JSON imports without an import attribute,
+// and this config is loaded by Node itself (cPanel runs Node 26).
+const aliases = JSON.parse(readFileSync(join(process.cwd(), "content/aliases.json"), "utf8")) as Record<string, string>;
 
 /**
  * URL parity with the old WordPress site. Every public URL keeps its trailing slash,
  * and every old URL pattern 301s to its new home so search rankings carry over.
  */
-const causeAliasRedirects = Object.entries(aliases as Record<string, string>).flatMap(([from, to]) => [
+const causeAliasRedirects = Object.entries(aliases).flatMap(([from, to]) => [
   { source: `/cause/${from}/`, destination: `/cause/${to}/`, permanent: true },
 ]);
 
