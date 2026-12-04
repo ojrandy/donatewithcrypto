@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { Download } from "lucide-react";
+import { Download } from "@/components/admin/icons";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { PageTitle, Table } from "@/components/admin/ui";

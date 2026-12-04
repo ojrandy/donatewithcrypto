@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download } from "@/components/admin/icons";
 import { count, desc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/admin/icons";
 import type { FormState } from "@/app/admin/actions";
 import { cx } from "@/lib/format";
 import { useFormAction } from "../use-form-action";

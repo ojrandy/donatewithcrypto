@@ -637,3 +637,48 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+   Admin dashboard theme (scoped). Uses the live site's palette (navy, amber, clay,
+   sage, cream) with softer surfaces and gradients; the public site is untouched.
+   ========================================================================== */
+.adm {
+  --color-line: #ebe4d3;
+  --color-line-2: #ddd4bd;
+  --color-paper: #faf7f0;
+  --color-cream: #f4eee0;
+  --color-sand: #f4eee0;
+  --color-muted: #6f7694;
+  --color-amber: #e8a33d;
+  --color-link: #8f5710;
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px rgb(27 35 64 / 0.04), 0 14px 32px -18px rgb(27 35 64 / 0.22);
+  --grad-navy: linear-gradient(160deg, #2c3766 0%, #1f2849 55%, #1b2340 100%);
+  --grad-amber: linear-gradient(135deg, #f4c978 0%, #eeb352 100%);
+  --grad-clay: linear-gradient(135deg, #e2906f 0%, #c4623f 100%);
+  --grad-sage: linear-gradient(135deg, #86ab8c 0%, #668e6e 100%);
+  --grad-cream: linear-gradient(160deg, #ffffff 0%, #f7f1e3 100%);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-ink);
+}
+@layer components {
+  .adm .btn { border-radius: 12px; font-weight: 600; }
+  .adm .btn-primary { background-image: var(--grad-amber); color: var(--color-ink); box-shadow: 0 8px 18px -10px rgb(201 127 31 / 0.9); }
+  .adm .btn-primary:hover { filter: brightness(1.05); background-image: var(--grad-amber); }
+  .adm .btn-dark { background-image: var(--grad-navy); color: #fff; }
+  .adm .field { border-radius: 12px; border-width: 1px; padding: 0.65rem 0.85rem; font-size: 0.925rem; background: #fff; }
+  .adm .field:focus { border-color: var(--color-amber); box-shadow: 0 0 0 4px rgb(232 163 61 / 0.18); }
+  .adm .chip { border-radius: 12px; }
+  .adm .chip[data-active="true"] { background-image: var(--grad-navy); }
+  .adm :focus-visible { outline-color: var(--color-amber); }
+  .adm-shell { overflow-x: clip; background: #fff; border-radius: 30px; box-shadow: 0 40px 90px -45px rgb(27 35 64 / 0.45), 0 0 0 1px rgb(27 35 64 / 0.05); }
+  .adm-bg {
+    background:
+      radial-gradient(1000px 520px at 0% 0%, rgb(244 201 120 / 0.28), transparent 65%),
+      radial-gradient(900px 560px at 100% 100%, rgb(44 55 102 / 0.10), transparent 65%),
+      #f3eee3;
+  }
+  .adm .no-scrollbar { scrollbar-width: none; }
+  .adm .no-scrollbar::-webkit-scrollbar { display: none; }
+  .adm main > * { min-width: 0; }
+}

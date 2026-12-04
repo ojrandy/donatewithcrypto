@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { and, count, desc, eq, ilike, inArray, or, type SQL } from "drizzle-orm";
-import { Download, Image as ImageIcon, Search } from "lucide-react";
+import { Download, Image as ImageIcon, Search } from "@/components/admin/icons";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { PageTitle, Pager, StatusPill, Table, Tabs, sp } from "@/components/admin/ui";
@@ -103,7 +103,7 @@ export default async function DonationsPage({ searchParams }: PageProps<"/admin/
           </tr>
         ))}
       </Table>
-      <Pager page={page} pages={Math.ceil(n / PER_PAGE)} href={(p) => qs({ page: p })} />
+      <Pager page={page} pages={Math.ceil(n / PER_PAGE)} total={n} perPage={PER_PAGE} href={(p) => qs({ page: p })} />
     </>
   );
 }

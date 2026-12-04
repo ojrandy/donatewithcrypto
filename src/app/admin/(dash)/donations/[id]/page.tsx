@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq, ne, and, inArray } from "drizzle-orm";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "@/components/admin/icons";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { PageTitle, Panel, StatusPill } from "@/components/admin/ui";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { and, asc, eq, ilike, or, type SQL } from "drizzle-orm";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search } from "@/components/admin/icons";
 import { getDb, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { PageTitle, Table, sp } from "@/components/admin/ui";
